@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bring-your-problem",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Off on purpose: nothing a visitor writes may end up in a log (criterion C5).
+  "observability": { "enabled": false },
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "vars": {
+    "SITE_ORIGIN": "https://serbantica.github.io",
+    "PAGE": "https://serbantica.github.io/bring-your-problem/",
+    "INBOX_REPO": "serbantica/concierge-inbox"
+  },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "StoreObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StoreObject"] }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }]
+  // Secrets, set by the deploy workflow: ANTHROPIC_API_KEY, INBOX_TOKEN, SIGNING_KEY
+}
