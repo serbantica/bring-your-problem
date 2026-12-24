@@ -12,8 +12,8 @@ repo: "https://github.com/serbantica/bring-your-problem"
 live_url: ""
 intent_owner: "Serban"
 publish_check:
-  passed: false
-  date: ""
+  passed: true
+  date: "2026/12/24"
 ---
 
 # Let's play with your problem
