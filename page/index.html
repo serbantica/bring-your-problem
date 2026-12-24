@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's play with your problem</title>
+<meta name="description" content="Tell me what goes wrong today. You leave with a draft a demo can be built from, or with a good reason not to build.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--fg:#1e1f24;--body:#3a3d46;--muted:#6b6f7d;--bg:#fff;--soft:#f6f6fa;--line:#e8e8f0;--accent:#4f46e5;--accent-soft:#eef0ff;--ai:#1384c2;--pass:#166534;--pass-soft:#e8f7ee;--warn:#9a3412;--warn-soft:#fff6ed;--radius:14px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:47.5rem;padding:0 1.25rem 4rem;font:1.0625rem/1.6 Geist,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--accent)}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin:0}
+h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
+.back{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:1rem 0;font-size:.95rem}
+.host{display:flex;gap:1rem;align-items:center;margin:.5rem 0 1rem}
+.host p{margin:.25rem 0 0;color:var(--body)}
+.ai{color:var(--ai)}
+.notice{background:var(--soft);border-radius:var(--radius);padding:.8rem 1rem;font-size:.92rem;color:var(--body);margin:0 0 1rem}
+#talk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+#talk li{max-width:88%;padding:.65rem .95rem;border-radius:var(--radius);overflow-wrap:anywhere;white-space:pre-line}
+#talk .q{align-self:flex-end;background:var(--accent-soft)}
+#talk .a{align-self:flex-start;border:1px solid var(--line)}
+#saved a{overflow-wrap:anywhere}
+#talk .verdict{border:2px solid var(--accent)}
+#talk .verdict strong{display:block;margin-bottom:.35rem}
+#talk .wait{color:var(--muted)}
+.from{display:block;margin-top:.5rem;font-size:.85rem;color:var(--muted);white-space:normal}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+/* The buttons of both groups wrap as one set. */
+.group{display:contents}
+button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:.5rem .95rem;min-height:2.75rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+textarea,input{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid #c9c9d6;border-radius:10px;color:var(--fg);background:#fff}
+label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-top:1.25rem}
+.card h2{margin-top:0}
+.muted{color:var(--muted);font-size:.9rem}
+.status{min-height:1.5rem;font-size:.95rem}
+#paper{border:1px solid var(--line);border-radius:var(--radius);padding:.25rem 1.1rem 1rem;overflow-wrap:anywhere}
+#paper h1{margin-top:1rem}#paper h2{font-size:1.05rem;margin:1.5rem 0 .4rem}
+#paper blockquote{margin:.75rem 0;color:var(--muted);font-size:.9rem}
+#paper em{color:var(--muted);font-size:.88em;font-style:normal}
+#paper ul,#paper ol{margin:0;padding-left:1.25rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top;min-width:7rem}
+#board{list-style:none;margin:0;padding:0}
+#board li{display:flex;gap:.75rem;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.pill{flex:none;align-self:flex-start;font-size:.8rem;padding:.1rem .6rem;border-radius:999px;background:var(--soft);color:var(--muted)}
+.pill.pass{background:var(--pass-soft);color:var(--pass)}
+.pill.fail{background:var(--warn-soft);color:var(--warn)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Site"><a href="https://serbantica.github.io/">← Home</a><a href="https://github.com/serbantica/bring-your-problem">How this is built</a></nav>
+<main>
+<header class="host">
+  <img src="https://serbantica.github.io/assets/aim-robot.png" alt="" width="64" height="79">
+  <div><h1>Let's play with your problem</h1><p>Tell me what goes wrong today. You leave with a draft a demo can be built from, or with a good reason not to build.</p></div>
+</header>
+
+<section id="play">
+<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. I keep the type of problem, the verdict and how far we got, never your words. Your draft is saved only if you say so, and deleted after 90 days. Please leave out names and secrets. Cloudflare counts visits to this page, without cookies.</p>
+<ol id="talk" aria-live="polite" aria-label="Conversation"></ol>
+<div class="row" id="choice" hidden>
+  <button class="main" type="button" id="more">Write the draft with me</button>
+  <button type="button" id="enough">That is enough for me</button>
+</div>
+<form id="ask">
+  <label for="answer" id="prompt">What does your program get wrong, or what problem or idea do you have?</label>
+  <textarea id="answer" rows="3" maxlength="1500" required></textarea>
+  <div class="row"><button class="main" type="submit">Send</button><button type="button" id="skip" hidden>I don't know</button></div>
+</form>
+<p class="muted" id="left"></p>
+</section>
+<p class="status" id="status" role="status"></p>
+
+<section id="result" hidden aria-label="Your draft">
+  <div id="paper"></div>
+  <div class="row"><button class="main" type="button" id="download">Download</button><button type="button" id="copy">Copy</button><button type="button" id="forget" hidden>Delete it now</button></div>
+  <p class="muted" id="kept"></p>
+</section>
+
+<section class="card" id="keep" hidden aria-labelledby="keep-title">
+  <h2 id="keep-title">Save it and share it with Serban?</h2>
+  <p class="muted">He can then read the draft above, not the conversation. You get a secret address to it, good for 30 days. It is deleted after 90 days, or sooner if you press Delete.</p>
+  <form id="save">
+    <label for="contact">How can he reach you? (optional)</label>
+    <input id="contact" maxlength="200" autocomplete="email" placeholder="Email or LinkedIn">
+    <div class="row"><button class="main" type="submit">Save</button></div>
+  </form>
+  <p class="status" id="saved" role="status"></p>
+</section>
+
+<section aria-labelledby="board-title">
+  <h2 id="board-title">How I am doing</h2>
+  <p class="muted">The criteria I was built against, and what was measured.</p>
+  <ul id="board"></ul>
+</section>
+</main>
+<script>
+(()=>{
+// Filled in when the page is published (repository variable PLAY_API).
+const API='__PLAY_API__';
+const open=/^https:\/\//.test(API)||/^http:\/\/localhost/.test(API);
+const $=id=>document.getElementById(id);
+const turns=[];
+let draft=null,id=null;
+const post=(path,body)=>fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const say=(kind,text)=>{const li=el('li',text,kind);$('talk').append(li);return li};
+const busy=on=>{for(const b of $('play').querySelectorAll('button'))b.disabled=on};
+const day=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+const TITLES={go:'Worth a prototype',conditional:'Worth a prototype, with a condition',early:'Not yet',no_ai:'You do not need AI for this'};
+const LAST="Yes, write the draft with me.";
+
+// Only the few marks our own drafts use. Everything goes in as text, never as HTML.
+function inline(node,s){
+  s.split(/(\*\*.+?\*\*|_\(.+?\)_|^_.+_$)/).forEach(p=>{
+    if(/^\*\*.+\*\*$/.test(p))node.append(el('strong',p.slice(2,-2)));
+    else if(/^_.+_$/.test(p))node.append(el('em',p.slice(1,-1)));
+    else node.append(p.replace(/\\\|/g,'|'));
+  });return node;
+}
+function paper(md){
+  const out=$('paper');out.replaceChildren();let list=null,table=null;
+  for(const l of md.split('\n')){
+    const m=l.match(/^(#{1,2}|>|-|\d+\.|\|) ?(.*)$/);
+    if(!m){list=table=null;continue}
+    const [,k,t]=m;
+    if(k==='#'||k==='##')out.append(inline(el(k==='#'?'h1':'h2'),t));
+    else if(k==='>')out.append(inline(el('blockquote'),t));
+    else if(k==='|'){
+      if(/^[-| ]+$/.test(t)&&t.includes('---'))continue;
+      const head=!table;if(head){const box=el('div','','scroll');table=el('table');box.append(table);out.append(box)}
+      const tr=el('tr');for(const c of t.replace(/\|$/,'').split(/(?<!\\)\|/))tr.append(el(head?'th':'td',c.trim().replace(/\\\|/g,'|')));table.append(tr);
+    }else{const tag=k==='-'?'ul':'ol';if(list?.localName!==tag){list=el(tag);out.append(list)}list.append(inline(el('li'),t))}
+  }
+}
+function show(md){draft=md;paper(md);$('result').hidden=false}
+
+async function send(text){
+  text=text.trim();if(!text)return;
+  const q=say('q',text),last=turns.filter(t=>t.kind).length===13;
+  const w=say('a wait',last?'Writing the draft, then checking it against your words. This can take a minute or two…':'Thinking…');
+  busy(true);$('status').textContent='';$('choice').hidden=true;w.scrollIntoView({block:'nearest'});
+  try{
+    const res=await post('/step',{turns:[...turns,{text}]});
+    if(res.status===429)throw new Error('You are quicker than I am. Try again in a minute.');
+    if(!res.ok)throw new Error('I lost my thread there. Please send that again.');
+    const r=await res.json();
+    if(r.closed){w.remove();$('ask').hidden=true;$('left').textContent='';$('status').textContent='I have used up my budget for this month. Concierge can still take a message for Serban: https://serbantica.github.io/concierge/';return}
+    turns.push({text});$('answer').value='';
+    if(r.kind==='draft'){
+      w.className='a';w.textContent='Here is your draft.';$('ask').hidden=true;$('left').textContent='';
+      show(r.markdown);$('keep').hidden=false;$('keep').dataset.sig=r.sig;$('result').scrollIntoView();return;
+    }
+    turns.push({kind:r.kind,text:r.text,sig:r.sig});
+    w.className='a';w.textContent=r.text;
+    if(r.kind==='verdict'){
+      w.className='a verdict';w.prepend(el('strong',TITLES[r.verdict]));
+      $('ask').hidden=true;$('choice').hidden=false;$('more').textContent=/^(go|conditional)$/.test(r.verdict)?'Write the draft with me':'Write the draft anyway';
+      $('left').textContent='The draft takes about seven more questions.';
+    }else{
+      $('ask').hidden=false;$('skip').hidden=false;$('prompt').textContent='Your answer';$('answer').rows=2;
+      $('left').textContent=r.left?`At most ${r.left} more ${r.left===1?'question':'questions'} after this one.`:'This is the last question.';
+      if(matchMedia('(hover:hover)').matches)$('answer').focus();
+    }
+    w.scrollIntoView({block:'nearest'});
+  }catch(e){w.remove();q.remove();if(text===LAST)$('choice').hidden=false;else $('answer').value=text;$('status').textContent=e instanceof TypeError?'I cannot reach my server. Please try again later.':e.message}
+  finally{busy(false)}
+}
+$('ask').addEventListener('submit',e=>{e.preventDefault();send($('answer').value)});
+$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('ask').requestSubmit()}});
+$('skip').addEventListener('click',()=>send("I don't know."));
+$('more').addEventListener('click',()=>send(LAST));
+$('enough').addEventListener('click',()=>{$('choice').hidden=true;$('left').textContent='Good. Nothing you wrote was kept. If you want Serban to know about it, Concierge can take a message.'});
+$('download').addEventListener('click',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([draft],{type:'text/markdown'}));a.download='draft.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy'}});
+$('save').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('save').querySelector('button');b.disabled=true;$('saved').textContent='Saving…';
+  try{
+    const res=await post('/save',{save:true,markdown:draft,sig:$('keep').dataset.sig,contact:$('contact').value});
+    if(!res.ok)throw 0;
+    const r=await res.json();id=r.id;$('save').hidden=true;$('forget').hidden=false;
+    const link=location.origin+location.pathname+'#'+id,a=el('a',link);a.href=link;
+    $('saved').replaceChildren('Saved. Your secret address, good until '+day(r.link_until)+': ',a);
+    $('kept').textContent='Deleted on '+day(r.delete_on)+'.';
+  }catch{b.disabled=false;$('saved').textContent='That did not go through. You can still download the draft.'}
+});
+$('forget').addEventListener('click',async()=>{
+  $('forget').disabled=true;
+  try{const res=await post('/forget',{id});if(!res.ok&&res.status!==404)throw 0;$('forget').hidden=true;$('kept').textContent='Deleted. This page still shows it until you close it.';$('keep').hidden=true;history.replaceState(null,'',location.pathname)}
+  catch{$('forget').disabled=false;$('kept').textContent='I could not delete it. Please try again.'}
+});
+
+const wanted=location.hash.slice(1);
+if(!open){$('play').querySelectorAll('form').forEach(f=>f.hidden=true);$('status').textContent='I am not on duty yet.'}
+else if(/^[0-9a-f]{32}$/.test(wanted)){
+  $('play').hidden=true;id=wanted;$('status').textContent='Fetching the draft…';
+  post('/draft',{id}).then(async res=>{
+    if(!res.ok)throw 0;const d=await res.json();$('status').textContent='';show(d.markdown);$('forget').hidden=false;
+    $('kept').textContent='Deleted on '+day(d.delete_on)+'.'+(d.contact?' Contact: '+d.contact:'');
+  }).catch(()=>{$('status').textContent='There is no draft at this address. It may have expired or been deleted.'});
+}
+const NAMES={C1:'Does not approve an idea that should not be built',C2:'A demo can be built from the draft alone',C3:'Puts no words in your mouth',C4:'Does not turn away a good idea',C5:'Keeps nothing you write unless you press Save',C6:'Costs little enough to stay open'};
+fetch('data.json').then(r=>r.json()).then(d=>{
+  for(const [c,name] of Object.entries(NAMES)){
+    const x=d.criteria?.[c]??{},li=el('li'),left=el('span',name);
+    left.append(el('br'),el('span',(x.value??'').replace(/^not measured yet: /,''),'muted'));
+    li.append(left,el('span',x.pass===true?'pass':x.pass===false?'fail':'not measured yet','pill '+(x.pass===true?'pass':x.pass===false?'fail':'')));$('board').append(li);
+  }
+}).catch(()=>{});
+})();
+</script>
+<!-- Visit counter, the same one as on the main site. The token is public by design.
+     Not loaded on a draft's own page: its address is secret. -->
+<script>
+if(!location.hash){const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "34043bdf5f164cf9b6c80d19b4ef3984"}';document.body.append(s)}
+</script>
+</body>
+</html>
