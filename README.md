@@ -38,7 +38,7 @@ Six criteria are designed to show whether this works: two measure the service (C
 
 ## Where it stands
 
-Built, not open to visitors yet. In the first two tests with a real AI model the first look did well on weak ideas, but only 4 and then 6 of 10 drafts were enough to build a demo from. The assistant was corrected after it, and the corrected version is not measured yet.
+Built, not open to visitors yet. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from; the limit is 8, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet.
 
 ## P — Problem: benefit and beneficiary
 

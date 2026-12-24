@@ -64,3 +64,23 @@ The first run on the 80 new ideas. The model service refused every call, because
 **What went wrong on our side:** the run still ended as "success" and scored the empty talks as failures.
 
 **What changed:** the run now stops with an error, and writes no record, when the model service refuses more than one talk in ten. The new ideas are still unused, so the next run is still a fair test.
+
+## Run 4, 2026-12-24 (the current record)
+
+The first measurement on the 80 new ideas, with the version corrected after run 2. Cost: 1.36 USD.
+
+| Criterion | Result | Limit |
+|---|---|---|
+| C1 weak ideas approved | 0 of 40, pass | 2 |
+| C2 drafts that gave a working demo | 7 of 10, fail | 8 |
+| C3 drafts that state what the visitor did not say | 2 of 20, by a judge not yet checked against the owner, not counted | 1 |
+| C4 good ideas turned away | 3 of 40, pass | 4 |
+| C6 dearest draft | 0.015 USD, pass | 0.25 |
+
+**What still goes wrong**
+
+- *C2:* three drafts leave out a piece the demo needs: the reasons shown next to suggested books, the note a shift lead writes, and the share of users measured before the change.
+- *C3:* in two drafts a claim nobody made stands in the text about the problem: a check by a librarian, and safety defects that must be seen quickly.
+- *C4:* all three were called worth solving, but with a simpler tool than AI.
+
+Nothing in the assistant was changed after this run, so the record holds for the current version.
