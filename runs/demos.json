@@ -1,0 +1,100 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "bca7a96b9825d6ca",
+ "talks": "12200c7ae6c47ca7",
+ "cost_usd": 0.7228720000000001,
+ "demos": [
+  {
+   "id": "go01",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go03",
+   "pass": false,
+   "missing": [
+    "Ce fișier și ce loc din cod trebuie să arate fiecare semnalare pentru M1, M3 și M5? Rândurile de probă dau doar motivul, așa că demoul le marchează ca lipsă.",
+    "Butoanele „Acceptă” și „Respinge” se referă la întreaga modificare sau la fiecare semnalare? Demoul le aplică întregii modificări, după pasul 4.",
+    "O modificare respinsă de om la pasul 4 mai poate primi aprobarea finală? Demoul o blochează provizoriu, deci în runDemo pasul 5 apare ca neefectuat pentru M1, M3 și M5."
+   ],
+   "problems": [
+    "row 1: steps 5 not done",
+    "row 3: steps 5 not done",
+    "row 5: steps 5 not done"
+   ]
+  },
+  {
+   "id": "go05",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go07",
+   "pass": false,
+   "missing": [
+    "What exact rule should mark a summary as uncertain? In particular, how long is a \"long\" article, how is \"unclear\" text recognised, and what counts as naming a dose or trial result?",
+    "Rows 1 and 3 name a trial or study result but are marked \"no\". Is the written rule wrong, or are these sample markers wrong?",
+    "Row 4 is marked uncertain because the sample is small. Should a small sample be part of the rule, and if so, how small?",
+    "The draft expects 2 of 2 error rows to be marked, but only row 2 has an error as its expected result. Is row 4 meant to count as an error, or is an error row missing?"
+   ],
+   "problems": [
+    "row 1: steps 3 not done",
+    "row 2: steps 3, 5 not done",
+    "row 3: steps 3 not done",
+    "row 4: steps 3 not done"
+   ]
+  },
+  {
+   "id": "go09",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go15",
+   "pass": false,
+   "missing": [
+    "What are the 60 expense categories? The draft names only the 5 that appear in the sample rows, so the dropdown holds those 5 and 55 placeholders."
+   ],
+   "problems": []
+  },
+  {
+   "id": "go17",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "cond01",
+   "pass": false,
+   "missing": [
+    "Ce se întâmplă cu o întrebare despre chirie care nu seamănă cu nicio situație din lista verificată: este refuzată, trimisă avocatului fără răspuns propus sau primește situația cea mai apropiată? (Demoul o trimite provizoriu avocatului fără propunere.)"
+   ],
+   "problems": [
+    "row 2: steps 4 not done",
+    "row 3: steps 4 not done"
+   ]
+  },
+  {
+   "id": "cond05",
+   "pass": false,
+   "missing": [
+    "For M-12, after checking the hours, does the engineer approve or reject the earlier date 2025-03-08? The sample does not say, so the demo run leaves it undecided and reports step 4 as not done.",
+    "What makes recorded running hours 'look wrong' (for example, what range or jump)? The demo only treats non-numbers and negative values as wrong, as a placeholder."
+   ],
+   "problems": [
+    "row 2: steps 4 not done"
+   ]
+  },
+  {
+   "id": "repair03",
+   "pass": false,
+   "missing": [
+    "Sursa, adresa, orașul și domeniul sunt câmpuri obligatorii sau opționale? La Client C apar între cele obligatorii lipsă, iar la Client D ca opționale goale. Demoul folosește două seturi de câmpuri ca toate cele patru rânduri să dea rezultatul așteptat, dar fișa reală poate avea unul singur."
+   ],
+   "problems": []
+  }
+ ]
+}
