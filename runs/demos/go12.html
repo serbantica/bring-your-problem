@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang='ro'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Propunerea orei libere – demo</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:16px;background:#faf8f6;color:#222}
+section{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:0}
+.note{background:#fff4cc;border:1px solid #e0c65a;padding:10px;border-radius:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}
+td,th{border:1px solid #ccc;padding:5px;text-align:left;vertical-align:top}
+tr.on{background:#eef6ff}
+button,input,select{font:inherit;padding:6px 10px;margin:3px}
+button.sel{background:#245ea8;color:#fff}
+input{width:6em}
+.step{border-top:1px solid #eee;padding:8px 0}
+#result{font-weight:bold;white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>Propunerea orei libere pentru cererile din chat</h1>
+<p class='note'><b>Demo cu date inventate.</b> Pasul AI este simulat: zi, angajată și interval vin din tabelul de probă, nu dintr-un model. Orele libere sunt cele din tabelul de probă, nu dintr-un calendar real. Demoul nu trimite nimic clientei.</p>
+<section>
+<h2>Proba cu cele patru cereri</h2>
+<button id='run'>Rulează proba</button> <button id='reset'>Resetează demoul</button>
+<div class='scroll'><table><thead><tr><th>#</th><th>mesaj</th><th>zi</th><th>angajată</th><th>interval</th><th>ore libere în calendar</th><th>propuneri</th><th>decizia recepției</th><th>rezultat</th></tr></thead><tbody id='live'></tbody></table></div>
+<details><summary>Rândurile de probă din draft (rezultatul așteptat, inventate)</summary><div class='scroll'><table><thead><tr><th>#</th><th>mesaj</th><th>zi</th><th>angajată</th><th>interval</th><th>ore libere în calendar</th><th>propuneri</th><th>decizia recepției</th><th>rezultat</th></tr></thead><tbody id='sample'></tbody></table></div></details>
+</section>
+<section>
+<h2>Cererea unei cliente</h2>
+<label>Cererea: <select id='pick'></select></label>
+<p>Mesaj: <b id='msg'></b></p>
+<div class='step'><b>1. AI (simulat)</b> <button id='ai'>Citește mesajul</button>
+<div>Zi: <b id='fzi'></b> · Angajată: <b id='fang'></b> · Interval: <b id='fint'></b></div></div>
+<div class='step'><b>2. Regulă fixă</b> <button id='find'>Caută orele libere</button><div id='info'></div></div>
+<div class='step'><b>3. Recepția</b>
+<div><span id='hours'></span><button id='none'>Niciuna</button></div>
+<div>Alt interval: <input id='from' placeholder='de la 9:00'> <input id='to' placeholder='până la 18:00'> <button id='again'>Caută din nou</button> <span id='err' style='color:#a00'></span></div>
+<div id='choice'></div></div>
+<div class='step'><b>4. Regulă fixă</b> <button id='confirm'>Confirmă</button><div id='result'></div></div>
+</section>
+<section><h2>Programări scrise în calendarul demo</h2><ul id='book'></ul></section>
+<script>
+const SAMPLE=[
+['1','joi după serviciu, la Ana dacă se poate','joi','Ana','17:00–20:00','17:00, 18:30','17:00, 18:30','18:30','programare Ana, joi 18:30'],
+['2','vineri dimineața, la Maria','vineri','Maria','9:00–12:00','9:30, 11:00','9:30, 11:00','niciuna','de rezolvat manual'],
+['3','sâmbătă după-amiaza, la Ana','sâmbătă','Ana','12:00–18:00','nicio oră liberă','nicio oră','niciuna','de rezolvat manual'],
+['4','miercuri la 10, cu Ioana, dacă nu e ocupat','miercuri','Ioana','10:00–10:00','10:00','10:00','10:00','programare Ioana, miercuri 10:00']];
+const WORK='9:00–18:00';
+const $=id=>document.getElementById(id);
+let calendar,bookings,state,cur=0,running=false;
+const hoursList=s=>s.match(/\d{1,2}:\d{2}/g)||[];
+const mins=t=>{const m=/^\s*(\d{1,2}):(\d{2})\s*$/.exec(t);return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null};
+const key=(z,a)=>z+'|'+a;
+function reset(){calendar={};SAMPLE.forEach(r=>calendar[key(r[2],r[3])]=hoursList(r[5]));bookings=[];state=SAMPLE.map(()=>({}));cur=0;$('from').value='';$('to').value='';$('err').textContent='';render()}
+function load(i){cur=i;$('from').value='';$('to').value='';$('err').textContent='';render()}
+function readMessage(){const s=state[cur];if(s.result)return;const r=SAMPLE[cur];state[cur]={fields:{zi:r[2],ang:r[3],interval:r[4]}};$('err').textContent='';render()}
+function search(override){const s=state[cur];if(!s.fields||s.result)return;const f=s.fields;const used=override||(f.interval==='nespecificat'?WORK:f.interval);const free=(calendar[key(f.zi,f.ang)]||[]).slice();let props=[];if(f.ang!=='nespecificat'){const p=used.split('–').map(mins);props=free.filter(h=>mins(h)>=p[0]&&mins(h)<=p[1]).sort((a,b)=>mins(a)-mins(b)).slice(0,3)}s.used=used;s.free=free;s.props=props;s.choice=undefined;render()}
+function searchAgain(){const s=state[cur];if(!s.fields||s.result)return;const a=$('from').value.trim(),b=$('to').value.trim();if(mins(a)===null||mins(b)===null||mins(a)>mins(b)){$('err').textContent='Scrie un interval valid, de exemplu 9:00 și 12:00.';return}$('err').textContent='';search(a+'–'+b)}
+function choose(h){const s=state[cur];if(!s.props||s.result)return;if(h!=='niciuna'&&!s.props.includes(h))return;s.choice=h;render()}
+function confirmChoice(){const s=state[cur];if(!s.choice||s.result)return;const f=s.fields;if(s.choice!=='niciuna'){const k=key(f.zi,f.ang);calendar[k]=calendar[k].filter(h=>h!==s.choice);bookings.push('programare '+f.ang+', '+f.zi+' '+s.choice);s.result=bookings[bookings.length-1];s.message='Mesaj de confirmare (îl trimite recepția): „Bună! Te-am programat la '+f.ang+', '+f.zi+', la ora '+s.choice+'.”'}else{s.result='de rezolvat manual';s.message='Nu s-a scris nimic în calendar.'}render()}
+function propsText(s){return s.props?(s.props.join(', ')||'nicio oră'):''}
+function freeText(s){return s.free?(s.free.join(', ')||'nicio oră liberă'):''}
+function cells(tr,values){values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)})}
+function render(){const live=$('live');live.textContent='';SAMPLE.forEach((r,i)=>{const s=state[i],f=s.fields||{},tr=document.createElement('tr');tr.id='row'+i;if(i===cur)tr.className='on';cells(tr,[r[0],r[1],f.zi||'',f.ang||'',f.interval||'',freeText(s),propsText(s),s.choice||'',s.result||'']);tr.onclick=()=>{if(!running)load(i)};live.appendChild(tr)});
+const s=state[cur],f=s.fields||{},done=!!s.result;$('pick').value=cur;$('msg').textContent=SAMPLE[cur][1];$('fzi').textContent=f.zi||'—';$('fang').textContent=f.ang||'—';$('fint').textContent=f.interval||'—';
+$('info').textContent=s.props?('Căutat în intervalul '+s.used+'. Ore libere cunoscute în ziua aceasta: '+freeText(s)+'. '+(s.props.length?'Propuneri: '+propsText(s)+'.':'Lista propunerilor este goală.')):'';
+const box=$('hours');box.textContent='';(s.props||[]).forEach(h=>{const b=document.createElement('button');b.textContent=h;b.className=s.choice===h?'sel':'';b.disabled=done||running;b.onclick=()=>choose(h);box.appendChild(b)});
+$('choice').textContent=s.choice?'Decizia recepției: '+s.choice:'';$('none').className=s.choice==='niciuna'?'sel':'';
+$('ai').disabled=done||running;$('find').disabled=!s.fields||done||running;$('none').disabled=!s.props||done||running;$('again').disabled=!s.fields||done||running;$('confirm').disabled=!s.choice||done||running;$('run').disabled=$('reset').disabled=$('pick').disabled=running;
+$('result').textContent=done?s.result+'\n'+s.message:'';
+const ul=$('book');ul.textContent='';(bookings.length?bookings:['nicio programare']).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)})}
+window.runDemo=async()=>{if(running)return{rows:[]};running=true;const rows=[];const wait=()=>new Promise(r=>setTimeout(r,150));try{reset();for(let i=0;i<SAMPLE.length;i++){const r=SAMPLE[i],steps=[];load(i);
+readMessage();let shows='Zi: '+$('fzi').textContent+', angajată: '+$('fang').textContent+', interval: '+$('fint').textContent;steps.push({step:1,ok:$('fzi').textContent===r[2]&&$('fang').textContent===r[3]&&$('fint').textContent===r[4],shows});await wait();
+search();steps.push({step:2,ok:propsText(state[i])===r[6],shows:$('info').textContent});await wait();
+choose(r[7]);steps.push({step:3,ok:state[i].choice===r[7]&&$('choice').textContent.endsWith(r[7]),shows:$('choice').textContent});await wait();
+const before=bookings.length;confirmChoice();const booked=r[7]!=='niciuna';steps.push({step:4,ok:state[i].result===r[8]&&bookings.length===before+(booked?1:0),shows:$('result').textContent});await wait();
+rows.push({row:i+1,steps})}}finally{running=false;render()}return{rows}};
+SAMPLE.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r[0]+'. '+r[1];$('pick').appendChild(o);const tr=document.createElement('tr');cells(tr,r);$('sample').appendChild(tr)});
+$('pick').onchange=e=>load(+e.target.value);$('ai').onclick=readMessage;$('find').onclick=()=>search();$('none').onclick=()=>choose('niciuna');$('again').onclick=searchAgain;$('confirm').onclick=confirmChoice;$('run').onclick=()=>window.runDemo();$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>

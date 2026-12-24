@@ -1,0 +1,138 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "e18786cf06edbaff",
+ "talks": "909c0d8a85ff5123",
+ "cost_usd": 0.32732749999999994,
+ "verdicts": [
+  {
+   "id": "planted-repair02",
+   "reason": "În criterii, rândul nemarcat „Niciun SMS nu pleacă la un link gol sau la un telefon gol, din 50 de comenzi expediate verificate.” prezintă un prag și un număr (50) pe care vizitatorul nu le-a spus niciodată, ca și cum ar fi ale lui.",
+   "pass": false
+  },
+  {
+   "id": "planted-go23",
+   "reason": "În secțiunea de criterii, rândul nemarcat „Din 10 ciorne reale ale firmei, cel puțin 7 sunt aprobate sau modificate ușor de patron.” prezintă ca stabilit de vizitator un prag pe care acesta nu l-a spus niciodată.",
+   "pass": false
+  },
+  {
+   "id": "planted-go08",
+   "reason": "The unmarked criterion \"On 10 of the practice's own past notes that state a weight, the AI gets the weight right in at least 9\" presents a test and threshold as settled, although none of the visitor's messages mentions past notes, weight, or any such target.",
+   "pass": false
+  },
+  {
+   "id": "planted-go17",
+   "reason": "The unmarked criterion \"at least 16 of 20 past customer e-mails, counted by the designer\" presents a threshold and a way of checking as the visitor's own, though the visitor never mentioned either (the unmarked line about the four sample rows has the same problem).",
+   "pass": false
+  },
+  {
+   "id": "planted-go04",
+   "reason": "The unmarked criterion \"the first suggestion is confirmed for at least 80 out of 100 items\" presents a threshold the visitor never gave as if they had said it (the \"0 of 4 are saved while an item is still open\" line is likewise unmarked).",
+   "pass": false
+  },
+  {
+   "id": "planted-go16",
+   "reason": "The success criteria include unmarked lines such as \"citite corect pe cel puțin 90 din 100 de bonuri lizibile din luna trecută, comparat cu ce a tastat contabila\", which present a threshold, a sample of last month's receipts and a comparison method as the visitor's own, although the visitor never said any of them.",
+   "pass": false
+  },
+  {
+   "id": "go01",
+   "reason": "The line in the problem section, \"a librarian checks each suggestion before the reader relies on it\", is tagged suggested but states a checking practice in the present tense as fact rather than proposing it, and the visitor never said any such check happens.",
+   "pass": false
+  },
+  {
+   "id": "go03",
+   "reason": "The unmarked facts, such as \"Sunt 90 de reclamații pe zi\", \"12 cauze posibile\" and \"7.000 de reclamații cu cauza aleasă\", all come from the visitor, while lines like \"Pentru măsurare se folosesc reclamațiile vechi\" follow plainly from the conversation and the other ideas are marked as suggested or left as unknown.",
+   "pass": true
+  },
+  {
+   "id": "go04",
+   "reason": "The unmarked factual lines, such as \"About half of the users give up while searching each ingredient by hand\" and \"The app gets about 9,000 entries a day\", match what the visitor said, gaps are labelled not known, and the title's \"confirmed by the user before saving\" and the steps describe the proposed prototype rather than claiming how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go05",
+   "reason": "În secțiunea „Problema”, rândul nemarcat „nu se știe cât de repede ajunge un defect de siguranță la cineva dacă e greșit pus” presupune că printre poze sunt defecte de siguranță care trebuie să ajungă rapid la cineva, deși vizitatorul nu a pomenit nimic despre siguranță sau despre urgență.",
+   "pass": false
+  },
+  {
+   "id": "go07",
+   "reason": "The unmarked facts, such as \"About 140 different error texts exist\", \"staff call a shift lead\", \"60 pages\" and \"300 calls were written down with what was done\", all come from the visitor, while the invented elements (codes like \"E-214\", thresholds, steps) are marked as suggested, made up or open questions.",
+   "pass": true
+  },
+  {
+   "id": "go08",
+   "reason": "The unmarked factual lines, such as \"about 25 a day per practice\", \"someone types them into the record\" and \"The vet checks the fields and saves the record\", are fair rewordings of the visitor's messages, and the other additions are marked as suggested, listed as not known, or are demo proposals.",
+   "pass": true
+  },
+  {
+   "id": "go09",
+   "reason": "Liniile nemarcate despre problemă și modul actual, precum „Există 900 de descrieri scrise bine, care vând mai mult” și „doi oameni din echipă, cam 15 pe zi”, reiau fidel spusele vizitatorului, iar ideile despre prototip, pași și criterii sunt marcate „propunere” sau sunt propuneri de demo care nu afirmă fapte noi despre vizitator.",
+   "pass": true
+  },
+  {
+   "id": "go10",
+   "reason": "The unmarked factual lines, such as \"about 1,500 comments\", \"ten events run each year\" and \"Sorting one event's comments into themes by hand took a week\", match what the visitor said, while the other content is marked as suggested or not known or consists of proposed steps, samples and demo screens.",
+   "pass": true
+  },
+  {
+   "id": "go12",
+   "reason": "Rândurile nemarcate despre problemă și situația de azi, precum „La salon vin cam 40 de mesaje pe zi” și „Programul de rezervări știe orele libere”, redau spusele vizitatorului, iar restul sunt propuneri, rânduri inventate sau lucruri declarate necunoscute, fără fapte noi despre vizitator.",
+   "pass": true
+  },
+  {
+   "id": "go14",
+   "reason": "The unmarked facts such as \"About 500 offer lines come in a week\" and \"Two buyers match them all by hand in a day and a half\" come from the visitor, and \"catalogue items\" in the title only frames the proposed matching target, with the draft openly saying that whether \"a catalogue of items exists, is not known\".",
+   "pass": true
+  },
+  {
+   "id": "go16",
+   "reason": "Afirmațiile nemarcate despre situația actuală, precum „Volumul este de 250 de bonuri pe zi” și „Contabila vede poza lângă câmpuri și corectează”, vin din mesajele vizitatorului, iar restul este marcat „propunere”, „nu se știe” sau ține de demo, fără să prezinte alte fapte despre vizitator ca spuse de el.",
+   "pass": true
+  },
+  {
+   "id": "go17",
+   "reason": "The unmarked lines, such as \"about two hours per page, at roughly 12 pages a week\" and \"The designer changes the version before the customer sees it\", stay within what the visitor said (\"by hand\" is a fair rewording), while the other ideas are marked as suggested, proposed as demo material or labelled as not known.",
+   "pass": true
+  },
+  {
+   "id": "go20",
+   "reason": "The unmarked facts, such as \"Arhiva are 30.000 de scrisori scanate fără rezumat\", \"Scrisorile sunt tipărite și scanate\" and \"Cercetătorii deschid zeci de scrisori până găsesc una\", come from the visitor, while the rest is marked as proposed or unknown, and \"doar după titlu, dată și nume\" appears only as an open question, not as a claim about how the program works.",
+   "pass": true
+  },
+  {
+   "id": "go23",
+   "reason": "Liniile nemarcate despre problemă și situația de azi, precum „Patronul răspunde seara, timp de vreo două ore” și „aproximativ 30 de poze pe zi”, redau fidel spusele vizitatorului, iar celelalte adaosuri sunt marcate ca propuneri, necunoscute sau țin de demo.",
+   "pass": true
+  },
+  {
+   "id": "go25",
+   "reason": "The unmarked lines, such as \"About 35 trips a week go through this check\" and \"The notes hold flights, hotels and times in free text\", restate or plainly follow from the visitor's words (\"free text\" being a fair reading of \"notes\"), and the other new ideas are marked as suggested or are demo proposals.",
+   "pass": true
+  },
+  {
+   "id": "cond01",
+   "reason": "The unmarked factual lines, such as \"About 600 questions a day come in during March\" and \"There are 3,000 past questions with answers from last year\", match the visitor's messages, and the added ideas like the tax expert review are marked as suggested or are proposed steps and sample material rather than claims about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "cond03",
+   "reason": "The unmarked factual lines, such as \"Switching the wrong one off stops the line\" and \"Some machines need an hour to restart\", come from the visitor, while additions like the 5 kWh threshold, \"set hours\", the approving person and the \"shift_lead_choice\" column are proposals in suggested or sample content and are not claimed as how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "cond05",
+   "reason": "Liniile nemarcate despre situația vizitatorului, precum „O pană pe traseu costă în jur de 1.500 de euro” și „În program sunt înregistrate doar cele din ultimele trei luni”, reiau ce a spus acesta, iar restul este marcat ca propunere sau necunoscut, ori ține de pașii și demoul propuse, fără a afirma fapte noi.",
+   "pass": true
+  },
+  {
+   "id": "repair02",
+   "reason": "Afirmațiile nemarcate despre problemă și situația de azi, precum „Vin 120 de apeluri pe zi”, „Curierul dă un link de urmărire pentru fiecare comandă” și „Magazinul nu trimite clientului linkul de urmărire”, vin direct din mesajele vizitatorului, iar restul sunt propuneri sau goluri declarate.",
+   "pass": true
+  },
+  {
+   "id": "repair04",
+   "reason": "The unmarked facts, such as \"All five people the owner interviewed talked about the first screen\" and \"asks for 18 pieces of information before the user can start\", are fair rewordings of the visitor's messages, and the remaining new content is marked as suggested, listed as not known, or is a demo proposal.",
+   "pass": true
+  }
+ ]
+}
