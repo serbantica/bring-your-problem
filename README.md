@@ -9,7 +9,7 @@ solution:
   agents: "One LLM agent that asks, judges and writes, and a second look with a script that checks what it says"
 declared_stage: concept
 repo: "https://github.com/serbantica/bring-your-problem"
-live_url: ""
+live_url: "https://serbantica.github.io/bring-your-problem/"
 intent_owner: "Serban"
 publish_check:
   passed: true
@@ -38,7 +38,7 @@ Six criteria are designed to show whether this works: two measure the service (C
 
 ## Where it stands
 
-Built, not open to visitors yet. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from; the limit is 8, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet.
+Open to visitors since 24 December 2026, at https://serbantica.github.io/bring-your-problem/. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from, and at least 8 are needed, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet.
 
 ## P — Problem: benefit and beneficiary
 
