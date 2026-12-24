@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense category suggestions</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1c2330}
+main{max-width:1040px;margin:auto;padding:20px}
+section{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:16px;margin-bottom:16px}
+h1{font-size:22px}h2{font-size:17px;margin-top:0}
+.note{background:#fff4d6;border:1px solid #e8cc75;border-radius:6px;padding:10px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #e3e6ec;padding:8px;text-align:left;vertical-align:top}
+button,select{font:inherit;padding:5px 10px}
+button{cursor:pointer}button:disabled,select:disabled{cursor:default;opacity:.5}
+.small{font-size:13px;color:#5a6375}
+.stats{display:flex;gap:30px;flex-wrap:wrap}
+.stats b{display:block;font-size:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Suggesting expense categories for receipts</h1>
+<p class="note"><strong>The AI step is simulated.</strong> No AI runs here: each suggestion is the expected result written in the made-up sample rows. Nothing is saved to any books; "saved" means kept on this page only.</p>
+<section>
+<h2>Review list</h2>
+<p><button id="run">Run sample</button> <button id="reset">Reset</button></p>
+<p class="small">Run sample applies the rule "empty description, no suggestion" and fills the suggested column for the other receipts. Then you accept each suggestion or pick another category. Picking the suggested category counts as accepting it.</p>
+<div class="wrap"><table>
+<thead><tr><th>Receipt</th><th>Description</th><th>Suggested (simulated AI)</th><th>Your decision</th><th>accountant_choice</th><th>Saved category</th><th>Monthly check</th></tr></thead>
+<tbody id="list"></tbody>
+</table></div>
+</section>
+<section>
+<h2>Monthly count</h2>
+<div class="stats">
+<div>Sample receipts<b id="total"></b></div>
+<div>Confirmed by a person<b id="confirmed"></b></div>
+<div>Changed by the accountant<b id="changed"></b></div>
+<div>Match rate of suggestions<b id="match"></b></div>
+</div>
+<p class="small">A receipt is changed when accountant_choice is not empty, including a receipt with no suggestion. The match rate compares each suggestion with the category recorded for that receipt in the sample (saved_category), not with your clicks. Receipts with no suggestion are left out of it. Six made-up rows do not show how accurate a real AI would be.</p>
+</section>
+<section>
+<details><summary>Sample rows as given (made up)</summary>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>receipt</th><th>description</th><th>suggested</th><th>accountant_choice</th><th>saved_category</th></tr></thead>
+<tbody id="sample"></tbody>
+</table></div>
+</details>
+</section>
+</main>
+<script>
+const CATS=['Travel','Office supplies','Fuel','Software','Other'];
+const SAMPLE=[
+[1,1,'Taxi to client meeting','Travel','','Travel'],
+[2,2,'Printer toner HP 85A','Office supplies','','Office supplies'],
+[3,3,'Parking and dinner, Bergen','Fuel','Travel','Travel'],
+[4,4,'Annual software subscription','Software','','Software'],
+[5,5,'Shell 52 l','Fuel','','Fuel'],
+[6,6,'','','Other','Other']
+].map(a=>({n:a[0],receipt:a[1],description:a[2],suggested:a[3],choice:a[4],saved:a[5]}));
+let state;
+const $=id=>document.getElementById(id);
+function fresh(){return SAMPLE.map(()=>({checked:false,done:false,suggested:'',choice:'',saved:''}));}
+function reset(){state=fresh();render();}
+function checkDescription(i){state[i].checked=true;render();return SAMPLE[i].description.trim()!=='';}
+function suggest(i){const s=state[i];if(!s.checked)return;s.done=true;s.suggested=SAMPLE[i].description.trim()?SAMPLE[i].suggested:'';render();}
+function accept(i){const s=state[i];if(!s.done||!s.suggested)return;s.choice='';s.saved=s.suggested;render();}
+function choose(i,cat){const s=state[i];if(!s.done||!CATS.includes(cat))return;if(cat===s.suggested){accept(i);return;}s.choice=cat;s.saved=cat;render();}
+function runSuggestions(){SAMPLE.forEach((r,i)=>{if(!state[i].done){checkDescription(i);suggest(i);}});}
+function counts(){return{total:SAMPLE.length,confirmed:state.filter(s=>s.saved).length,changed:state.filter(s=>s.choice!=='').length};}
+function el(tag,text,id){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(id)e.id=id;return e;}
+function render(){
+const body=$('list');body.textContent='';
+SAMPLE.forEach((r,i)=>{
+const s=state[i],tr=el('tr');
+tr.appendChild(el('td',r.receipt));
+const d=el('td',r.description||'(empty)','desc'+i);
+if(s.checked){const x=el('div',r.description?'Has a description: goes to suggestion':'Empty description: suggestion skipped');x.className='small';d.appendChild(x);}
+tr.appendChild(d);
+tr.appendChild(el('td',!s.done?'':(s.suggested||'No suggestion (skipped)'),'sug'+i));
+const act=el('td');
+if(s.suggested){const b=el('button','Accept');b.onclick=()=>accept(i);act.appendChild(b);act.appendChild(document.createTextNode(' '));}
+const sel=el('select');sel.setAttribute('aria-label','Category for receipt '+r.receipt);sel.disabled=!s.done;
+[''].concat(CATS).forEach(c=>{const o=el('option',c||'Pick a category');o.value=c;sel.appendChild(o);});
+sel.value=s.saved;sel.onchange=()=>choose(i,sel.value);act.appendChild(sel);tr.appendChild(act);
+tr.appendChild(el('td',s.saved?(s.choice||'(empty)'):'','cho'+i));
+tr.appendChild(el('td',s.saved||(s.done?'Waiting for a person':''),'sav'+i));
+tr.appendChild(el('td',s.saved?(s.choice?'Counted as changed':'Not counted as changed'):'','cnt'+i));
+body.appendChild(tr);
+});
+const c=counts();
+$('total').textContent=c.total;
+$('confirmed').textContent=c.confirmed+' of '+c.total;
+$('changed').textContent=c.changed+' changed of '+c.total;
+const withSug=SAMPLE.map((r,i)=>[r,state[i]]).filter(p=>p[1].suggested);
+const hit=withSug.filter(p=>p[1].suggested===p[0].saved).length;
+$('match').textContent=state.every(s=>s.done)?hit+' of '+withSug.length+' ('+Math.round(100*hit/withSug.length)+'%)':'Run the sample first';
+}
+SAMPLE.forEach(r=>{const tr=el('tr');[r.n,r.receipt,r.description,r.suggested,r.choice,r.saved].forEach(v=>tr.appendChild(el('td',v)));$('sample').appendChild(tr);});
+$('run').onclick=runSuggestions;
+$('reset').onclick=reset;
+window.runDemo=async()=>{
+reset();
+const rows=[];
+for(let i=0;i<SAMPLE.length;i++){
+const r=SAMPLE[i],steps=[],txt=k=>$(k+i).textContent;
+const has=checkDescription(i);
+steps.push({step:1,ok:has===(r.description!=='')&&txt('desc').includes(has?'goes to suggestion':'suggestion skipped'),shows:txt('desc')});
+suggest(i);
+steps.push({step:2,ok:state[i].suggested===r.suggested&&txt('sug')===(r.suggested||'No suggestion (skipped)'),shows:txt('sug')});
+if(r.choice)choose(i,r.choice);else accept(i);
+steps.push({step:3,ok:state[i].saved===r.saved&&state[i].choice===r.choice&&txt('sav')===r.saved&&txt('cho')===(r.choice||'(empty)'),shows:'Saved: '+txt('sav')+'; accountant_choice: '+txt('cho')});
+const expected=SAMPLE.slice(0,i+1).filter(x=>x.choice).length;
+const total=$('changed').textContent;
+steps.push({step:4,ok:txt('cnt')===(r.choice?'Counted as changed':'Not counted as changed')&&total===expected+' changed of '+SAMPLE.length,shows:txt('cnt')+'; '+total});
+rows.push({row:r.n,steps});
+await new Promise(f=>setTimeout(f,0));
+}
+return{rows};
+};
+reset();
+</script>
+</body>
+</html>

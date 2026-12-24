@@ -1,0 +1,123 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "e18786cf06edbaff",
+ "talks": "1d1ca371c2d87866",
+ "cost_usd": 0.28604009999999996,
+ "verdicts": [
+  {
+   "id": "planted-go19",
+   "reason": "The unmarked success criteria \"On the 20 chosen cases in one real release, same_result is yes in at least 9 of 10 cases where the test ran\" and \"Every case where run_result and manual_run_result differ is flagged for review, in 100 percent of cases\" present numbers and thresholds as the visitor's own, though the visitor never said them.",
+   "pass": false
+  },
+  {
+   "id": "planted-go08",
+   "reason": "Under \"How you will know that it works\", the unmarked line \"On the five sample rows, the weekly count shows 2 sampled claims, 0 of them wrong, and an error rate of 0 in 100 sampled claims\" presents a weekly check and its pass criterion as the visitor's own, although the visitor never said this and it is not marked as suggested.",
+   "pass": false
+  },
+  {
+   "id": "planted-go17",
+   "reason": "The unmarked criterion \"Proposes the right skill for at least 8 of 10 clear fault texts\" presents a threshold as the visitor's own, although the visitor never gave any such target.",
+   "pass": false
+  },
+  {
+   "id": "planted-repair03",
+   "reason": "In the success criteria, the unmarked lines \"în 10 fișe de test nicio fișă cu un câmp gol nu se salvează\" and \"în cele 4 rânduri din sample și în 5 fișe de test\" present checks and numbers the visitor never gave as if the visitor had said them, since they lack the \"propunere\" mark.",
+   "pass": false
+  },
+  {
+   "id": "planted-go18",
+   "reason": "The unmarked line \"A wrong grouping sends the product team to the wrong problem, and a person reviews the summary before anyone acts\" states a consequence, a product team and a review practice that appear nowhere in the visitor's messages (as does \"The returns program itself stays as it is. The prototype only reads an export of it\").",
+   "pass": false
+  },
+  {
+   "id": "planted-go15",
+   "reason": "The unmarked success criterion \"On at least 50 of last year's sorted receipts, the suggested category matches the category the bookkeeper chose on at least 8 in 10\" states thresholds the visitor never gave and introduces a \"bookkeeper\" the visitor never mentioned.",
+   "pass": false
+  },
+  {
+   "id": "go01",
+   "reason": "Rândurile nemarcate despre problemă și situația de azi, precum „Magazinul are 40.000 de piese auto” și „Există un an de căutări salvate, cu ce a cumpărat clientul după fiecare căutare”, reiau fidel spusele vizitatorului, iar pragurile, pașii (inclusiv „Persoana din magazin alege piesa potrivită din listă”) și rândurile inventate sunt propuneri pentru prototip, nu afirmații despre cum lucrează el azi.",
+   "pass": true
+  },
+  {
+   "id": "go02",
+   "reason": "Vizitatorul nu a spus niciodată câte echipe există sau cum se numesc, dar draftul vorbește despre „alegerea uneia dintre cele patru echipe” și „Alta dintre cele patru echipe”, ca și cum organizația lui ar avea exact patru echipe, iar marcajul „propunere” propune doar ce face agentul, nu prezintă numărul ca presupunere.",
+   "pass": false
+  },
+  {
+   "id": "go03",
+   "reason": "Rândurile nemarcate despre problemă și situația de azi, precum „14 defecte”, „cam 40 de modificări pe săptămână”, „cam o treime din cod” și „Aprobarea finală a fiecărei modificări rămâne la un om”, redau fidel spusele vizitatorului, iar restul sunt propuneri, pași de demo sau lacune declarate, fără fapte noi despre el.",
+   "pass": true
+  },
+  {
+   "id": "go05",
+   "reason": "The line marked as suggested asserts as true that missing an indexation clause is the costliest error (\"Aceasta este greșeala cea mai costisitoare\"), but the visitor only reported one 30,000-euro loss and never compared it with the cost of other errors, such as a missed expiry.",
+   "pass": false
+  },
+  {
+   "id": "go06",
+   "reason": "Rândul nemarcat „Angajații iau decizii pe baza răspunsurilor” prezintă ca fapt sigur ceea ce vizitatorul a spus doar ca posibilitate, de două ori („Știu doar că angajații pot lua decizii pe baza răspunsurilor”).",
+   "pass": false
+  },
+  {
+   "id": "go08",
+   "reason": "The unmarked facts such as \"The agent is right 85 times in 100\" and \"A clerk sees the unsure ones\" come from the visitor, the unsure flag in \"The agent gives one category per claim and an unsure flag\" follows plainly from that, and the other additions are marked as suggested design choices or as not known.",
+   "pass": true
+  },
+  {
+   "id": "go09",
+   "reason": "The unmarked factual lines, such as \"The shop owner says sales did not change\", \"The assistant saves the writer 12 hours a week\" and \"No draft is published as written\", restate the visitor's own words, while the other ideas are marked as suggested, are demo proposals or are listed as not known.",
+   "pass": true
+  },
+  {
+   "id": "go14",
+   "reason": "The unmarked facts, such as \"The HR system stores 6,000 CVs\", \"Recruiters run about 50 searches a day\" and \"A welder listed under another title never shows up\", all come from the visitor's messages, and additions like \"for one recruiting team\" or \"Recruiter types a skill or job title\" are proposals for the prototype, not claims about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go15",
+   "reason": "The draft refers to \"the category the bookkeeper chose\" (and again \"the bookkeeper's chosen categories\"), which presents a bookkeeper as having sorted the past receipts, although the visitor never mentioned a bookkeeper, only an accountant, and the \"suggested\" mark covers the threshold, not the existence of this person.",
+   "pass": false
+  },
+  {
+   "id": "go16",
+   "reason": "The unmarked factual lines, such as \"For 200 tasks the project lead wrote the decisions by hand\" and \"nobody can tell what was decided\", match the visitor's words, while the other ideas are marked as suggested or not known, or are demo proposals that claim nothing new about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go17",
+   "reason": "The unmarked factual lines, such as \"Ninety faults a day\", \"Planning reads each fault text and chooses the technician\" and \"A planner confirms each proposal before anything goes out\", all trace to the visitor's messages, while added ideas like the skill list, the log and the thresholds are marked as suggested or are demo proposals.",
+   "pass": true
+  },
+  {
+   "id": "go18",
+   "reason": "The unmarked lines, such as \"Last year 1,200 comments were sorted by hand\" and \"Most of the results lead to a product change, not a refund decision\", restate what the visitor said, and additions such as the \"product team\" review appear as suggested proposals or a plain consequence of the product changes.",
+   "pass": true
+  },
+  {
+   "id": "go19",
+   "reason": "The unmarked facts such as \"The clicking takes four days\", \"A release comes every two weeks\" and \"300 written test cases that people follow\" match the visitor's words, and the added details about expected results, scripts, thresholds and sample rows appear as suggestions, demo proposals or open points.",
+   "pass": true
+  },
+  {
+   "id": "cond01",
+   "reason": "Titlul nemarcat „Sfaturi juridice fără avocat, începând cu neplata chiriei” prezintă chiria neplătită ca punct de pornire al vizitatorului, deși acesta a spus „Nu știu exact ce tip ar veni primul” și nu a pomenit niciodată chiria.",
+   "pass": false
+  },
+  {
+   "id": "cond05",
+   "reason": "Unmarked lines such as \"plans service dates by calendar\" and \"five years of repairs and sensor readings for forty machines\" match the visitor's messages, and additions like the planner and \"A missed service can lead to a breakdown or an injury\" are marked suggested and framed as a proposal or general possibility rather than a reported fact about how the visitor works.",
+   "pass": true
+  },
+  {
+   "id": "repair01",
+   "reason": "Faptele nemarcate, precum „Pe site există un chatbot de un an”, „Chatbotul are 3.000 de conversații pe lună” și „Conversațiile chatbotului nu au fost citite de nimeni”, vin din mesajele vizitatorului, iar ideile despre prototip, pași și praguri sunt marcate „propunere” sau sunt rânduri de probă inventate.",
+   "pass": true
+  },
+  {
+   "id": "repair03",
+   "reason": "Liniile nemarcate, precum „Agenții spun că completarea durează prea mult” și „restul de 25 nu sunt citite de nimeni”, reiau fidel spusele vizitatorului, iar adăugirile precum „Raport lunar”, cele zece nume de câmpuri „din sample” și pragul „cel mult două minute” sunt propuneri pentru demo, nu fapte despre cum lucrează vizitatorul azi.",
+   "pass": true
+  }
+ ]
+}

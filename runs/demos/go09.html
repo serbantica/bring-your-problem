@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Checking AI-drafted product descriptions</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d232a;line-height:1.45}
+h1{font-size:1.4rem}h2{font-size:1.1rem}
+.note{background:#fff5d6;border:1px solid #e3c766;padding:10px;border-radius:6px}
+button{font:inherit;padding:6px 14px;margin:4px 6px 4px 0;cursor:pointer}
+button:disabled{cursor:default}
+label{display:block;margin-top:10px;font-weight:600}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:6px}
+textarea[readonly]{background:#f2f4f6}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border:1px solid #ccd2d8;padding:5px 7px;text-align:left;vertical-align:top}
+.flag{color:#a3150f;font-weight:600}
+nav button[aria-pressed=true]{font-weight:700;border-bottom:3px solid #1d5fbf}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Checking AI-drafted product descriptions before they go live</h1>
+<p class='note'><b>The AI step is simulated.</b> No AI runs here. For the four made-up sample rows, the draft shown is the sample's draft_text. For any other specs, you can type a stand-in draft yourself and the rule checks it. Nothing is published and nothing goes to a shop.</p>
+<nav><button id='navDraft' aria-pressed='true'>Draft screen</button><button id='navLog' aria-pressed='false'>Log screen</button><button id='runBtn'>Run all sample rows</button></nav>
+<p id='runOut' role='status'></p>
+<main id='main'>
+<section id='draftScreen'>
+<h2>Draft screen</h2>
+<div>Sample rows (made up): <span id='samples'></span></div>
+<label for='name'>Product name</label><input id='name'>
+<label for='specs'>Specs (one line, parts separated by semicolons)</label><input id='specs' placeholder='Capacity 1.7 L; steel; 2 kW'>
+<button id='draftBtn'>Draft</button>
+<label for='text'>Draft text</label><textarea id='text' rows='4' readonly></textarea>
+<p id='source'></p>
+<button id='checkBtn' hidden>Check my typed draft</button>
+<div><b>Flags:</b> <span id='flags'>no draft yet</span></div>
+<p><button id='keepBtn' disabled>Keep</button><button id='editBtn' disabled>Edit</button><button id='saveBtn' hidden>Save edit as approved</button><button id='rejectBtn' disabled>Reject</button></p>
+<p id='msg' role='status'></p>
+<p><small>The rule only looks for spec words that are missing and numbers that are not in the specs. It does not judge tone, and it does not catch other added claims (for example 'padded straps' or 'gift box' in the samples). The writer still reads every draft.</small></p>
+</section>
+<section id='logScreen' hidden>
+<h2>Log screen</h2>
+<p id='stats'></p>
+<table><thead><tr><th>Product</th><th>Flags</th><th>Decision</th><th>Seconds</th><th>Made by</th></tr></thead><tbody id='logBody'></tbody></table>
+<h2>Approved drafts</h2>
+<table><thead><tr><th>Product</th><th>Approved text</th></tr></thead><tbody id='okBody'></tbody></table>
+<p><small>The log is kept in this browser where the browser allows it. Seconds from the automatic run are machine time, not the writer's time.</small></p>
+</section>
+</main>
+<script>
+'use strict';
+const SAMPLES=[
+{row:1,product:'Tea kettle',specs_in:'Capacity 1.7 L; steel; 2 kW',draft_text:'A steel tea kettle with a capacity of 1.7 L and a 2 kW element.',flags_expected:'none',writer_decision_expected:'keep'},
+{row:2,product:'Desk lamp',specs_in:'LED; 9 W; white',draft_text:'The LED desk lamp uses 12 W and comes in white.',flags_expected:'extra number: 12',writer_decision_expected:'edit (12 W changed to 9 W)'},
+{row:3,product:'Backpack',specs_in:'20 L; waterproof',draft_text:'A 20 L backpack with padded straps and a zip pocket.',flags_expected:'missing spec: waterproof',writer_decision_expected:'edit (waterproof added)'},
+{row:4,product:'Ceramic mug',specs_in:'350 ml; dishwasher safe',draft_text:'A 350 ml ceramic mug, dishwasher safe, sold with a gift box.',flags_expected:'none',writer_decision_expected:'reject (tone the writer does not want)'}
+];
+const EDITS={2:t=>t.replace('12 W','9 W'),3:t=>t.replace('A 20 L backpack','A waterproof 20 L backpack')};
+const UNITS=['l','ml','kw','w'];
+const KEY='descCheckLog';
+const $=id=>document.getElementById(id);
+let log=[];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))log=s;}catch(e){}
+let current=null;
+let byRun=false;
+
+function words(s){return s.match(/\p{L}+(?:[-']\p{L}+)*/gu)||[];}
+function numbers(s){return s.match(/\d+(?:[.,]\d+)*/g)||[];}
+function checkRule(specs,text){
+ const have=new Set(words(text).map(w=>w.toLowerCase()));
+ const out=[];
+ specs.split(';').forEach(part=>words(part).forEach(w=>{const k=w.toLowerCase();if(!UNITS.includes(k)&&!have.has(k))out.push('missing spec: '+w);}));
+ const allowed=new Set(numbers(specs));
+ numbers(text).forEach(n=>{if(!allowed.has(n))out.push('extra number: '+n);});
+ return [...new Set(out)];
+}
+function flagText(f){return f.length?f.join(', '):'none';}
+function showFlags(f){$('flags').textContent=flagText(f);$('flags').className=f.length?'flag':'';}
+function setButtons(on){$('keepBtn').disabled=$('editBtn').disabled=$('rejectBtn').disabled=!on;}
+function resetDraft(){
+ current=null;$('text').value='';$('text').readOnly=true;$('source').textContent='';
+ $('flags').textContent='no draft yet';$('flags').className='';
+ $('checkBtn').hidden=true;$('saveBtn').hidden=true;setButtons(false);
+}
+function doDraft(){
+ const name=$('name').value.trim(),specs=$('specs').value.trim();
+ resetDraft();
+ if(!name||!specs){$('msg').textContent='Enter both a product name and specs.';return;}
+ current={name:name,specs:specs,start:performance.now(),flags:null,typed:false};
+ const s=SAMPLES.find(x=>x.specs_in===specs);
+ if(s){
+  $('text').value=s.draft_text;
+  $('source').textContent='Simulated AI draft: the draft_text of sample row '+s.row+'.';
+  runCheck();
+ }else{
+  current.typed=true;$('text').readOnly=false;$('checkBtn').hidden=false;
+  $('source').textContent='There is no simulated AI draft for these specs. Type a stand-in draft, then check it.';
+  $('flags').textContent='not checked yet';$('msg').textContent='';
+ }
+}
+function runCheck(){
+ if(!current)return;
+ const t=$('text').value.trim();
+ if(!t){$('msg').textContent='Type a draft first.';return;}
+ current.flags=checkRule(current.specs,t);
+ showFlags(current.flags);
+ $('text').readOnly=true;$('checkBtn').hidden=true;setButtons(true);
+ $('msg').textContent='Draft ready. Keep, edit or reject it.';
+}
+function startEdit(){
+ if(!current||!current.flags)return;
+ setButtons(false);$('saveBtn').hidden=false;$('text').readOnly=false;$('text').focus();
+ $('msg').textContent='Change the text, then save it.';
+}
+function record(decision,approved){
+ const secs=Math.round((performance.now()-current.start)/100)/10;
+ log.push({product:current.name,flags:current.flags.slice(),decision:decision,seconds:secs,by:byRun?'automatic run':(current.typed?'by hand (typed draft)':'by hand'),run:byRun,approved:approved});
+ save();renderLog();
+}
+function finish(message){setButtons(false);$('saveBtn').hidden=true;$('text').readOnly=true;current=null;$('msg').textContent=message;}
+function keep(){
+ if(!current||!current.flags)return;
+ record('keep',$('text').value);
+ finish('Kept: saved as approved and logged. Nothing is published.');
+}
+function saveEdit(){
+ if(!current||!current.flags)return;
+ const t=$('text').value.trim();
+ if(!t){$('msg').textContent='The edited text is empty. Type the text before saving.';return;}
+ record('edit',t);
+ finish('Edited text saved as approved and logged. The log holds the flags shown on the draft before the edit.');
+}
+function reject(){
+ if(!current||!current.flags)return;
+ const clean=current.flags.length===0;
+ record('reject',null);
+ resetDraft();$('name').value='';$('specs').value='';
+ $('msg').textContent='Rejected: nothing is saved as approved. Start again at step 1.'+(clean?' No flag was shown: the rule does not catch things like tone.':'');
+ $('name').focus();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(log));}catch(e){}}
+function addRow(body,cells){const tr=document.createElement('tr');cells.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});body.appendChild(tr);}
+function average(a){return a.length?(a.reduce((s,x)=>s+x.seconds,0)/a.length).toFixed(1)+' s':'none yet';}
+function renderLog(){
+ $('logBody').textContent='';$('okBody').textContent='';
+ log.forEach(e=>{addRow($('logBody'),[e.product,flagText(e.flags),e.decision,e.seconds.toFixed(1),e.by]);if(e.approved!==null)addRow($('okBody'),[e.product,e.approved]);});
+ $('stats').textContent='Drafts logged: '+log.length+'. Average seconds per draft: '+average(log)+'. Drafts decided by hand: '+log.filter(e=>!e.run).length+', average '+average(log.filter(e=>!e.run))+'.';
+}
+function show(which){
+ $('draftScreen').hidden=which!=='draft';$('logScreen').hidden=which!=='log';
+ $('navDraft').setAttribute('aria-pressed',which==='draft');$('navLog').setAttribute('aria-pressed',which==='log');
+}
+function fill(s){resetDraft();$('name').value=s.product;$('specs').value=s.specs_in;$('msg').textContent='Sample row '+s.row+' entered. Press Draft.';}
+
+const wait=()=>new Promise(r=>setTimeout(r,250));
+let running=null;
+window.runDemo=async()=>{
+ if(running)return running;
+ running=(async()=>{
+  $('main').inert=true;$('runBtn').disabled=true;
+  const rows=[];
+  try{
+   log=log.filter(e=>!e.run);save();renderLog();
+   resetDraft();$('name').value='';$('specs').value='';$('msg').textContent='';$('runOut').textContent='Running...';
+   for(const s of SAMPLES){
+    const steps=[];const add=(step,ok,shows)=>steps.push({step:step,ok:!!ok,shows:shows});
+    show('draft');fill(s);await wait();
+    byRun=true;
+    doDraft();
+    const text=$('text').value;
+    add(1,$('name').value===s.product&&$('specs').value===s.specs_in&&text!=='','Fields: '+s.product+' / '+s.specs_in+'. Draft box filled.');
+    add(2,text===s.draft_text,text+' ('+$('source').textContent+')');
+    const shown=$('flags').textContent;
+    add(3,shown===s.flags_expected,'Flags: '+shown);
+    await wait();
+    const want=s.writer_decision_expected.split(' ')[0];
+    const before=log.length;
+    if(want==='keep'){
+     keep();
+     add(4,log.length===before+1&&log[before].approved===s.draft_text,$('msg').textContent);
+    }else if(want==='edit'){
+     startEdit();$('text').value=EDITS[s.row]($('text').value);await wait();saveEdit();
+     const a=log.length===before+1?log[before].approved:null;
+     add(4,a!==null&&a!==s.draft_text&&checkRule(s.specs_in,a).length===0,$('msg').textContent+' Text: '+$('text').value);
+    }else{
+     reject();
+     add(4,log.length===before+1&&log[before].approved===null&&$('name').value===''&&$('text').value==='',$('msg').textContent);
+    }
+    await wait();
+    show('log');
+    const e=log[log.length-1];const tr=$('logBody').lastElementChild;
+    add(5,log.length===before+1&&e.product===s.product&&flagText(e.flags)===s.flags_expected&&e.decision===want&&e.seconds>=0&&tr&&tr.cells[0].textContent===s.product&&tr.cells[2].textContent===want,tr?'Log row: '+Array.from(tr.cells).map(c=>c.textContent).join(' | '):'No log row');
+    byRun=false;
+    rows.push({row:s.row,steps:steps});
+    await wait();
+   }
+   const all=rows.flatMap(r=>r.steps);
+   $('runOut').textContent='Run finished: '+all.filter(x=>x.ok).length+' of '+all.length+' steps did what the draft says. The writer\'s decisions were played automatically.';
+  }finally{byRun=false;$('main').inert=false;$('runBtn').disabled=false;}
+  return {rows:rows};
+ })();
+ try{return await running;}finally{running=null;}
+};
+
+SAMPLES.forEach(s=>{const b=document.createElement('button');b.textContent=s.row+'. '+s.product;b.onclick=()=>fill(s);$('samples').appendChild(b);});
+$('draftBtn').onclick=doDraft;$('checkBtn').onclick=runCheck;$('keepBtn').onclick=keep;$('editBtn').onclick=startEdit;$('saveBtn').onclick=saveEdit;$('rejectBtn').onclick=reject;
+$('name').oninput=$('specs').oninput=()=>{if(current){resetDraft();$('msg').textContent='Input changed. Press Draft again.';}};
+$('navDraft').onclick=()=>show('draft');$('navLog').onclick=()=>show('log');
+$('runBtn').onclick=()=>window.runDemo();
+renderLog();
+</script>
+</body>
+</html>

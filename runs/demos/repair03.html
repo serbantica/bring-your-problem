@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='ro'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Fișa clientului - demo</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px;color:#1c2430;background:#f5f6f8}
+section{background:#fff;border:1px solid #d8dce3;border-radius:8px;padding:16px;margin:14px 0}
+button{font:inherit;padding:7px 12px;border:1px solid #8a94a6;border-radius:6px;background:#fff;cursor:pointer}
+button.on,button.main{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
+#form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}
+label{display:flex;flex-direction:column;font-size:14px;gap:3px}
+input,select{font:inherit;padding:6px;border:1px solid #aab;border-radius:5px}
+.bad{border:2px solid #c62828;background:#fff0f0}
+.req{color:#c62828}
+#msg{margin-top:10px;padding:10px;border-radius:6px;background:#eef1f6}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #ccd;padding:5px 7px;text-align:left}
+.note{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<h1>Fișa clientului</h1>
+<p class='note'>Demo cu rânduri de probă inventate. Nu se folosește AI (nici simulat): verificarea este o regulă fixă. Cele 25 de câmpuri nefolosite în rapoarte nu apar în formular. Nimic nu este conectat la programul real; datele se pierd la reîncărcarea paginii.</p>
+<p><button id='run'>Rulează toate rândurile de probă</button> <button id='reset'>Resetează</button></p>
+<div id='app'>
+<section>
+<h2>Fișa clientului</h2>
+<div id='tabs'></div>
+<p class='note' id='which'></p>
+<div id='form'></div>
+<button class='main' id='save'>Salvează</button> <button id='help'>Cere ajutor</button>
+<div id='msg' role='status'></div>
+</section>
+<section>
+<h2>Raport lunar</h2>
+<div class='wrap'><table id='report'></table></div>
+<p class='note' id='count'></p>
+</section>
+</div>
+<section>
+<h2>Rezultatul rulării pe pași</h2>
+<div class='wrap'><table id='log'></table></div>
+</section>
+<script>
+const KEYS=['client','agent','data_apel','rezultat','urmatorul_pas','data_urmatorul_pas','valoare_estimata','sursa','regiune','persoana_contact'];
+const SAMPLE=[
+['Client A SRL','Ion Pop','2024-05-02','interesat','trimite oferta','2024-05-06','4500','site','Cluj','Maria Ionescu'],
+['Client B SRL','Ana Dumitru','2024-05-03','amanat','revine in iunie','2024-06-03','1200','recomandare','Iasi','Victor Stan'],
+['Client C SA','Ion Pop','2024-05-04','neinteresat','inchidere dosar','2024-05-10','0','','Brasov','Elena Radu'],
+['Client D SRL','Ana Dumitru','2024-05-05','interesat','semnare contract','2024-05-12','9800','telefon','Timisoara','Andrei Matei']];
+const OPTIONS={rezultat:['interesat','amanat','neinteresat'],sursa:['site','recomandare','telefon']};
+const TYPES={data_apel:'date',data_urmatorul_pas:'date',valoare_estimata:'number'};
+const $=id=>document.getElementById(id);
+let cards,saved,msgs,bad,hadEmpty,current,running=null;
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
+function reset(){
+cards=SAMPLE.map(r=>Object.fromEntries(KEYS.map((k,i)=>[k,r[i]])));
+saved=new Map();msgs=SAMPLE.map(()=>'Apăsați Salvează pentru a verifica fișa.');bad=SAMPLE.map(()=>[]);hadEmpty=SAMPLE.map(()=>false);
+$('log').replaceChildren();openCard(0);renderReport();}
+function openCard(i){
+current=i;
+$('tabs').replaceChildren(...cards.map((c,n)=>{const b=el('button','Rândul '+(n+1)+(saved.has(n)?' ✓':''));b.className=n===i?'on':'';b.onclick=()=>openCard(n);return b;}));
+$('which').textContent='Rândul de probă '+(i+1)+'. Toate cele zece câmpuri sunt obligatorii (*).';
+$('form').replaceChildren(...KEYS.map(k=>{
+const l=el('label'),s=el('span',k+' '),a=el('span','*');a.className='req';s.append(a);
+let f;
+if(OPTIONS[k]){f=el('select');['',...OPTIONS[k]].forEach(v=>{const o=el('option',v||'(alegeți)');o.value=v;f.append(o);});}
+else{f=el('input');f.type=TYPES[k]||'text';}
+f.name=k;f.value=cards[i][k];if(bad[i].includes(k))f.className='bad';
+f.oninput=f.onchange=()=>setField(k,f.value);
+l.append(s,f);return l;}));
+$('msg').textContent=msgs[i];}
+function field(k){return $('form').querySelector('[name='+k+']');}
+function setField(k,v){
+cards[current][k]=v;const f=field(k);if(f.value!==v)f.value=v;
+if(String(v).trim()){f.className='';bad[current]=bad[current].filter(x=>x!==k);}}
+function empties(i){return KEYS.filter(k=>!String(cards[i][k]).trim());}
+function save(){
+const i=current,e=empties(i);bad[i]=e;
+if(e.length){hadEmpty[i]=true;msgs[i]='Salvare oprită. Câmpuri goale: '+e.join(', ')+'. Completați și salvați din nou sau apăsați Cere ajutor.'+(saved.has(i)?' În raport rămâne ultima variantă salvată.':'');}
+else{saved.set(i,Object.assign({},cards[i]));msgs[i]='Fișa a fost salvată.'+(hadEmpty[i]?'':' Pasul 3 sărit: nu e niciun câmp gol.');renderReport();}
+openCard(i);return {ok:!e.length,empty:e};}
+function askHelp(){
+const i=current,e=empties(i);bad[i]=e;
+if(e.length){hadEmpty[i]=true;msgs[i]='Ați cerut ajutor. '+(saved.has(i)?'Modificările nu sunt salvate.':'Fișa rămâne nesalvată.')+' Câmpuri goale: '+e.join(', ')+'.';}
+else msgs[i]='Nu e niciun câmp gol. Puteți apăsa Salvează.';
+openCard(i);}
+function renderReport(){
+const head=el('tr');head.append(...KEYS.map(k=>el('th',k)));
+const rows=[...saved].map(([i,c])=>{const tr=el('tr');tr.dataset.row=i;tr.append(...KEYS.map(k=>el('td',c[k])));return tr;});
+$('report').replaceChildren(head,...rows);
+$('count').textContent='Fișe salvate: '+saved.size+'. Rânduri în raport: '+rows.length+'.';}
+function logStep(r,s){
+if(!$('log').rows.length){const h=el('tr');['Rând','Pas','Reușit','Ce arată pagina'].forEach(t=>h.append(el('th',t)));$('log').append(h);}
+const tr=el('tr');[r,s.step,s.ok?'da':'NU',s.shows].forEach(t=>tr.append(el('td',t)));$('log').append(tr);}
+const pause=()=>new Promise(r=>setTimeout(r,200));
+async function doRun(){
+reset();const out=[];
+for(let i=0;i<SAMPLE.length;i++){
+const steps=[];const add=(step,ok,shows)=>{const s={step,ok,shows};steps.push(s);logStep(i+1,s);};
+openCard(i);
+const names=[...$('form').querySelectorAll('input,select')].map(f=>f.name);
+add(1,names.join()===KEYS.join()&&KEYS.every((k,n)=>field(k).value===SAMPLE[i][n]),'Fișa rândului '+(i+1)+' cu '+names.length+' câmpuri: '+names.join(', '));
+await pause();
+const expected=i===2?'sursa':'';
+const res=save();
+add(2,res.empty.join()===expected&&saved.has(i)===!expected,$('msg').textContent);
+await pause();
+if(res.ok){add(3,!expected&&$('msg').textContent.includes('Pasul 3 sărit'),$('msg').textContent);}
+else{setField('sursa','telefon');const again=save();add(3,again.ok&&saved.get(i).sursa==='telefon',$('msg').textContent+' sursa = '+field('sursa').value);}
+await pause();
+const tr=$('report').querySelector('tr[data-row="'+i+'"]');
+const cells=tr?[...tr.cells].map(c=>c.textContent):[];
+const want=SAMPLE[i].slice();if(i===2)want[7]='telefon';
+add(4,cells.join('|')===want.join('|'),tr?'Raport: '+cells.join(' | '):'Rândul lipsește din raport');
+out.push({row:i+1,steps});}
+return {rows:out};}
+window.runDemo=async()=>{
+if(running)return running;
+$('app').inert=true;$('run').disabled=$('reset').disabled=true;
+running=doRun();
+try{return await running;}finally{running=null;$('app').inert=false;$('run').disabled=$('reset').disabled=false;}};
+$('save').onclick=save;$('help').onclick=askHelp;$('reset').onclick=reset;$('run').onclick=()=>window.runDemo();
+reset();
+</script>
+</body>
+</html>
