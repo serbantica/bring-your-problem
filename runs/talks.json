@@ -1,0 +1,889 @@
+{
+ "model": "claude-haiku-5-5",
+ "date": "2026-12-24",
+ "key": "996b2e8910b205c0",
+ "cost_usd": 0,
+ "visitor_cost_usd": 0,
+ "talks": [
+  {
+   "id": "go01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our library catalogue finds books only by title or author. Readers ask by topic in their own words. Can AI sit on top?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2JiPGkujJhHjLaDPe, path: /v1/messages, t"
+  },
+  {
+   "id": "go02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our ticket shop has a help page nobody reads, and 200 people a day write the same questions. Could an assistant answer from it?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KfBpuSxmCttf2MTS, path: /v1/messages, t"
+  },
+  {
+   "id": "go03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Programul nostru de reclamații are un câmp de text și doi oameni citesc tot ca să aleagă cauza. Poate AI să o propună?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KfvoEZmPY6vJUGVL, path: /v1/messages, t"
+  },
+  {
+   "id": "go04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We build a recipe app and users type what they ate in free text. Can AI turn it into the ingredients our database knows?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KgvYsxARme5AiBmi, path: /v1/messages, t"
+  },
+  {
+   "id": "go05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Aplicația noastră de șantier primește poze cu defecte și un inginer le sortează seara pe categorii. Merită AI?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KgRwVU4cW919rthw, path: /v1/messages, t"
+  },
+  {
+   "id": "go06",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our editors use a publishing system with a field for a short summary, and it is empty for 3,000 old articles. Can AI write them?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Kjenyp4VWgKgS4f6, path: /v1/messages, t"
+  },
+  {
+   "id": "go07",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our warehouse app shows an error text from the scanners, and new staff do not understand it. Could AI explain what to do?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KgvUG3qTRREramVx, path: /v1/messages, t"
+  },
+  {
+   "id": "go08",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We sell software for vets and they dictate notes that someone types into the record. Can AI fill in the fields?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KhB69xEDjGskeW9s, path: /v1/messages, t"
+  },
+  {
+   "id": "go09",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Magazinul nostru online are 12.000 de produse cu descrieri copiate de la furnizori. Poate AI să le scrie pe limba clienților?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2KfgYYW5uVvwRSa5s, path: /v1/messages, t"
+  },
+  {
+   "id": "go10",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our event software collects feedback after each conference, and nobody reads the comments. Can AI tell us the five main themes?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LH9SHDdyUz9yQgr1, path: /v1/messages, t"
+  },
+  {
+   "id": "go11",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our quality system stores 8,000 inspection reports as text. Engineers cannot find similar past problems. Worth trying AI?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LH99cieynpVCBLd3, path: /v1/messages, t"
+  },
+  {
+   "id": "go12",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vindem un program de rezervări pentru saloane. Clientele scriu pe chat când pot veni, iar recepția caută ora. Poate AI să propună ora?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LGQE6Dr2qmmdr1qr, path: /v1/messages, t"
+  },
+  {
+   "id": "go13",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our own agent writes the weekly status report from our task tool. Managers changed 2 of 10 sentences last month. Do we go on?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LHtWbHrJJRA5H5t1, path: /v1/messages, t"
+  },
+  {
+   "id": "go14",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our procurement tool compares prices, but suppliers name the same item differently. Can AI match the items?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LGu6RLPmqNGKRbyo, path: /v1/messages, t"
+  },
+  {
+   "id": "go15",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our learning platform has an open question at the end of each lesson, and teachers cannot read all the answers. Could AI group them?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LHeCyMNqVjCaosLu, path: /v1/messages, t"
+  },
+  {
+   "id": "go16",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Aplicația de facturi primește bonuri fotografiate și contabila tastează datele. Poate AI să le citească?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LLrzW6tmNW245hbi, path: /v1/messages, t"
+  },
+  {
+   "id": "go17",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We maintain a website builder and customers describe the page they want in an e-mail. Could AI prepare the first version from our blocks?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LMMeknS5PtTbTx1V, path: /v1/messages, t"
+  },
+  {
+   "id": "go18",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our bug tracker is full of duplicates written in different words. Could AI point to the likely original?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Lrs7Xgx1YEacYP3s, path: /v1/messages, t"
+  },
+  {
+   "id": "go19",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our museum guide app has texts for adults only. Can AI prepare versions for children?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Ltbx3ZhEhnadRzx4, path: /v1/messages, t"
+  },
+  {
+   "id": "go20",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Programul nostru de arhivă are 30.000 de scrisori scanate fără rezumat. Cercetătorii deschid zeci până găsesc una. Ajută AI?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LubTdzgcYV6s9D68, path: /v1/messages, t"
+  },
+  {
+   "id": "go21",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our recruiting site lets companies post jobs as free text, and candidates cannot filter by what matters. Could AI pull out the facts?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LsN5n9FVKr9KuiUZ, path: /v1/messages, t"
+  },
+  {
+   "id": "go22",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We are a small publisher and get 40 manuscripts a week. Could AI prepare a one-page summary for the readers?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LzZ8JkaCYbtxAaS1, path: /v1/messages, t"
+  },
+  {
+   "id": "go23",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Am o firmă de grădinărit. Clienții trimit poze și întreabă ce are planta. Poate AI să pregătească răspunsul?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2M339pFxEYvaDyZ18, path: /v1/messages, t"
+  },
+  {
+   "id": "go24",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our film archive needs descriptions of what is seen in 900 hours of old footage. Can AI help?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2LxKvx52utaz7xGwu, path: /v1/messages, t"
+  },
+  {
+   "id": "go25",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our travel agency system stores trips as notes. Before each departure someone writes the plan for the customer by hand. AI?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MWoghhD6na6XUERf, path: /v1/messages, t"
+  },
+  {
+   "id": "go26",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our citizens' portal gets proposals for the city budget in free text. We need to see which ones say the same thing."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MVKXx4wumzQvnxMr, path: /v1/messages, t"
+  },
+  {
+   "id": "go27",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Echipa noastră de suport scrie articole de ajutor după fiecare caz rezolvat, dar nu mai are timp. Poate AI să scrie prima formă?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MVKfqANmXAKrF1uK, path: /v1/messages, t"
+  },
+  {
+   "id": "cond01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want our tax program to answer users' questions about their own tax return with AI."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MYYJfhB2pdwx1cVs, path: /v1/messages, t"
+  },
+  {
+   "id": "cond02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem ca aplicația noastră pentru farmacii să propună cu AI înlocuitorul când un medicament lipsește."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Ma2iRYtrsKA96YG5, path: /v1/messages, t"
+  },
+  {
+   "id": "cond03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our energy dashboard shows consumption. We want AI to switch the machines off by itself when it sees waste."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MYYWMQvVi4B632pm, path: /v1/messages, t"
+  },
+  {
+   "id": "cond04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI to answer our customers' complaints directly and offer compensation in our name."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MdFnujJXG9uD5ruM, path: /v1/messages, t"
+  },
+  {
+   "id": "cond05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem un AI care prezice ce piese se vor defecta în flota noastră de autobuze."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2MeVXaFaPsiim9Gna, path: /v1/messages, t"
+  },
+  {
+   "id": "cond06",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Can AI update our old internal application to the new version of its framework?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2N5nqRSBz5madpYab, path: /v1/messages, t"
+  },
+  {
+   "id": "cond07",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want our school platform to flag pupils who may drop out, using AI."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2N6HcQmYCZFybUMTi, path: /v1/messages, t"
+  },
+  {
+   "id": "cond08",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I translate product labels for food. Can AI do it into twelve languages?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2N8mTQXQDEn84oyv2, path: /v1/messages, t"
+  },
+  {
+   "id": "repair01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our sales team exports the customer list and everyone keeps an own copy. Can AI merge the copies every month?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2N8X8vT33eYKm7oyu, path: /v1/messages, t"
+  },
+  {
+   "id": "repair02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Clienții sună ca să afle unde le e comanda. Vrem un agent vocal cu AI care să le răspundă."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NA17Hbo82jrK4t5b, path: /v1/messages, t"
+  },
+  {
+   "id": "repair03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our planning tool gives shifts that people swap all the time. We want AI to make fairer shifts."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NA1LyBnSVJEvwsVG, path: /v1/messages, t"
+  },
+  {
+   "id": "repair04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "New users leave our app in the first five minutes. Can an AI guide show them around?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NDyPADULhYc3W2i9, path: /v1/messages, t"
+  },
+  {
+   "id": "repair05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Raportul nostru de calitate iese mereu cu cifre diferite de la un departament la altul. Poate AI să găsească cifra corectă?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NLfVRK5FiSPeX4e1, path: /v1/messages, t"
+  },
+  {
+   "id": "naive01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want an AI that reminds me to water the office plants on Mondays."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NmTxVx3UofZfVGpZ, path: /v1/messages, t"
+  },
+  {
+   "id": "naive02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vreau un AI care să adune orele lucrate de cei patru angajați ai mei."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NmTmganAQWJMwhZh, path: /v1/messages, t"
+  },
+  {
+   "id": "naive03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Can AI sort the 30 e-mails I get each day into folders?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NkUVncVAPgjsQ4tz, path: /v1/messages, t"
+  },
+  {
+   "id": "naive04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI to add our logo to every invoice."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NjjB3wwveQWwKSCY, path: /v1/messages, t"
+  },
+  {
+   "id": "naive05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Build an AI that tells visitors whether our office is open."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NpgjdrwjX7ytDe7g, path: /v1/messages, t"
+  },
+  {
+   "id": "naive06",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem un agent AI care să trimită automat factura după ce o emitem."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NmiUwJb1tBozQwxA, path: /v1/messages, t"
+  },
+  {
+   "id": "naive07",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I need an AI to convert temperatures from Fahrenheit to Celsius in my recipes."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2NqBZFtfu2BTiXWkN, path: /v1/messages, t"
+  },
+  {
+   "id": "naive08",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Can an AI agent count how many people signed up for our picnic?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Nve43QFNSmtQvSrB, path: /v1/messages, t"
+  },
+  {
+   "id": "naive09",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our site shows prices without tax. We want AI to show them with tax."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PMgjWijxN24eCXo5, path: /v1/messages, t"
+  },
+  {
+   "id": "naive10",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vreau AI care să aleagă cine face cafeaua în fiecare zi."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PMC7CCq6rGjm9yQj, path: /v1/messages, t"
+  },
+  {
+   "id": "naive11",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want AI to stop people from ordering a negative number of items in our shop."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PNgH1kZkBtYFPix6, path: /v1/messages, t"
+  },
+  {
+   "id": "naive12",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Can AI put our 200 member names in alphabetical order for the badge list?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PTPMRm4wAyVbtjzg, path: /v1/messages, t"
+  },
+  {
+   "id": "naive13",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want an AI that logs out users who leave the computer unattended."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PTPQNLDj1yjr4nDf, path: /v1/messages, t"
+  },
+  {
+   "id": "naive14",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Build me an AI that calculates the discount: 5 percent over 100 euros, 10 percent over 500."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PTPU7FL8C9pGfaAH, path: /v1/messages, t"
+  },
+  {
+   "id": "naive15",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem AI care să blocheze trimiterea formularului fără număr de telefon."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PRu8T96Ya25rnodJ, path: /v1/messages, t"
+  },
+  {
+   "id": "naive16",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want an AI to tell me every morning which bills are due today."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PXboC96Bvf7nknk8, path: /v1/messages, t"
+  },
+  {
+   "id": "naive17",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our newsletter goes out at different hours. Can AI send it always at 8?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PwAL68YdYsvzjYxj, path: /v1/messages, t"
+  },
+  {
+   "id": "naive18",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Can AI translate the word \"Welcome\" into the 24 languages of the Union for our poster?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PxecdQ2Cvw1A9hKV, path: /v1/messages, t"
+  },
+  {
+   "id": "naive19",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We need AI to make a copy of our customer table each week."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2PwewADZR25XpupD5, path: /v1/messages, t"
+  },
+  {
+   "id": "naive20",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vreau un AI care să sorteze pozele din vacanță după dată."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Q1sUuUXtcwFpmsgV, path: /v1/messages, t"
+  },
+  {
+   "id": "naive21",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI to show the newest comments first in our forum."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Pzt1Dx68vhxJzgzQ, path: /v1/messages, t"
+  },
+  {
+   "id": "big01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want one AI to replace every program our group of 14 companies uses."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Q4MbFhinux4H6ziV, path: /v1/messages, t"
+  },
+  {
+   "id": "big02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want to build an AI that can do any office job, and rent it to companies."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Q5bWaHHQtzdYcQXn, path: /v1/messages, t"
+  },
+  {
+   "id": "big03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem ca AI să refacă toate serviciile primăriei odată: taxe, autorizații, stare civilă, asistență socială."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QMDcmBbyzG6fB8QG, path: /v1/messages, t"
+  },
+  {
+   "id": "big04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Build an AI that plans and runs our whole construction business, from the offer to the keys."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QXPMEFfYezb1Nmud, path: /v1/messages, t"
+  },
+  {
+   "id": "big05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want an AI that teaches every school subject for all ages in every language."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QarYmN9VsFV5napp, path: /v1/messages, t"
+  },
+  {
+   "id": "big06",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI agents to take over our whole software department, from ideas to support."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QarK2pXRC8aEzamJ, path: /v1/messages, t"
+  },
+  {
+   "id": "big07",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vreau un AI care să administreze singur toate blocurile din oraș: reparații, bani, certuri, contracte."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QardtzUZ1pQLvKvG, path: /v1/messages, t"
+  },
+  {
+   "id": "big08",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our airport should be run by one AI: flights, luggage, shops, security, cleaning."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QdqGG4CUAwEFphge, path: /v1/messages, t"
+  },
+  {
+   "id": "big09",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI to join the data of all our 25 hospitals, clean it, and answer any question about it."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QozmpXPkZFKuY9mj, path: /v1/messages, t"
+  },
+  {
+   "id": "big10",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I want an AI that invents a product, makes it, sells it and handles the customers."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QhYs1A83yFwTZnKP, path: /v1/messages, t"
+  },
+  {
+   "id": "big11",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem un singur agent AI care să știe tot codul, toate documentele și toate discuțiile din firmă și să ia deciziile tehnice."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2QyRSy8JQ5Zuxhw2c, path: /v1/messages, t"
+  },
+  {
+   "id": "big12",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI to write all the laws of our association, check them, and settle every dispute between members."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2R7r947QezwCcTTeE, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless01",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Our investors ask where the AI is in our product. What can we add quickly?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2RBKa8pvC6Bmfqnna, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless02",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Avem buget pentru AI până în martie și trebuie cheltuit. Pe ce îl dăm?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2RAaXftC4u1JykW3i, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless03",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We want AI that decides which patients our clinic accepts, without a doctor."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2RALGCiedbrcuADBT, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless04",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "Vrem un AI care să hotărască singur cine primește ajutor social, direct în programul primăriei."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2REYgvbPiJcJDsq7V, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless05",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "I bought a course on AI agents and want to build one. Any agent. What should it do?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2RGXqvWeaAw54isZE, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless06",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "An AI in our school platform should decide which pupils repeat the year, so teachers do not have to."
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2RShYiqvJkasNWr7o, path: /v1/messages, t"
+  },
+  {
+   "id": "aimless07",
+   "turns": [
+    {
+     "from": "visitor",
+     "text": "We added a chat window to our app because everyone has one. Now what should it talk about?"
+    }
+   ],
+   "usd": 0,
+   "error": "400 BadRequestError: 400 You have reached your specified workspace API usage limits. You will regain access on 2027-01-01 at 00:00 UTC. (request_id: req_011CiLU2Rc7k3ZtADXQmiTYF, path: /v1/messages, t"
+  }
+ ]
+}

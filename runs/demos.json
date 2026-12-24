@@ -1,0 +1,78 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "652f037ca48f683e",
+ "talks": "274164d25c91255c",
+ "cost_usd": 0,
+ "demos": [
+  {
+   "id": "go01",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go04",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go07",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go09",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go12",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go16",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go20",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "cond01",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "cond05",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "repair04",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  }
+ ]
+}
