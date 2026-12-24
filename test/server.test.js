@@ -52,7 +52,7 @@ test('it stops asking when more would not help, but not at once, and a long ques
   } });
   const { r, turns } = await talk(handle, s);
   assert.equal(r.kind, 'draft');
-  assert.deepEqual(turns.filter((t) => t.kind).map((t) => t.kind), ['question', 'question', 'verdict', 'question', 'question']);
+  assert.deepEqual(turns.filter((t) => t.kind).map((t) => t.kind), ['question', 'question', 'verdict']);
   assert.equal(turns[1].text, 'Short?');
 });
 

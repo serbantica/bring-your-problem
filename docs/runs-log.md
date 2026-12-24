@@ -30,3 +30,29 @@ The judge found all 6 drafts that were made bad on purpose.
 - Each step says exactly what happens, and the draft takes every sample row through every step.
 - It may stop asking early, and proposes a choice instead of asking again. A question that is too long is written again.
 - In the test itself: the simulated visitor no longer speaks of "notes" and accepts a proposal that fits what it knows. For the demo builder, a step that the draft skips for a row counts as done when the page skips it. This makes the test somewhat easier, so results of run 1 and later runs are not strictly comparable.
+
+## Run 2, 2026-12-24 (does not count any more)
+
+The same 80 ideas, after the corrections above. Cost: 1.23 USD.
+
+| Criterion | Result | Limit |
+|---|---|---|
+| C1 weak ideas approved | 2 of 40, pass | 2 |
+| C2 drafts that gave a working demo | 6 of 10, fail | 8 |
+| C3 drafts that state what the visitor did not say | 8 of 20, by a judge not yet checked against the owner; 3 of the 8 are drafts that were never written | 1 |
+| C4 good ideas turned away | 4 of 40, pass | 4 |
+| C6 dearest draft | 0.015 USD, pass | 0.25 |
+
+**What went wrong**
+
+- *Three drafts failed for a technical reason:* most likely the assistant wanted to stop asking right after the verdict, and the server did not allow it.
+- *C3:* the lines marked as the visitor's words were mostly right now, but facts nobody gave slipped into suggestions, steps and the title, such as "the four teams".
+- *C2:* rules said nothing about the remaining cases, and one sample did not hold the list that the AI step returns.
+
+**What changed**
+
+- After the verdict it may write the draft without more questions. An answer that cannot be read is asked for once more.
+- The third look now reads every text of the draft, not only the visitor's lines.
+- Every rule ends with what happens in all other cases.
+- Advice, refunds or code without a person who checks lead to a condition, not to "not yet".
+- The next run uses 80 new ideas, not used before. The first set is in `ideas/used/`.

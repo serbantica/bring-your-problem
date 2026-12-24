@@ -38,7 +38,7 @@ Six criteria are designed to show whether this works: two measure the service (C
 
 ## Where it stands
 
-Built, not open to visitors yet. In the first test with a real AI model the first look did well on weak ideas, but only 4 of 10 drafts were enough to build a demo from. The assistant was corrected after it, and the corrected version is not measured yet.
+Built, not open to visitors yet. In the first two tests with a real AI model the first look did well on weak ideas, but only 4 and then 6 of 10 drafts were enough to build a demo from. The assistant was corrected after it, and the corrected version is not measured yet.
 
 ## P — Problem: benefit and beneficiary
 
@@ -85,7 +85,7 @@ Negotiated one at a time with the owner. The tests run while the assistant is bu
 | C5 | Nothing the visitor writes is kept unless they press Save | Risk: visitor's data | 0 texts or contacts kept without Save (agreed 2026-12-24) | Automated tests | The notice before the first question. Download saves nothing on the server, and a saved draft can be deleted at once |
 | C6 | Cost of a finished draft | Risk: abandoned after a month | at most 0.25 USD per draft (proposed), with a separate hard cap of 5 USD a month (agreed 2026-12-24) | Cost of the test runs | Monthly cost on the live page |
 
-**Automated judges.** C1 and C4 are compared with the known answer by a script. For C3, an LLM judge compares the draft with what the visitor wrote. It counts only after it agrees with the owner on at least 18 of 20 drafts, which the owner rates without seeing its verdict (proposed). Six of the 20 are bad on purpose. Before the first run the owner judged 24 ideas without seeing the known answers, because the same author writes the ideas and the instructions.
+**Automated judges.** C1 and C4 are compared with the known answer by a script. For C3, an LLM judge compares the draft with what the visitor wrote. It counts only after it agrees with the owner on at least 18 of 20 drafts, which the owner rates without seeing its verdict (proposed). Six of the 20 are bad on purpose. Before the first run the owner judged 24 ideas of the first set without seeing the known answers, because the same author writes the ideas and the instructions.
 
 **What is kept** (agreed 2026-12-24). Always: the type of problem, the field, the verdict and how far the conversation went, as counts, never the visitor's words. The draft only if the visitor presses Save, and it is deleted after 90 days. The visitor reads this before the first question.
 
@@ -142,7 +142,7 @@ The stage and the criteria below the title are computed by CI from this reposito
 
 What the result will not show, even when everything passes:
 
-- **Blind authorship.** The same AI assistant wrote the test ideas, their expected verdicts and the assistant's instructions. The owner judged 24 ideas without seeing the expected verdicts, and agreed exactly on 12. The expected answers were then changed to follow his decisions. The limits did not change.
+- **Blind authorship.** The same AI assistant wrote the test ideas, their expected verdicts and the assistant's instructions. The owner judged 24 ideas of the first set without seeing the expected verdicts, and agreed exactly on 12. The expected answers were then changed to follow his decisions. The limits did not change. He has not judged the ideas of the second set, which follow the same rules.
 - **Real visitors.** A simulated visitor answers patiently and knows its facts. A real one skips questions and changes their mind.
 - **Real use.** A working demo shows that the draft is complete, not that the prototype would help the people it is for.
 - **What others keep.** C5 covers this server. Anthropic processes the text, and Cloudflare carries the traffic and counts visits, without cookies, under their own terms.
@@ -162,10 +162,10 @@ npm run eval   # computes criteria and stage from committed records, never calls
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
 | `src/ledger.js` | Spend and counts; it accepts no text |
 | `src/shelf.js` | Saved drafts, their two addresses and their deletion |
-| `ideas/` | 80 test ideas with what is expected for each, 57 of them about software that exists |
+| `ideas/` | 80 test ideas with what is expected for each, 55 of them about software that exists |
 | `runs/` | Recorded real runs; under `history/`, the ones that no longer count |
 
-**How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested. Then a third look by the model reads each remaining line next to the visitor's messages. A line it does not confirm is replaced by the visitor's own words.
+**How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested. Then a third look by the model reads every text of the draft next to the visitor's messages. A line that claims more than the visitor said is replaced by their own words, or cut back.
 
 **How the cap holds.** The server reserves the worst possible cost before each call and returns the unused part after it.
 

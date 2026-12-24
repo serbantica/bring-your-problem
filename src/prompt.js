@@ -40,15 +40,14 @@ export function buildRequest({ prompts, messages, kind, left = 0 }) {
   };
 }
 
-// The third look at a draft: does each statement say only what the visitor did? It sees the
-// visitor's messages and the statements, not the rest of the draft.
+// The third look at a draft: does any text claim something about the visitor that they did not say?
 export function buildVerify({ prompts, said, statements }) {
   return {
     model: MODEL,
     max_tokens: MAX_TOKENS.draft,
     system: [{ type: 'text', text: prompts.draftVerify.trim() }],
     output_config: { effort: EFFORT, format: { type: 'json_schema', schema: VERIFY } },
-    messages: [{ role: 'user', content: `<visitor>\n${said.map((s) => `- ${s}`).join('\n')}\n</visitor>\n\n<statements>\n${statements.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n</statements>` }],
+    messages: [{ role: 'user', content: `<visitor>\n${said.map((s) => `- ${s}`).join('\n')}\n</visitor>\n\n<statements>\n${statements.map((s, i) => `${i + 1}. [${s.basis}] ${s.text}`).join('\n')}\n</statements>` }],
   };
 }
 

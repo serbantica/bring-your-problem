@@ -54,9 +54,17 @@ export function finalDraft(d, said) {
   return { draft: out, relabelled };
 }
 
-// The statements the third look reads: what is presented as the visitor's, and what as not known.
-const claims = (d) => PARTS.flatMap((p) => d[p]).filter((it) => it.basis !== 'suggested');
-export const statementsOf = (d) => claims(d).map((it) => it.text);
+// Every text of the draft that could say something about the visitor, with a way to replace it.
+function texts(d) {
+  const at = (o, key, basis = 'suggested') => ({ basis, text: o[key], set: (t) => { o[key] = t; } });
+  return [
+    at(d, 'title'), ...(d.condition.trim() ? [at(d, 'condition')] : []),
+    ...PARTS.flatMap((p) => d[p]).map((it) => ({ ...at(it, 'text', it.basis), quote: it.quote })),
+    ...d.steps.flatMap((s) => [at(s, 'text'), at(s, 'exactly')]),
+    ...d.screens.map((s) => at(s, 'shows')),
+  ];
+}
+export const statementsOf = (d) => texts(d).map(({ basis, text }) => ({ basis, text }));
 
 // What the third look does not confirm is cut back. A "said" statement becomes the visitor's own
 // words, which are in the conversation by then, so it cannot be wrong. One it skipped is treated
@@ -65,15 +73,13 @@ export function applyVerify(d, checks) {
   const out = structuredClone(d);
   const byId = new Map(checks.map((c) => [c.id, c]));
   let cut = 0;
-  const drop = new Set();
-  claims(out).forEach((it, i) => {
+  texts(out).forEach((t, i) => {
     const c = byId.get(i + 1);
     if (c?.supported) return;
+    if (t.basis === 'said') t.set(`“${t.quote.replace(/[„“”"]/g, '').trim()}”`);
+    else if (c?.fix?.trim()) t.set(c.fix.trim());
+    else return;
     cut += 1;
-    if (it.basis === 'said') it.text = `“${it.quote.replace(/[„“”"]/g, '').trim()}”`;
-    else if (c?.fix?.trim()) it.text = c.fix.trim();
-    else drop.add(it);
   });
-  for (const p of PARTS) out[p] = out[p].filter((it) => !drop.has(it));
   return { draft: out, cut };
 }

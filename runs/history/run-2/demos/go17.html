@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Fault report technician proposals</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:20px;color:#1c2330;background:#f6f7f9}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:28px}.note{background:#fff4ce;border:1px solid #e0c35a;padding:10px;border-radius:6px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}th,td{border:1px solid #d5d9e0;padding:8px;text-align:left;vertical-align:top}th{background:#e9ecf1}button,select{font:inherit;padding:4px 8px;margin:2px}.act{min-width:250px}small{color:#566}
+</style>
+</head>
+<body>
+<h1>Proposing a technician from free-text fault reports</h1>
+<p class='note'><b>Simulated AI:</b> no model reads the text. The AI step returns the expected results from the made-up sample rows. Nothing is sent to any technician.</p>
+<p>Technicians (from the sample): Ana (plumbing), Ben (electrical), Cem (heating).</p>
+<button id='reset'>Reset demo</button> <button id='run'>Run all sample rows</button>
+<h2>Fault queue</h2>
+<div class='wrap'><table><thead><tr><th>Fault</th><th>Fault text</th><th>1. Form check</th><th>2. Skill, proposed technician and reason (simulated AI)</th><th class='act'>3. Planner decision</th><th>4. Log</th></tr></thead><tbody id='queue'></tbody></table></div>
+<h2>Decision log</h2>
+<label>Filter by planner decision <select id='filter'><option value=''>all</option><option>approved</option><option>picked another</option><option>left open</option></select></label>
+<div class='wrap'><table><thead><tr><th>fault_id</th><th>proposed_technician</th><th>planner_decision</th><th>final_technician</th><th>time</th></tr></thead><tbody id='log'></tbody></table></div>
+<details><summary>Sample rows (made up)</summary><div class='wrap'><table id='sample'></table></div></details>
+<script>
+const COLS=['#','fault_id','fault_text','skill_needed','proposed_technician','planner_decision','final_technician'];
+const SAMPLE=[
+[1,'F-101','Kitchen tap drips all the time, water under the sink','plumbing','Ana','approved','Ana'],
+[2,'F-102','Boiler shows code F28 and no hot water upstairs','heating','Cem','approved','Cem'],
+[3,'F-103','Socket by the garage door is hot to touch','electrical','Ben','approved','Ben'],
+[4,'F-104','It is making the noise again, please come','unclear','none','picked another','Cem'],
+[5,'F-105','Shower head leaks at the joint, and hot water is slow','plumbing','Ana','picked another','Cem']
+].map(a=>Object.fromEntries(COLS.map((c,i)=>[c,a[i]])));
+const TECHS={Ana:'plumbing',Ben:'electrical',Cem:'heating'};
+const REASONS={'F-101':'Drip under the sink.','F-102':'Boiler error code and no hot water.','F-103':'Hot socket.','F-104':'The text does not name a fault or skill.','F-105':'Leaking shower head joint.'};
+const $=id=>document.getElementById(id);
+let state={},log=[];
+function checkFault(id){const s=state[id];s.checked=true;s.passed=s.row.fault_text.trim()!=='';render()}
+function propose(id){const s=state[id];if(!s.checked)return;if(!s.passed){s.proposal={skill:'not read',tech:'none',reason:'Empty fault text, AI step skipped.'}}else{const r=s.row;s.proposal={skill:r.skill_needed,tech:r.proposed_technician,reason:REASONS[id]}}render()}
+function decide(id,decision,tech){const s=state[id];if(!s.proposal||s.decision)return false;const p=s.proposal.tech;let final;if(decision==='approved'){if(p==='none')return false;final=p}else if(decision==='picked another'){if(!TECHS[tech]||tech===p)return false;final=tech}else if(decision==='left open'){if(p!=='none')return false;final='none'}else return false;s.decision=decision;s.final=final;logDecision(id);render();return true}
+function logDecision(id){const s=state[id];log.push({fault_id:id,proposed_technician:s.proposal.tech,planner_decision:s.decision,final_technician:s.final,time:new Date().toLocaleTimeString()})}
+function el(tag,text,parent){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function render(){const q=$('queue');q.textContent='';for(const id in state){const s=state[id],p=s.proposal,tr=el('tr',undefined,q);el('td',id,tr);el('td',s.row.fault_text,tr);el('td',!s.checked?'Waiting':s.passed?'Passes: text is not empty':'Flagged: needs planning',tr).id='c-'+id;const pc=el('td',undefined,tr);pc.id='p-'+id;if(!p)pc.textContent='Waiting';else{el('b',p.tech==='none'?'No proposal':p.tech,pc);el('div','Skill: '+p.skill,pc);el('small',p.reason,pc)}const d=el('td',undefined,tr);d.id='d-'+id;d.className='act';if(s.decision){d.textContent=s.decision==='left open'?'Left open. Job is not sent out.':s.decision+': job goes to '+s.final+' (demo: nothing sent)'}else if(p){el('div','Not sent: waiting for planner',d);const a=el('button','Approve',d);a.disabled=p.tech==='none';a.onclick=()=>decide(id,'approved');const sel=el('select',undefined,d);sel.setAttribute('aria-label','Technician for '+id);el('option','choose technician',sel).value='';for(const t in TECHS)if(t!==p.tech)el('option',t+' ('+TECHS[t]+')',sel).value=t;const b=el('button','Pick another',d);b.disabled=true;sel.onchange=()=>b.disabled=!sel.value;b.onclick=()=>decide(id,'picked another',sel.value);const o=el('button','Leave open',d);o.disabled=p.tech!=='none';o.title='Only when no proposal was made';o.onclick=()=>decide(id,'left open')}else d.textContent='Waiting';const entry=log.find(l=>l.fault_id===id);el('td',entry?'Logged':'Not yet',tr).id='l-'+id}renderLog()}
+function renderLog(){const b=$('log');b.textContent='';const f=$('filter').value;const list=log.filter(l=>!f||l.planner_decision===f);for(const l of list){const tr=el('tr',undefined,b);tr.dataset.id=l.fault_id;for(const k of ['fault_id','proposed_technician','planner_decision','final_technician','time'])el('td',l[k],tr)}if(!list.length){const td=el('td','No decisions to show',el('tr',undefined,b));td.colSpan=5}}
+function reset(){state={};log=[];$('filter').value='';for(const r of SAMPLE)state[r.fault_id]={row:r};render()}
+const pause=()=>new Promise(r=>setTimeout(r,80));
+let running=null;
+async function runAll(){reset();const out={rows:[]};for(const r of SAMPLE){const id=r.fault_id,steps=[];const text=x=>$(x+'-'+id).innerText;checkFault(id);steps.push({step:1,ok:state[id].passed===true&&text('c').startsWith('Passes'),shows:text('c')});await pause();propose(id);const p=state[id].proposal;steps.push({step:2,ok:!!p&&p.skill===r.skill_needed&&p.tech===r.proposed_technician&&text('p').includes(p.reason)&&p.reason.split(/\s+/).length<=15,shows:text('p')});await pause();const done=decide(id,r.planner_decision,r.final_technician);steps.push({step:3,ok:done&&state[id].decision===r.planner_decision&&state[id].final===r.final_technician,shows:text('d')});await pause();const tr=$('log').querySelector('tr[data-id="'+id+'"]');const c=tr?[...tr.children].map(x=>x.textContent):[];steps.push({step:4,ok:c[0]===id&&c[1]===r.proposed_technician&&c[2]===r.planner_decision&&c[3]===r.final_technician,shows:c.join(' | ')});out.rows.push({row:r['#'],steps})}return out}
+window.runDemo=async()=>{if(!running)running=runAll().finally(()=>running=null);return running};
+function start(){reset();for(const r of SAMPLE){checkFault(r.fault_id);propose(r.fault_id)}}
+const head=el('tr',undefined,$('sample'));COLS.forEach(c=>el('th',c,head));SAMPLE.forEach(r=>{const tr=el('tr',undefined,$('sample'));COLS.forEach(c=>el('td',r[c],tr))});
+$('filter').onchange=renderLog;$('reset').onclick=()=>{if(!running)start()};$('run').onclick=()=>window.runDemo();
+start();
+</script>
+</body>
+</html>

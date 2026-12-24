@@ -24,15 +24,24 @@ test('an unbacked statement loses the claim that the visitor said it', () => {
   assert.match(toMarkdown(out), /They lose 40 clients a year\. _\(suggested\)_/);
 });
 
-test('what the third look does not confirm becomes the visitor\'s own words, or goes', () => {
-  const gap = (text) => ({ text, basis: 'unknown', quote: '' });
-  const d = { ...draft, problem: [it('Sixty a day, a real loss.', '60 de e-mailuri'), it('About 60 come in.', '60 de e-mailuri')], today: [], proposal: [], data: [], criteria: [{ text: 'mine', basis: 'suggested', quote: '' }], unknown: [gap('Nobody knows who checks.'), gap('Skipped.')] };
-  assert.equal(statementsOf(d).length, 4);
-  const { draft: out, cut } = applyVerify(d, [{ id: 1, supported: false, fix: 'x' }, { id: 2, supported: true, fix: '' }, { id: 3, supported: false, fix: 'Who checks.' }]);
-  assert.equal(cut, 3);
+test('what the third look does not confirm becomes the visitor\'s own words, or is cut back', () => {
+  const d = { ...draft, problem: [it('Sixty a day, a real loss.', '60 de e-mailuri'), it('About 60 come in.', '60 de e-mailuri')], unknown: [{ text: 'Nobody knows who checks.', basis: 'unknown', quote: '' }] };
+  const all = statementsOf(d);
+  const at = (text) => all.findIndex((x) => x.text === text) + 1;
+  const checks = all.map((_, i) => ({ id: i + 1, supported: true, fix: '' }));
+  const no = (text, fix) => { checks[at(text) - 1] = { id: at(text), supported: false, fix }; };
+  no('Sixty a day, a real loss.', 'x');
+  no('Nobody knows who checks.', 'Who checks is not known.');
+  no(d.steps[1].exactly, 'A person says yes or no.');
+  no(d.title, 'Shorter');
+  const { draft: out, cut } = applyVerify(d, checks);
+  assert.equal(cut, 4);
   assert.deepEqual(out.problem.map((x) => x.text), ['“60 de e-mailuri”', 'About 60 come in.']);
-  assert.deepEqual(out.unknown.map((x) => x.text), ['Who checks.']);
-  assert.equal(out.criteria.length, 1);
+  assert.equal(out.unknown[0].text, 'Who checks is not known.');
+  assert.equal(out.steps[1].exactly, 'A person says yes or no.');
+  assert.equal(out.title, 'Shorter');
+  // A statement the look skipped is not trusted.
+  assert.equal(applyVerify(d, []).draft.problem[1].text, '“60 de e-mailuri”');
 });
 
 test('a draft no demo can be built from is sent back', () => {
