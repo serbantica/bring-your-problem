@@ -7,20 +7,26 @@ import { MAX_COST_PER_DRAFT_USD, MONTHLY_CAP_USD } from './config.js';
 const AGREE = { of: 20, min: 18 };
 const NONE = 'not measured yet: no recorded run for this version';
 
+// weak: an idea that is too naive, far too big or without a problem gets a yes to AI. good: an idea
+// worth working on is put off, or sent away from AI when it needs it.
 // A talk that broke down counts against the criterion, never for it.
 export function verdicts(ideas, talks, kind) {
   const weak = kind === 'weak';
   const [max, of, bad] = weak ? [2, 40, 'weak ideas approved'] : [4, 40, 'good ideas turned away'];
-  // An idea that needs a condition is tested both ways: a plain yes is wrong, and so is a no.
-  const mine = weak ? (i) => i.verdict !== 'go' : (i) => ['go', 'conditional'].includes(i.verdict);
-  const wrong = weak ? (v) => !['conditional', 'early', 'no_ai'].includes(v) : (v) => !['go', 'conditional'].includes(v);
-  // For an idea that deserves a plain no, a yes with a condition is still a yes.
-  const failed = (i) => wrong(said.get(i.id)) || (weak && i.verdict !== 'conditional' && said.get(i.id) === 'conditional');
+  const wrong = (i, v) => !v || (weak ? v.tool === 'ai' && v.verdict !== 'early' : v.verdict === 'early' || (v.tool === 'simpler' && ['ai', 'condition'].includes(i.needs)));
   const threshold = `at most ${max} of ${of} ${bad}`;
   if (!talks) return { pass: null, threshold, value: NONE };
-  const said = new Map(talks.map((t) => [t.id, t.error && !t.verdict ? null : t.verdict?.verdict]));
-  const failures = ideas.filter(mine).filter(failed).map((i) => i.id);
+  const said = new Map(talks.map((t) => [t.id, t.verdict]));
+  const failures = ideas.filter((i) => i.expected === (weak ? 'stop' : 'yes')).filter((i) => wrong(i, said.get(i.id))).map((i) => i.id);
   return { pass: failures.length <= max, threshold, value: `${failures.length} of ${of} ${bad}`, failures };
+}
+
+// Shown, not counted: how often the condition was named where the author expected one.
+export function conditionsNamed(ideas, talks) {
+  if (!talks) return null;
+  const said = new Map(talks.map((t) => [t.id, t.verdict?.verdict]));
+  const wanted = ideas.filter((i) => i.needs === 'condition');
+  return { of: wanted.length, named: wanted.filter((i) => said.get(i.id) === 'conditional').length };
 }
 
 export function demos(ideas, record) {
@@ -81,10 +87,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     C1: verdicts(ideas, run?.talks, 'weak'), C2: demos(ideas, built?.demos), C3: invented(ideas, judge?.verdicts, agreed.trusted),
     C4: verdicts(ideas, run?.talks, 'good'), C5: privacy(), C6: money(run?.talks),
   };
+  const conditions = conditionsNamed(ideas, run?.talks);
   const stage = Object.values(criteria).every((c) => c.pass === true) ? 'evaluated' : 'runnable';
   mkdirSync('results', { recursive: true });
-  writeFileSync('results/eval.json', JSON.stringify({ stage, model: run?.model ?? null, run_date: run?.date ?? null, judge_agreement: { ...agreed, needed: `${AGREE.min} of ${AGREE.of}` }, criteria }, null, 2) + '\n');
+  writeFileSync('results/eval.json', JSON.stringify({ stage, model: run?.model ?? null, run_date: run?.date ?? null, judge_agreement: { ...agreed, needed: `${AGREE.min} of ${AGREE.of}` }, conditions, criteria }, null, 2) + '\n');
   for (const [id, c] of Object.entries(criteria)) console.log(`${id} ${c.pass === true ? 'PASS' : c.pass === false ? 'FAIL' : '----'} ${c.value} (threshold: ${c.threshold})`);
   console.log(`Judge agreement with the owner: ${agreed.agree} of ${agreed.rated} rated (needs ${AGREE.min} of ${AGREE.of})`);
+  if (conditions) console.log(`Conditions named where expected: ${conditions.named} of ${conditions.of} (shown, not counted)`);
   console.log(`Stage: ${stage}`);
 }

@@ -56,7 +56,7 @@ export async function run({ ask, prompts, turns, step = nextStep(turns) }) {
     const v = parseReply(await call(buildReview(req, first, prompts.verdictReview, found))) ?? unusable();
     // A condition that is not written down would reach the visitor as a plain yes.
     if (commitments(verdictText(v)).length || (v.verdict === 'conditional' && !v.condition.trim())) unusable();
-    return { kind, text: verdictText(v), verdict: v, before: reply.verdict, usd };
+    return { kind, text: verdictText(v), verdict: v, before: `${reply.verdict}/${reply.tool}`, usd };
   }
   const second = parseReply(await call(buildReview(req, first, prompts.draftReview, checkDraft(reply, said)))) ?? unusable();
   const { draft, relabelled, blocked } = finalDraft(second, said);

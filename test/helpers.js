@@ -6,7 +6,7 @@ export const ORIGIN = 'https://serbantica.github.io';
 const usage = { input_tokens: 800, output_tokens: 300 };
 export const says = (reply, extra = {}) => ({ stop_reason: 'end_turn', usage, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(reply) }], ...extra });
 
-export const verdict = { verdict: 'go', reason: 'You sort 60 e-mails a day by hand.', condition: '', next_step: 'Show the sorted list.', problem: 'sort-or-prioritise', field: 'office-work', language: 'en' };
+export const verdict = { verdict: 'go', tool: 'ai', reason: 'You sort 60 e-mails a day by hand.', condition: '', next_step: 'Show the sorted list.', problem: 'sort-or-prioritise', field: 'office-work', language: 'en' };
 const said = (text, quote) => ({ text, basis: 'said', quote });
 const idea = (text) => ({ text, basis: 'suggested', quote: '' });
 export const draft = {

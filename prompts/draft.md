@@ -21,6 +21,6 @@ The parts:
 - `not_in_demo`: what the demo leaves out on purpose.
 - `unknown`: what is still not known and could change the plan, most important first, with who could answer. Items here have the basis "unknown".
 
-If your verdict was "early" or "no_ai" and the visitor still wants the draft, write it in full, and put what speaks against building first in `unknown`.
+If you said that no AI is needed, write the draft for the simpler solution: no step by "ai", and `proposal` says what is repaired or set up. If the visitor said they want AI anyway, include it and say in `proposal` what the simpler solution would do. If your verdict was "early", write the draft in full and put what speaks against building first in `unknown`.
 
 Write in the visitor's language.

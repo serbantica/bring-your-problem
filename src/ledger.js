@@ -1,8 +1,8 @@
 // Counts and money. What is always kept about a conversation is here: fixed labels and how far it
 // got. No method accepts what a visitor wrote.
-import { MONTHLY_CAP_USD, DRAFTS_PER_DAY, VERDICTS, PROBLEMS, FIELDS } from './config.js';
+import { MONTHLY_CAP_USD, DRAFTS_PER_DAY, VERDICTS, TOOLS, PROBLEMS, FIELDS } from './config.js';
 
-const empty = () => ({ spent: 0, held: 0, drafts: 0, saved: 0, reached: {}, verdicts: {}, problems: {}, fields: {} });
+const empty = () => ({ spent: 0, held: 0, drafts: 0, saved: 0, reached: {}, verdicts: {}, tools: {}, problems: {}, fields: {} });
 const add = (counts, key) => { counts[key] = (counts[key] ?? 0) + 1; };
 const known = (list, v) => (list.includes(v) ? v : 'other');
 
@@ -33,6 +33,7 @@ export class Ledger {
     if (Number.isInteger(step)) add(m.reached, step);
     if (verdict) {
       if (VERDICTS.includes(verdict.verdict)) add(m.verdicts, verdict.verdict);
+      if (TOOLS.includes(verdict.tool)) add(m.tools, verdict.tool);
       add(m.problems, known(PROBLEMS, verdict.problem));
       add(m.fields, known(FIELDS, verdict.field));
     }

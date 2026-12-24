@@ -115,7 +115,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textCont
 const say=(kind,text)=>{const li=el('li',text,kind);$('talk').append(li);return li};
 const busy=on=>{for(const b of $('play').querySelectorAll('button'))b.disabled=on};
 const day=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
-const TITLES={go:'Worth a prototype',conditional:'Worth a prototype, with a condition',early:'Not yet',no_ai:'You do not need AI for this'};
+const TITLES={go:'Worth solving now',conditional:'Worth solving, with a condition',early:'Not yet'},TOOLS={ai:'AI fits here',simpler:'No AI needed'};
 const LAST="Yes, write the draft with me.";
 
 // Only the few marks our own drafts use. Everything goes in as text, never as HTML.
@@ -162,7 +162,7 @@ async function send(text){
     turns.push({kind:r.kind,text:r.text,sig:r.sig});
     w.className='a';w.textContent=r.text;
     if(r.kind==='verdict'){
-      w.className='a verdict';w.prepend(el('strong',TITLES[r.verdict]));
+      w.className='a verdict';w.prepend(el('strong',TITLES[r.verdict]+(r.verdict==='early'&&r.tool==='ai'?'':'. '+TOOLS[r.tool]+'.')));
       $('ask').hidden=true;$('choice').hidden=false;$('more').textContent=/^(go|conditional)$/.test(r.verdict)?'Write the draft with me':'Write the draft anyway';
       $('left').textContent='The draft takes about seven more questions.';
     }else{

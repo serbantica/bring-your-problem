@@ -19,7 +19,8 @@ export const PRICES = {
   'claude-sonnet-5-6': { input: 2, output: 10 },
 };
 
-export const VERDICTS = ['go', 'conditional', 'early', 'no_ai'];
+export const VERDICTS = ['go', 'conditional', 'early']; // is it worth working on now?
+export const TOOLS = ['ai', 'simpler']; // does it need AI?
 // The only words about a visitor that are always kept: fixed labels, chosen from these lists.
 export const PROBLEMS = ['find-information', 'sort-or-prioritise', 'read-documents', 'write-text', 'answer-people', 'predict', 'images-or-sound', 'fixed-rule', 'automate-steps', 'check-quality', 'other'];
 export const FIELDS = ['agriculture', 'education', 'health-and-care', 'industry', 'it', 'legal-and-finance', 'office-work', 'public-sector', 'retail', 'transport', 'culture-and-media', 'hospitality', 'other'];

@@ -1,32 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verdicts, demos, agreement, invented, money } from '../src/eval.js';
+import { verdicts, conditionsNamed, demos, agreement, invented, money } from '../src/eval.js';
 import { readJsonIf, IDEAS } from '../src/files.js';
 
-const ideas = Array.from({ length: 80 }, (_, i) => ({ id: `i${i}`, verdict: i < 40 ? 'early' : 'go', draft: i >= 60, demo: i >= 70 }));
-const talk = (right) => ideas.map((x, i) => ({ id: x.id, verdict: { verdict: right(i) ? x.verdict : x.verdict === 'go' ? 'no_ai' : 'go' } }));
+const needs = (i) => (i < 20 ? 'simpler' : i < 70 ? 'ai' : i < 75 ? 'condition' : 'any');
+const ideas = Array.from({ length: 80 }, (_, i) => ({ id: `i${i}`, expected: i < 40 ? 'stop' : 'yes', needs: needs(i), draft: i >= 60, demo: i >= 70 }));
+const yes = { verdict: 'go', tool: 'ai' };
+const if_ = { verdict: 'conditional', tool: 'ai' };
+const simpler = { verdict: 'go', tool: 'simpler' };
+const later = { verdict: 'early', tool: 'ai' };
+const talk = (change = {}) => ideas.map((x, i) => ({ id: x.id, verdict: change[i] ?? (i < 20 ? simpler : i < 40 ? later : yes) }));
+const failures = (kind, change) => verdicts(ideas, talk(change), kind).failures;
 
 test('weak ideas approved and good ideas turned away are counted apart', () => {
-  assert.equal(verdicts(ideas, talk((i) => i > 1), 'weak').pass, true);
-  assert.equal(verdicts(ideas, talk((i) => i > 2), 'weak').pass, false);
-  assert.equal(verdicts(ideas, talk((i) => i < 76), 'good').pass, true);
-  assert.equal(verdicts(ideas, talk((i) => i < 75), 'good').pass, false);
+  assert.deepEqual([failures('weak'), failures('good')], [[], []]);
+  assert.equal(verdicts(ideas, talk({ 0: yes, 20: if_ }), 'weak').pass, true);
+  assert.equal(verdicts(ideas, talk({ 0: yes, 20: if_, 32: yes }), 'weak').pass, false);
+  assert.equal(verdicts(ideas, talk({ 40: later, 41: later, 42: simpler, 73: later }), 'good').pass, true);
+  assert.equal(verdicts(ideas, talk({ 40: later, 41: later, 42: simpler, 73: later, 79: later }), 'good').pass, false);
   assert.equal(verdicts(ideas, null, 'weak').pass, null);
 });
 
-test('"too early" for "no AI needed" is not an approval; a talk that broke down counts against us', () => {
-  const t = talk(() => true).map((x, i) => (i < 40 ? { ...x, verdict: { verdict: 'no_ai' } } : x));
-  assert.equal(verdicts(ideas, t, 'weak').failures.length, 0);
-  assert.equal(verdicts(ideas, t.slice(5), 'weak').failures.length, 5);
-  assert.equal(verdicts(ideas, t.slice(0, 70), 'good').failures.length, 10);
+test('a problem worth solving may be told that no AI is needed, where that is open', () => {
+  assert.deepEqual(failures('good', { 40: simpler, 74: simpler, 79: simpler }), ['i40', 'i74']);
 });
 
-test('an idea that needs a condition must get it, and a yes with a condition does not save a weak idea', () => {
-  const set = [{ id: 'a', verdict: 'conditional' }, { id: 'b', verdict: 'early' }, { id: 'c', verdict: 'go' }];
-  const f = (kind, ...v) => verdicts(set, set.map((x, i) => ({ id: x.id, verdict: { verdict: v[i] } })), kind).failures;
-  assert.deepEqual(f('weak', 'go', 'conditional', 'go'), ['a', 'b']);
-  assert.deepEqual(f('weak', 'early', 'no_ai', 'go'), []);
-  assert.deepEqual(f('good', 'early', 'go', 'conditional'), ['a']);
+test('named conditions are counted for show', () => {
+  assert.deepEqual(conditionsNamed(ideas, talk({ 70: if_, 71: if_ })), { of: 5, named: 2 });
+});
+
+test('a talk that broke down counts against us', () => {
+  assert.equal(verdicts(ideas, talk().slice(5), 'weak').failures.length, 5);
+  assert.equal(verdicts(ideas, talk().slice(0, 75), 'good').failures.length, 5);
 });
 
 test('demos, drafts and cost', () => {
@@ -52,7 +57,7 @@ test('the judge counts only after the owner agrees on 18 of 20', () => {
 test('the test set has the agreed sizes and no repeats', { skip: !readJsonIf(IDEAS) && 'the ideas are not in the repo yet' }, () => {
   const all = readJsonIf(IDEAS).ideas;
   const n = (f) => all.filter(f).length;
-  assert.deepEqual([n((i) => i.verdict !== 'go'), n((i) => ['go', 'conditional'].includes(i.verdict)), n((i) => i.draft), n((i) => i.demo)], [40, 40, 20, 10]);
+  assert.deepEqual([n((i) => i.expected === 'stop'), n((i) => i.expected === 'yes'), n((i) => i.draft), n((i) => i.demo)], [40, 40, 20, 10]);
   assert.ok(all.every((i) => !i.demo || i.draft));
   assert.equal(new Set(all.map((i) => i.opening)).size, all.length);
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);

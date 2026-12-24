@@ -16,6 +16,7 @@ test('five questions, the verdict, seven more, the draft', async () => {
   const m = await s.deps.ledger.stats();
   assert.equal(m.drafts, 1);
   assert.deepEqual(m.verdicts, { go: 1 });
+  assert.deepEqual(m.tools, { ai: 1 });
   assert.equal(m.reached[1], 1);
 });
 

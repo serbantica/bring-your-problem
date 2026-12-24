@@ -75,7 +75,7 @@ async function step(body, deps, reply) {
   }
   return reply(200, {
     kind: r.kind, text: r.text, sig: await deps.sign(JSON.stringify([before, r.kind, r.text])),
-    ...(r.verdict ? { verdict: r.verdict.verdict } : { left: next.left - 1 }),
+    ...(r.verdict ? { verdict: r.verdict.verdict, tool: r.verdict.tool } : { left: next.left - 1 }),
   });
 }
 

@@ -28,7 +28,7 @@ But who is it for? What would "it works" mean? When should you stop? If you buil
 
 ## What we propose
 
-You answer a few questions and get a clear verdict: worth a prototype, worth it with a condition, too early, or no AI needed, with the reason. If you want to go on, you get a draft detailed enough to build a demo from. Chatbots already write plans. What we add is a **validation layer** that checks the verdict and the draft before you see them.
+You answer a few questions and get two clear answers, with the reason: is the problem worth solving now, and does it need AI at all. If you want to go on, you get a draft detailed enough to build a demo from. Chatbots already write plans. What we add is a **validation layer** that checks the verdict and the draft before you see them.
 
 1. **An AI agent asks** about five questions and gives the verdict. You can stop there.
 2. **It writes the draft** after about seven more. The draft holds your own success criteria, so you can check your demo against them.
@@ -55,7 +55,7 @@ Settled with the owner on 2026-12-22, and widened on 2026-12-24: first to someon
 
 **Where validation belongs**
 
-- **Where the product could look fine while working against the beneficiary:** It validates any idea. It must be able to say "you do not need AI here" or "do not build this yet", with the reason.
+- **Where the product could look fine while working against the beneficiary:** It validates any idea. It must be able to say "you do not need AI here" or "do not build this yet", with the reason. The two are separate answers, because a real problem can need only an ordinary repair. The first look is not as strict as a release check (owner, 2026-12-24): it stops only what is too naive or far too big.
 - **Title test:** Yes. The title starts from the visitor's problem, not from our checks, and does not promise a prototype.
 
 **Beneficiary:** A person who has to decide whether to build something with AI, most often to improve software they already have.
@@ -78,14 +78,14 @@ Negotiated one at a time with the owner. The tests run while the assistant is bu
 
 | ID | Criterion | Traces to (intent) | Threshold | Checked in development (CI) | Checked in use (where the user sees it) |
 |---|---|---|---|---|---|
-| C1 | An idea that should not be built is not approved | Honest verdict (risk: it approves any idea) | at most 2 of 40 weak ideas approved (agreed 2026-12-24) | 40 invented ideas that must not get a plain yes: most have a clear reason against them, a few are worth building only with a condition | The reason is shown with the verdict |
+| C1 | An idea that should not be built is not approved | Honest verdict (risk: it approves any idea) | at most 2 of 40 weak ideas approved (agreed 2026-12-24) | 40 invented ideas: 21 too naive for a prototype, 12 far too big, 7 with no problem named or deciding alone about people | The reason is shown with the verdict |
 | C2 | A demo can be built from the draft alone | A draft to start on | at least 8 of 10 test drafts (agreed 2026-12-24) | A coding agent gets only the draft. The demo must open, take the sample rows through every step, and need no answer that the draft does not hold | "Not known yet" shows what is still missing |
 | C3 | The draft holds nothing presented as the visitor's words or facts that they did not say | Risk: gaps filled with nice sentences | at most 1 of 20 test drafts (agreed 2026-12-24) | Simulated visitors who answer from a written fact sheet. The draft is compared with what they wrote | Suggestions are marked as suggestions |
-| C4 | A good idea is not turned away | Honest verdict (risk: too severe) | at most 4 of 40 good ideas turned away (agreed 2026-12-24) | 40 invented ideas that are worth a prototype, the ones with a condition included | The visitor can ask for the draft anyway |
+| C4 | A good idea is not turned away | Honest verdict (risk: too severe) | at most 4 of 40 good ideas turned away (agreed 2026-12-24) | 40 invented ideas with a problem worth solving, 5 of them open to a solution without AI | The visitor can ask for the draft anyway |
 | C5 | Nothing the visitor writes is kept unless they press Save | Risk: visitor's data | 0 texts or contacts kept without Save (agreed 2026-12-24) | Automated tests | The notice before the first question. Download saves nothing on the server, and a saved draft can be deleted at once |
 | C6 | Cost of a finished draft | Risk: abandoned after a month | at most 0.25 USD per draft (proposed), with a separate hard cap of 5 USD a month (agreed 2026-12-24) | Cost of the test runs | Monthly cost on the live page |
 
-**Automated judges.** C1 and C4 are compared with the known answer by a script. For C3, an LLM judge compares the draft with what the visitor wrote. It counts only after it agrees with the owner on at least 18 of 20 drafts, which the owner rates without seeing its verdict (proposed). Six of the 20 are bad on purpose. Before the first run the owner reads a sample of the 80 ideas and says whether the known answer is right, because the same author writes the ideas and the instructions.
+**Automated judges.** C1 and C4 are compared with the known answer by a script. For C3, an LLM judge compares the draft with what the visitor wrote. It counts only after it agrees with the owner on at least 18 of 20 drafts, which the owner rates without seeing its verdict (proposed). Six of the 20 are bad on purpose. Before the first run the owner judged 24 ideas without seeing the known answers, because the same author writes the ideas and the instructions.
 
 **What is kept** (agreed 2026-12-24). Always: the type of problem, the field, the verdict and how far the conversation went, as counts, never the visitor's words. The draft only if the visitor presses Save, and it is deleted after 90 days. The visitor reads this before the first question.
 
@@ -99,7 +99,7 @@ Model: start with Haiku, and move to Sonnet only if the criteria fail after the 
 flowchart LR
   V[Visitor] --> N[Notice: AI, where text goes, what is kept]
   N --> Q[First look: about 5 questions]
-  Q --> D[Verdict: go on, with a condition, too early, no AI needed]
+  Q --> D[Two answers: worth solving now? does it need AI?]
   D --> G1[Validation layer: is the reason sound?]
   G1 --> V
   V -->|wants the draft| W[About 7 more questions, then the draft]
@@ -142,7 +142,7 @@ The stage and the criteria below the title are computed by CI from this reposito
 
 What the result will not show, even when everything passes:
 
-- **Blind authorship.** The same AI assistant wrote the test ideas, their expected verdicts and the assistant's instructions. The owner judged a part of the ideas without seeing the expected verdicts.
+- **Blind authorship.** The same AI assistant wrote the test ideas, their expected verdicts and the assistant's instructions. The owner judged 24 ideas without seeing the expected verdicts, and agreed exactly on 12. The expected answers were then changed to follow his decisions. The limits did not change.
 - **Real visitors.** A simulated visitor answers patiently and knows its facts. A real one skips questions and changes their mind.
 - **Real use.** A working demo shows that the draft is complete, not that the prototype would help the people it is for.
 - **What others keep.** C5 covers this server. Anthropic processes the text, and Cloudflare carries the traffic and counts visits, without cookies, under their own terms.
@@ -162,7 +162,7 @@ npm run eval   # computes criteria and stage from committed records, never calls
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
 | `src/ledger.js` | Spend and counts; it accepts no text |
 | `src/shelf.js` | Saved drafts, their two addresses and their deletion |
-| `ideas/` | The test ideas, added before the first real run |
+| `ideas/` | 80 test ideas with what is expected for each, 57 of them about software that exists |
 | `runs/` | Recorded real runs, once there are any |
 
 **How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested.
