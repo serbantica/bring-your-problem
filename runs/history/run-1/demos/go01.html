@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang='ro'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Căutare piese auto pentru text liber (demo)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;color:#1c2430;background:#f6f7f9}
+section{background:#fff;border:1px solid #d8dde4;border-radius:8px;padding:14px;margin:14px 0}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:0}
+input{padding:8px;margin:4px 8px 4px 0;width:min(340px,95%);border:1px solid #aab;border-radius:5px}
+button{padding:7px 12px;margin:2px;border:1px solid #567;border-radius:5px;background:#eef2f7;cursor:pointer}
+button.on{background:#1f5fbf;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #d8dde4;padding:6px;text-align:left;vertical-align:top}
+.note{background:#fff6d6;border:1px solid #e3c65a;padding:10px;border-radius:6px}
+.muted{color:#667;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Căutare piese auto pentru text liber</h1>
+<p class='note'><b>Pasul AI este simulat.</b> Candidații vin din rândurile de probă (inventate), nu dintr-un model AI sau dintr-un catalog real. Demoul înțelege doar căutările din tabel. Listele de compatibilitate conțin doar ce reiese din tabel.<br>Nimeni nu folosește propunerile înainte ca un om de la magazin să verifice cele 100 de căutări fără rezultat.</p>
+
+<section>
+<h2>1. Căutare</h2>
+<label>Căutarea clientului<br><input id='q' placeholder='garnitura rotundă de la pompă'></label>
+<label>Mașina (opțional)<br><input id='car' placeholder='model și an'></label>
+<button id='go'>Caută</button>
+<div id='s2' class='muted'></div>
+<div id='s3' class='muted'></div>
+<div id='out' aria-live='polite'></div>
+</section>
+
+<section>
+<h2>Rânduri de probă (inventate)</h2>
+<table><thead><tr><th>Căutarea clientului</th><th>Mașina din căutare</th><th>Piese din catalog care se potrivesc</th><th>Rezultat așteptat</th><th></th></tr></thead><tbody id='samples'></tbody></table>
+</section>
+
+<section>
+<h2>2. Verificare (om de la magazin)</h2>
+<p id='count'></p>
+<p class='muted' id='who'></p>
+<table><thead><tr><th>Caz</th><th>Propunerea afișată</th><th>Marcaj</th></tr></thead><tbody id='check'></tbody></table>
+</section>
+
+<script>
+const ROWS=[
+['garnitura rotundă de la pompă','Dacia Logan 2015','Garnitură pompă apă, cod fictiv GP-101','O piesă: GP-101'],
+['garnitura rotundă de la pompă','fără mașină','Garnitură pompă apă GP-101; garnitură pompă ulei GP-205','Se cere mașina, se arată cele două variante'],
+['plăcuțe frână față','Skoda Octavia 2018','Plăcuțe frână față, cod fictiv PF-310','O piesă: PF-310'],
+['pompă apă ca la motorul de 1.6','VW Golf 2010','Pompă apă, cod fictiv PA-77','O piesă: PA-77'],
+['bec far ceață','Dacia Duster 2019','nicio piesă','Nicio piesă găsită, se arată mesajul și se cere lămurire']
+];
+const CATALOG={
+'GP-101':{name:'Garnitură pompă apă',cars:['Dacia Logan 2015']},
+'GP-205':{name:'Garnitură pompă ulei',cars:[]},
+'PF-310':{name:'Plăcuțe frână față',cars:['Skoda Octavia 2018']},
+'PA-77':{name:'Pompă apă',cars:['VW Golf 2010']}
+};
+const AI={
+'garnitura rotundă de la pompă':['GP-101','GP-205'],
+'plăcuțe frână față':['PF-310'],
+'pompă apă ca la motorul de 1.6':['PA-77'],
+'bec far ceață':[]
+};
+const EXPECT=[{type:'one',codes:['GP-101']},{type:'askCar',codes:['GP-101','GP-205']},{type:'one',codes:['PF-310']},{type:'one',codes:['PA-77']},{type:'none',codes:[]}];
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const label=c=>CATALOG[c].name+' (cod fictiv '+c+')';
+let marks={};
+
+function readInput(){return {q:$('q').value.trim(),car:$('car').value.trim()};}
+function aiStep(q){const k=Object.keys(AI).find(k=>norm(k)===norm(q));return {known:k!==undefined,codes:k===undefined?[]:AI[k].slice(0,5)};}
+function ruleFilter(codes,car){if(!car)return {kept:codes.slice(),removed:[],checked:false};const fits=c=>CATALOG[c].cars.some(x=>norm(x)===norm(car));return {kept:codes.filter(fits),removed:codes.filter(c=>!fits(c)),checked:true};}
+function decide(ai,f,car){
+if(!ai.known)return {type:'unknown',codes:[]};
+if(!f.checked&&f.kept.length)return {type:'askCar',codes:f.kept};
+if(f.kept.length===1)return {type:'one',codes:f.kept};
+if(f.kept.length>1)return {type:'many',codes:f.kept};
+return {type:'none',codes:[],removed:f.removed};
+}
+function resultHTML(d){
+const list=a=>'<ul>'+a.map(c=>'<li>'+esc(label(c))+'</li>').join('')+'</ul>';
+if(d.type==='unknown')return '<p><b>AI simulat: căutarea nu este în rândurile de probă.</b> Demoul nu poate propune piese pentru acest text.</p>';
+if(d.type==='one')return '<p><b>O piesă potrivită:</b></p>'+list(d.codes);
+if(d.type==='askCar')return '<p><b>Alegeți mașina</b> (model și an). Compatibilitatea nu a fost verificată. '+(d.codes.length>1?'Variante:':'Variantă posibilă:')+'</p>'+list(d.codes);
+if(d.type==='many')return '<p><b>Mai multe variante. Verificați mașina</b> (model și an):</p>'+list(d.codes);
+let h='<p><b>Nicio piesă găsită.</b> Vă rugăm să lămuriți ce piesă căutați și să verificați mașina (model și an).</p>';
+if(d.removed&&d.removed.length)h+='<p>Variante care NU apar în lista de compatibilitate a mașinii (nu sunt potrivite):</p>'+list(d.removed);
+return h;
+}
+function showAI(ai){$('s2').textContent='Pas 2 (AI simulat), candidați propuși: '+(ai.codes.length?ai.codes.join(', '):'niciunul');}
+function showRule(f){$('s3').textContent='Pas 3 (regulă fixă): '+(!f.checked?'fără mașină, compatibilitatea nu poate fi verificată.':'păstrate: '+(f.kept.join(', ')||'niciuna')+'; eliminate: '+(f.removed.join(', ')||'niciuna')+'.');}
+function showResult(d){$('out').innerHTML=resultHTML(d);if(d.type==='askCar')$('car').focus({preventScroll:true});}
+function clearSearch(){$('s2').textContent='';$('s3').textContent='';$('out').innerHTML='';}
+function search(){
+clearSearch();
+const i=readInput();
+if(!i.q){$('out').textContent='Scrieți o căutare.';return;}
+const ai=aiStep(i.q);showAI(ai);
+const f=ruleFilter(ai.codes,i.car);showRule(f);
+showResult(decide(ai,f,i.car));
+}
+function fill(n){clearSearch();$('q').value=ROWS[n][0];$('car').value=ROWS[n][1]==='fără mașină'?'':ROWS[n][1];}
+function proposal(n){const car=ROWS[n][1]==='fără mașină'?'':ROWS[n][1];const ai=aiStep(ROWS[n][0]);return decide(ai,ruleFilter(ai.codes,car),car);}
+function renderCheck(){
+$('check').innerHTML=ROWS.map((r,n)=>'<tr><td>'+(n+1)+'. '+esc(r[0])+'<br><span class=muted>'+esc(r[1])+'</span></td><td>'+resultHTML(proposal(n))+'</td><td><button data-n='+n+' data-v=Corect class="'+(marks[n]==='Corect'?'on':'')+'">Corect</button><button data-n='+n+' data-v=Greșit class="'+(marks[n]==='Greșit'?'on':'')+'">Greșit</button></td></tr>').join('');
+const v=Object.values(marks);
+$('count').textContent='Verificate: '+v.length+' din 100 (corecte: '+v.filter(x=>x==='Corect').length+', greșite: '+v.filter(x=>x==='Greșit').length+'). Demoul are doar '+ROWS.length+' cazuri de probă.';
+}
+function mark(n,v){marks[n]=v;renderCheck();}
+$('samples').innerHTML=ROWS.map((r,n)=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'<td><button data-fill='+n+'>Pune în căutare</button></td></tr>').join('');
+$('samples').onclick=e=>{const n=e.target.dataset.fill;if(n!==undefined){fill(+n);$('q').scrollIntoView({block:'center'});}};
+$('check').onclick=e=>{const d=e.target.dataset;if(d.v){$('who').textContent='';mark(+d.n,d.v);}};
+$('go').onclick=search;
+$('q').onkeydown=$('car').onkeydown=e=>{if(e.key==='Enter')search();};
+renderCheck();
+
+window.runDemo=async()=>{
+marks={};clearSearch();$('q').value='';$('car').value='';$('who').textContent='';renderCheck();
+const same=(a,b)=>a.join()===b.join();
+const rows=[];
+for(let n=0;n<ROWS.length;n++){
+const steps=[],add=(step,ok,shows)=>steps.push({step,ok:!!ok,shows});
+const exp=EXPECT[n],wantCar=ROWS[n][1]==='fără mașină'?'':ROWS[n][1];
+fill(n);
+const i=readInput();
+add(1,i.q===ROWS[n][0]&&i.car===wantCar,'Căutare: '+i.q+'; mașina: '+(i.car||'necompletată'));
+const ai=aiStep(i.q);showAI(ai);
+const wantAI=n<2?['GP-101','GP-205']:exp.codes;
+add(2,ai.known&&same(ai.codes,wantAI),$('s2').textContent+(ai.codes.length?'':' (conform rândului de probă, deși pasul vorbește de 1–5 candidați)'));
+const f=ruleFilter(ai.codes,i.car);showRule(f);
+add(3,i.car?f.checked&&same(f.kept,exp.codes):!f.checked&&same(f.kept,ai.codes),$('s3').textContent);
+const d=decide(ai,f,i.car);showResult(d);
+add(4,d.type===exp.type&&same(d.codes,exp.codes),$('out').textContent);
+const p=proposal(n),v=p.type===exp.type&&same(p.codes,exp.codes)?'Corect':'Greșit';
+mark(n,v);
+add(5,marks[n]===v&&Object.keys(marks).length===n+1,'Marcaj automat de demo: '+v+'. '+$('count').textContent);
+rows.push({row:n+1,steps});
+await new Promise(r=>setTimeout(r,250));
+}
+$('who').textContent='Marcajele de acum au fost puse automat de runDemo, comparând cu rezultatul așteptat. Nu sunt verificarea unui om. Le puteți schimba.';
+return {rows};
+};
+</script>
+</body>
+</html>

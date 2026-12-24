@@ -30,15 +30,15 @@ But who is it for? What would "it works" mean? When should you stop? If you buil
 
 You answer a few questions and get two clear answers, with the reason: is the problem worth solving now, and does it need AI at all. If you want to go on, you get a draft detailed enough to build a demo from. Chatbots already write plans. What we add is a **validation layer** that checks the verdict and the draft before you see them.
 
-1. **An AI agent asks** about five questions and gives the verdict. You can stop there.
-2. **It writes the draft** after about seven more. The draft holds your own success criteria, so you can check your demo against them.
+1. **An AI agent asks** up to five questions and gives the verdict. You can stop there.
+2. **It writes the draft** after up to seven more. The draft holds your own success criteria, so you can check your demo against them.
 3. **The validation layer checks both**, because an assistant that wants to please approves any idea and fills the gaps with nice sentences. What you did not say stays marked "not known yet".
 
 Six criteria are designed to show whether this works: two measure the service (C2, C6), and four measure the validation layer (C1, C3, C4, C5).
 
 ## Where it stands
 
-Built, not open to visitors yet. Nothing has been measured with a real AI model.
+Built, not open to visitors yet. In the first test with a real AI model the first look did well on weak ideas, but only 4 of 10 drafts were enough to build a demo from. The assistant was corrected after it, and the corrected version is not measured yet.
 
 ## P — Problem: benefit and beneficiary
 
@@ -163,9 +163,9 @@ npm run eval   # computes criteria and stage from committed records, never calls
 | `src/ledger.js` | Spend and counts; it accepts no text |
 | `src/shelf.js` | Saved drafts, their two addresses and their deletion |
 | `ideas/` | 80 test ideas with what is expected for each, 57 of them about software that exists |
-| `runs/` | Recorded real runs, once there are any |
+| `runs/` | Recorded real runs; under `history/`, the ones that no longer count |
 
-**How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested.
+**How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested. Then a third look by the model reads each remaining line next to the visitor's messages. A line it does not confirm is replaced by the visitor's own words.
 
 **How the cap holds.** The server reserves the worst possible cost before each call and returns the unused part after it.
 

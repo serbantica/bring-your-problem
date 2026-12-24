@@ -1,3 +1,32 @@
 # Real runs
 
-None yet.
+Only a run of the current version counts. The others are kept in `runs/history/`.
+
+## Run 1, 2026-12-24 (does not count any more)
+
+80 conversations, 20 drafts and 10 demos. Cost: 1.41 USD, of which 0.29 for the assistant itself.
+
+| Criterion | Result | Limit |
+|---|---|---|
+| C1 weak ideas approved | 1 of 40, pass | 2 |
+| C2 drafts that gave a working demo | 4 of 10, fail | 8 |
+| C3 drafts that state what the visitor did not say | 8 of 20, by a judge not yet checked against the owner | 1 |
+| C4 good ideas turned away | 5 of 40, fail | 4 |
+| C6 dearest draft | 0.012 USD, pass | 0.25 |
+
+The judge found all 6 drafts that were made bad on purpose.
+
+**What went wrong**
+
+- *C4:* it said "no AI needed" because the visitor's program might have a field or a list that would do. Nobody had said so.
+- *C3:* it turned "I do not know" into "nobody knows", and added causes and judgements to what the visitor said. The script could not see this, because the quotes were real.
+- *C2:* the drafts left rules open ("when it looks wrong"), did not say what follows a "no" from a person, or held sample rows that broke their own rules.
+- *The conversation:* when the visitor did not know, it kept asking variants of the same question. Some questions already held the verdict.
+
+**What changed**
+
+- "Simpler" must rest on something the visitor said.
+- A third look checks each statement against the visitor's messages. What it does not confirm becomes the visitor's own words.
+- Each step says exactly what happens, and the draft takes every sample row through every step.
+- It may stop asking early, and proposes a choice instead of asking again. A question that is too long is written again.
+- In the test itself: the simulated visitor no longer speaks of "notes" and accepts a proposal that fits what it knows. For the demo builder, a step that the draft skips for a row counts as done when the page skips it. This makes the test somewhat easier, so results of run 1 and later runs are not strictly comparable.

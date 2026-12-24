@@ -36,7 +36,7 @@ const talks = await pool(readJson(IDEAS).ideas, 8, async (idea) => {
       const r = await run({ ask, prompts, turns, step });
       rec.usd += r.usd;
       if (r.kind === 'draft') {
-        Object.assign(rec, { draft: r.draft, markdown: toMarkdown(r.draft), first_draft: r.before, relabelled: r.relabelled, left: r.left });
+        Object.assign(rec, { draft: r.draft, markdown: toMarkdown(r.draft), first_draft: r.before, relabelled: r.relabelled, cut: r.cut, left: r.left });
         break;
       }
       turns.push({ from: 'assistant', kind: r.kind, text: r.text });

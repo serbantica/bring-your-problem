@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { handle } from '../src/handler.js';
 import { nextStep } from '../src/engine.js';
 import { FIRST_QUESTIONS, MORE_QUESTIONS, MONTHLY_CAP_USD, DRAFTS_PER_DAY } from '../src/config.js';
-import { setup, post, talk, says, verdict, draft } from './helpers.js';
+import { setup, post, talk, says, verdict, draft, allFine } from './helpers.js';
 
 test('five questions, the verdict, seven more, the draft', async () => {
   const s = setup();
   const { r, turns } = await talk(handle, s);
   const kinds = turns.filter((t) => t.kind).map((t) => t.kind);
   assert.deepEqual(kinds, [...Array(FIRST_QUESTIONS).fill('question'), 'verdict', ...Array(MORE_QUESTIONS).fill('question')]);
-  assert.match(r.markdown, /# E-mails that reach[^]*- About 60 e-mails a day are sorted by hand\.\n[^]*_\(suggested\)_[^]*\| E-mail \| Colleague \|/);
-  // One call for a question, two for the verdict and two for the draft.
-  assert.equal(s.asked.length, FIRST_QUESTIONS + MORE_QUESTIONS + 4);
+  assert.match(r.markdown, /# E-mails that reach[^]*- About 60 e-mails a day are sorted by hand\.\n[^]*_\(suggested\)_[^]*\| # \| E-mail \| Colleague \|/);
+  // One call for a question, two for the verdict and three for the draft.
+  assert.equal(s.asked.length, FIRST_QUESTIONS + MORE_QUESTIONS + 5);
   const m = await s.deps.ledger.stats();
   assert.equal(m.drafts, 1);
   assert.deepEqual(m.verdicts, { go: 1 });
@@ -25,10 +25,10 @@ test('the verdict and the draft get a second look, told what the script found', 
   const bad = { ...draft, problem: [{ text: '400 e-mails a day.', basis: 'said', quote: '400 e-mails' }] };
   const s = setup({ ask: (r) => {
     const p = r.output_config.format.schema.properties;
-    return says(p.question ? { question: 'q?' } : p.verdict ? verdict : n++ ? draft : bad);
+    return says(p.question ? { question: 'q?' } : p.verdict ? verdict : p.checks ? allFine : n++ ? draft : bad);
   } });
   await talk(handle, s);
-  const last = s.asked.at(-1).messages.at(-1).content;
+  const last = s.asked.at(-2).messages.at(-1).content;
   assert.match(last, /^DR\n\nA script found[^]*400 e-mails a day[^]*not in what the visitor wrote/);
   assert.ok(s.asked.some((r) => r.messages.at(-1).content === 'VR'));
 });
@@ -40,6 +40,20 @@ test('a condition reaches the visitor, and a missing one is never shown as a pla
   assert.equal(r.verdict, 'conditional');
   assert.match(r.text, /by hand\.\n\nNobody uses it until/);
   assert.equal((await talk(handle, answer(' '), { until: 'verdict' })).r.kind, undefined);
+});
+
+test('it stops asking when more would not help, but not at once, and a long question is asked again', async () => {
+  let n = 0;
+  const s = setup({ ask: (r) => {
+    const p = r.output_config.format.schema.properties;
+    if (!p.question) return says(p.verdict ? verdict : p.checks ? allFine : draft);
+    if (r.messages.at(-1).content.startsWith('This message comes from the site')) return says({ question: 'Short?', enough: false });
+    return says(n++ ? { question: 'q?', enough: true } : { question: 'x'.repeat(400), enough: false });
+  } });
+  const { r, turns } = await talk(handle, s);
+  assert.equal(r.kind, 'draft');
+  assert.deepEqual(turns.filter((t) => t.kind).map((t) => t.kind), ['question', 'question', 'verdict', 'question', 'question']);
+  assert.equal(turns[1].text, 'Short?');
 });
 
 test('nobody can invent or change what the assistant said, or skip the questions', async () => {
@@ -84,6 +98,7 @@ test('a refused call costs nothing; one that vanishes is counted at its worst; a
   assert.equal(await spent(() => { throw Object.assign(new Error(), { status: 529 }); }), 0);
   assert.ok(await spent(() => { throw new Error('timeout'); }) > 0.001);
   assert.ok(await spent(() => says({ question: 'Serban will build it by Friday, fine?' })) > 0);
+  assert.ok(await spent(() => says({ question: 'x'.repeat(900) })) > 0);
   assert.ok(await spent(() => says({ question: 'x' }, { stop_reason: 'refusal' })) > 0);
 });
 

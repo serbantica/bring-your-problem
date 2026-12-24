@@ -3,7 +3,9 @@ export const MODEL = 'claude-haiku-5-5';
 export const MONTHLY_CAP_USD = 5;
 export const MAX_COST_PER_DRAFT_USD = 0.25;
 
-export const FIRST_QUESTIONS = 5; // then the verdict
+export const FIRST_QUESTIONS = 5; // then the verdict, or sooner when more would not help
+export const MIN_QUESTIONS = 2;
+export const MAX_QUESTION_CHARS = 350;
 export const MORE_QUESTIONS = 7; // then the draft
 export const MAX_ANSWER_CHARS = 1500;
 export const MAX_CONTACT_CHARS = 200;

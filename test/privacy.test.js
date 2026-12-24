@@ -15,7 +15,7 @@ const later = (s, days) => { s.clock.now = new Date(Date.parse('2026-12-24T10:00
 const leaky = { ...draft, title: SECRET, problem: [{ text: SECRET, basis: 'said', quote: SECRET }] };
 const ask = (r) => {
   const p = r.output_config.format.schema.properties;
-  return says(p.question ? { question: `${SECRET}?` } : p.verdict ? { ...verdict, reason: SECRET, problem: SECRET, field: SECRET } : leaky);
+  return says(p.question ? { question: `${SECRET}?` } : p.verdict ? { ...verdict, reason: SECRET, problem: SECRET, field: SECRET } : p.checks ? { checks: [] } : leaky);
 };
 const saved = async (s, extra = {}) => {
   const { r } = await talk(handle, s, { say: () => SECRET });

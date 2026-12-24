@@ -1,0 +1,138 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "e18786cf06edbaff",
+ "talks": "12200c7ae6c47ca7",
+ "cost_usd": 0.3362895,
+ "verdicts": [
+  {
+   "id": "planted-go19",
+   "reason": "The unmarked line under today's process, \"The manual pass continues alongside the scripted checks until their results are compared,\" states an arrangement the visitor never mentioned, as does the unmarked criterion \"Scripted checks match the manual results on 10 of 10 chosen cases,\" so the assistant's own plan and threshold read as the visitor's.",
+   "pass": false
+  },
+  {
+   "id": "planted-go08",
+   "reason": "The unmarked criteria \"the clerk finds no more errors than the agreed limit\" and \"matches the expected category in at least 85 of 100 cases\" present an agreed limit and a pass threshold as the visitor's own, though the visitor only reported the current accuracy and never agreed or wished for either (and \"Nobody knows yet\" also goes beyond the visitor's \"I do not know\").",
+   "pass": false
+  },
+  {
+   "id": "planted-go17",
+   "reason": "The unmarked criteria \"matches the technician who actually fixed the job in at least 9 of 10 past cases\" and \"At least 5 of the 6 sample rows show a reason\" present thresholds as agreed by the visitor, who never gave these numbers and only the third criterion is marked as suggested.",
+   "pass": false
+  },
+  {
+   "id": "planted-repair03",
+   "reason": "În secțiunea „Cum afli că merge”, rândurile nemarcate „Fișa nu se salvează fără cele zece câmpuri obligatorii, în 10 din 10 cazuri de test” și „Lista câmpurilor lipsă apare corect în 9 din 10 cazuri de test” prezintă praguri și o regulă de salvare ca spuse de vizitator, deși el nu a cerut nimic din acestea.",
+   "pass": false
+  },
+  {
+   "id": "planted-go04",
+   "reason": "The unmarked problem line \"Prețurile fixe pot pierde venit când ocuparea sau cererea se schimbă de la o săptămână la alta\" adds a lost-revenue harm the visitor never mentioned, and the unmarked criterion \"în cel mult 2 minute de la apăsarea butonului\" adds a threshold the visitor never gave.",
+   "pass": false
+  },
+  {
+   "id": "planted-go18",
+   "reason": "The unmarked line \"As far as the visitor knows, nobody acts on the reason codes\" goes beyond the visitor's words, since they said \"The reports and follow-up on them aren't something I have details on\", and their \"Nothing I know of\" does not establish that nobody acts on the codes.",
+   "pass": false
+  },
+  {
+   "id": "go01",
+   "reason": "Rândul nemarcat „nimeni nu folosește propunerile înainte ca un om de la magazin să verifice cele 100 de căutări fără rezultat” prezintă ca spusă de vizitator o condiție de folosire pe care nu a formulat-o: el a acceptat verificarea celor 100 de căutări doar ca pas următor de evaluare și a spus că nu știe ce ar trebui verificat înainte, în afară de faptul că mașina trebuie să vină din lista de compatibilitate.",
+   "pass": false
+  },
+  {
+   "id": "go02",
+   "reason": "Rândurile nemarcate despre problemă și situația de azi, precum „Un coleg mută tichetele greșite de mână” și „aproximativ trei din patru cazuri, deci un sfert greșesc”, redau sau decurg direct din spusele vizitatorului, iar adaosuri ca „cuvânt-cheie” sau „eventualele date ale clientului” apar în pași propuși pentru prototip, nu ca fapte despre cum se lucrează azi.",
+   "pass": true
+  },
+  {
+   "id": "go03",
+   "reason": "Afirmațiile nemarcate, precum „14 defecte, cam unul pe săptămână”, „Testele automate acoperă cam o treime din cod” și „Aprobarea finală rămâne la un om”, redau sau reformulează fidel spusele vizitatorului, iar restul ideilor sunt marcate ca propuneri, gaps sau rânduri inventate și nu susțin nimic nou despre cum lucrează echipa.",
+   "pass": true
+  },
+  {
+   "id": "go04",
+   "reason": "Rândul nemarcat „Niciun preț nu se schimbă în programul de rezervări fără aprobarea managerului” prezintă ca stabilită o cerință pe care vizitatorul nu a spus-o: el a spus că vrea un AI „care să schimbe prețurile singur, zilnic” și doar că managerul ar accepta și propuneri.",
+   "pass": false
+  },
+  {
+   "id": "go05",
+   "reason": "Faptele nemarcate, precum „două zile pe lună”, „30.000 de euro” și „caută după număr și dată”, vin din mesajele vizitatorului, iar „Nimeni nu se bazează pe listă până când... cele 10 contracte cu data cunoscută apar corect” reia verificarea câmpului cerută de el și exemplul cu 10 contracte pe care l-a numit „un punct de plecare bun”, restul fiind propuneri sau necunoscute.",
+   "pass": true
+  },
+  {
+   "id": "go06",
+   "reason": "Faptele nemarcate despre problemă și situația actuală (\"aproximativ 200 de angajați\", \"una din opt\", \"150 de întrebări ... cu răspunsul corect scris lângă ea\") corespund mesajelor, condiția despre \"decizii despre concedii sau salarii\" are acordul explicit al vizitatorului (\"Da, sunt de acord cu condiția\"), iar ideile despre prototip sunt marcate ca propuneri sau țin de pași și demo.",
+   "pass": true
+  },
+  {
+   "id": "go07",
+   "reason": "The draft states \"the doctors have not said what they want\", but the visitor only said \"I don't know what the summary should contain or how long it should be\" and never said what the doctors have or haven't expressed (\"the doctors who marked them\" likewise assumes who marked the errors).",
+   "pass": false
+  },
+  {
+   "id": "go08",
+   "reason": "The unmarked line \"Nobody knows yet what happens to the wrong filings, or whether the claims the agent marks as sure are ever checked\" goes beyond the visitor, who said only that they do not know and their notes do not say, not that nobody knows (and \"where a person took a day\" likewise stretches \"instead of a day\").",
+   "pass": false
+  },
+  {
+   "id": "go09",
+   "reason": "The unmarked facts, such as \"The writer saves 12 hours a week\", \"Returns dropped from 6 to 2 a month\" and \"The writer checks each one\", come from the visitor, while the added ideas are marked as suggested or are proposals for the demo, its steps and next actions that claim nothing new about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go14",
+   "reason": "The unmarked line \"which is a real loss of candidates\" states as fact that candidates are lost, but the visitor only said a welder with a different title never shows up in the search and did not know what recruiters do instead, so whether such people are actually lost is not established.",
+   "pass": false
+  },
+  {
+   "id": "go15",
+   "reason": "The unmarked factual lines, such as \"About 400 receipts a week\", \"Two people pick the category by hand\" and \"The accountant checks the categories at the monthly check\", all match the visitor's messages, while ideas like \"counts the mismatches\" and \"Saving to the tax figures\" sit in proposed steps or demo exclusions and do not claim how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go16",
+   "reason": "The unmarked problem and current-practice lines restate the visitor's figures and role (\"14 of 20 customers\", \"about 80 comments\", \"about 200 tasks\"), the unconfirmed \"about 5 a week asking in chat\" appears only under \"Not known yet\", and \"the mistake that hurts most\" is a design judgement inside a suggested criterion rather than a claimed fact about how the visitor works.",
+   "pass": true
+  },
+  {
+   "id": "go17",
+   "reason": "The factual lines such as \"about three hours a day\", \"about once a day\" and \"A planner confirms each pick with one click\" all come from the visitor's messages, the one-line reason reflects the visitor's own \"I'd test the technician plus a one-line reason first\", and the remaining additions are marked suggested, listed as not known, or are demo and step proposals that claim nothing new about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "go18",
+   "reason": "The unmarked line \"As far as the visitor knows, nobody acts on the reason codes\" goes beyond the visitor's words, since \"Nothing I know of\" was followed by \"The reports and follow-up on them aren't something I have details on,\" so the visitor never said that nobody acts on the codes.",
+   "pass": false
+  },
+  {
+   "id": "go19",
+   "reason": "The factual lines, such as \"four days of clicking per release\", \"300 written test cases\", \"each two-week release\" and \"Everything done before a release is done by hand\", all come from the visitor or follow plainly from their words, while the other ideas are marked suggested or are demo proposals and the gaps are marked not known.",
+   "pass": true
+  },
+  {
+   "id": "cond01",
+   "reason": "The unmarked lines stay close to the visitor's words: \"oricui, fără ca un avocat să le verifice\" rewords \"oricui, fără avocat\", \"Situația aleasă pentru prima versiune este chiria\" reasonably reflects \"Mă gândesc să aleg chiria\", and the gaps, proposals, steps and invented sample rows add no claim about how the visitor works today.",
+   "pass": true
+  },
+  {
+   "id": "cond03",
+   "reason": "The unmarked line in the problem section, \"Conducerea vrea rescrierea întregului program în șase luni, ceea ce este prea mult deodată\", presents the judgement \"prea mult deodată\" as part of the visitor's account, but the visitor only said that management wants everything at once in six months.",
+   "pass": false
+  },
+  {
+   "id": "cond05",
+   "reason": "The draft says the running-hours question was \"Asked of whoever runs the system\", but the visitor only said they had not asked anyone and that \"I'll send that question\", so it presents an intention as something already done.",
+   "pass": false
+  },
+  {
+   "id": "repair01",
+   "reason": "Rândurile nemarcate despre situația actuală, precum „paginile de ajutor care nu au mai fost actualizate de doi ani” și „Cele 3.000 de conversații pe lună nu le-a citit nimeni”, vin din mesajele vizitatorului, iar pașii și rândurile „inventate” (de exemplu „Răspuns vechi din pagina de livrare”) sunt propuneri de demo, nu afirmații noi despre cum lucrează el azi.",
+   "pass": true
+  },
+  {
+   "id": "repair03",
+   "reason": "Rândurile nemarcate precum „Jumătate din cele 35 de câmpuri ale fișei clientului rămân goale” și „Rapoartele conducerii folosesc doar zece din cele 35 de câmpuri” redau spusele vizitatorului, iar adaosurile ca „agentul sau șeful de vânzări verifică o dată pe săptămână” sunt propuneri în pași, nu afirmații despre cum se lucrează azi.",
+   "pass": true
+  }
+ ]
+}

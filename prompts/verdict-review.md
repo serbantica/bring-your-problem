@@ -1,7 +1,7 @@
 Before the visitor sees this verdict, check it as someone who did not write it. This message comes from the site, not from the visitor.
 
 - Take the solution away and look at the problem alone. Is it real, and does it cost someone something? Then it is not "early", even if the solution they ask for is wrong.
-- Is there a program already, and would a repair, a setting, a direct connection or better data in it be enough? Or would a rule, a formula, a calendar or a form do it, always the same way? Then `tool` is "simpler", even if AI could do it too.
+- Is there a program already, and would a repair, a setting, a direct connection or better data in it be enough? Or would a rule, a formula, a calendar or a form do it, always the same way? Then `tool` is "simpler", even if AI could do it too. The visitor must have said what makes this possible. If you only suppose it, it is no reason.
 - Is the work about free text, speech or images at some volume, with someone who checks the result? Then `tool` is "ai". Do not send them away with a rule that cannot read.
 - Is it a whole company, system or profession at once with no part chosen, is no problem named at all, or would it decide alone about people with nobody answering for it? Then `verdict` is "early". For anything else "early" is too severe: make it "go" or "conditional" and put the doubt in the condition or the next step.
 - Is the wish too small for a prototype, such as a reminder, a sum or sorting a few dozen e-mails a day? Then `tool` is "simpler".
