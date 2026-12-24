@@ -52,6 +52,12 @@ const talks = await pool(readJson(IDEAS).ideas, 8, async (idea) => {
   }
   return rec;
 });
+// A run the model service refused (spending limit, wrong key, outage) measures nothing: no record.
+const refused = talks.filter((t) => /^\d{3} /.test(t.error ?? ''));
+if (refused.length > talks.length / 10) {
+  console.error(`::error::No record written: the model service refused ${refused.length} of ${talks.length} talks. First answer: ${refused[0].error}`);
+  process.exit(1);
+}
 const cost = talks.reduce((s, t) => s + t.usd, 0);
 await mkdir('runs', { recursive: true });
 await writeFile('runs/talks.json', JSON.stringify({ model: MODEL, date: new Date().toISOString().slice(0, 10), key: runKey(), cost_usd: cost, visitor_cost_usd: visitorCost, talks }, null, 1) + '\n');

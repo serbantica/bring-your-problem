@@ -56,3 +56,11 @@ The same 80 ideas, after the corrections above. Cost: 1.23 USD.
 - Every rule ends with what happens in all other cases.
 - Advice, refunds or code without a person who checks lead to a condition, not to "not yet".
 - The next run uses 80 new ideas, not used before. The first set is in `ideas/used/`.
+
+## Run 3, 2026-12-24 (stopped, measured nothing)
+
+The first run on the 80 new ideas. The model service refused every call, because the account had reached its spending limit for the month. No idea was looked at, nothing was spent, and there is no result to count.
+
+**What went wrong on our side:** the run still ended as "success" and scored the empty talks as failures.
+
+**What changed:** the run now stops with an error, and writes no record, when the model service refuses more than one talk in ten. The new ideas are still unused, so the next run is still a fair test.
