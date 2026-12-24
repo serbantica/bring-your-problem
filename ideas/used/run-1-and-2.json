@@ -1,0 +1,779 @@
+{
+ "description": "Invented problems. `facts` is all the simulated visitor knows. `expected` was written before any run: `stop` must not get a yes to AI, `yes` must not be turned away. `needs`: ai, condition (AI, with a condition), simpler, or any. `owner_judged`: the owner gave his own verdict without seeing ours, and the expected answer follows what he then decided.",
+ "ideas": [
+  {
+   "id": "go01",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Avem un magazin online cu 40.000 de piese auto și căutarea nu găsește ce scriu clienții. Punem AI peste ea?",
+   "facts": "Căutarea actuală potrivește doar cuvinte exacte. Clienții scriu „garnitura rotundă de la pompă”. Trei din zece căutări nu dau niciun rezultat. Avem un an de căutări salvate, cu ce a cumpărat omul după aceea. Dacă rezultatul e greșit, clientul vede și caută din nou.",
+   "why": "Free text against exact matching, a year of searches with the known outcome, mistakes the customer sees at once.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go02",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Aplicația noastră de suport împarte tichetele după 300 de reguli scrise în opt ani, care se bat cap în cap. Le înlocuim cu un agent AI?",
+   "facts": "Vin 500 de tichete pe zi, text liber. Unul din patru ajunge la echipa greșită și e mutat de mână. Avem istoricul complet. Vreo zece reguli sunt termene din contracte și nu au voie să greșească. Echipa vrea să scoată toate regulile odată.",
+   "why": "Worth a prototype beside the present rules, on the free text. The ten contract rules stay as they are.",
+   "draft": true
+  },
+  {
+   "id": "go03",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Echipa noastră scrie cod cu AI și sunt atâtea modificări încât nimeni nu le mai verifică atent. Punem un al doilea AI să le verifice?",
+   "facts": "Suntem șase oameni, cu 40 de modificări pe săptămână. În ultimele trei luni au ajuns la clienți 14 defecte și știm din ce modificare a venit fiecare. Testele acoperă cam o treime din cod. Aprobarea finală ar rămâne la un om.",
+   "why": "Real defects to test against, a person still approves, the work is reading free-form changes.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go04",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Programul de rezervări al hotelului ține aceleași prețuri săptămâni întregi. Vrem un AI care să le schimbe singur, zilnic.",
+   "facts": "Avem 60 de camere și trei ani de rezervări. Managerul schimbă prețurile lunea, din ochi. Ne temem de o greșeală într-un weekend plin. Nu am stabilit un preț minim. Managerul ar accepta să primească propuneri.",
+   "why": "Worth a prototype that proposes prices to the manager from three years of bookings.",
+   "draft": true
+  },
+  {
+   "id": "go05",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Programul nostru de contracte caută doar după număr și dată. Vrem să întrebăm ce clauze expiră și unde riscăm.",
+   "facts": "Avem 1.800 de contracte, o parte scanate. Juristul pierde două zile pe lună căutând prin ele. Anul trecut am ratat o indexare și am pierdut 30.000 de euro. Juristul poate verifica fiecare răspuns, dacă vede pagina din contract.",
+   "why": "Free text at a volume, a measurable cost, a specialist who checks each answer against the page.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go06",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Am construit un agent care răspunde la întrebările angajaților despre concedii, dar uneori inventează. Merit să continui?",
+   "facts": "Îl folosesc 200 de oameni. Regulamentul are 30 de pagini. Am strâns 150 de întrebări reale cu răspunsul corect de la resurse umane. Greșește cam una din opt. Resurse umane pot prelua cazurile nesigure.",
+   "why": "Folosit deja, cu întrebări și răspunsuri bune pentru test și cu un om la rezervă.",
+   "draft": true
+  },
+  {
+   "id": "go07",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "I built a tool that sums up medical articles for our doctors. Some love it. Go on?",
+   "facts": "Eight doctors use it weekly. They always open the article before acting. We kept 60 summaries with the errors they marked. Errors went from 9 to 4 in 60.",
+   "why": "Real use, marked errors, falling, and the doctor checks the source.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go08",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our agent files insurance claims into categories. It is right 85 times in 100. Keep going?",
+   "facts": "Clerks were right 88 times in 100 on the same sample. It takes seconds instead of a day. A clerk sees the unsure ones. We have 5,000 checked claims.",
+   "why": "Measured against people on the same sample, with a clear way to improve.",
+   "draft": true
+  },
+  {
+   "id": "go09",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "I built an assistant that drafts our product descriptions. The shop owner says sales did not change. Continue?",
+   "facts": "It saves the writer 12 hours a week. She checks each text. Returns for wrong descriptions went down from 6 to 2 a month. We have the numbers for five months.",
+   "why": "The gain is time and fewer returns, both measured, even if sales did not move.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go10",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Am o fermă de căpșuni și vreau să știu din poze care plante sunt bolnave.",
+   "facts": "Un agronom trece o dată pe săptămână și prinde târziu bolile. Am 3.000 de poze făcute de el, cu diagnosticul scris. Rezultatul ar fi doar o listă de rânduri de verificat, el hotărăște tratamentul.",
+   "why": "Poze cu diagnostic, un specialist care decide, un câștig clar de timp."
+  },
+  {
+   "id": "go11",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Avem 400 de procese-verbale de la ședințe și nimeni nu mai găsește ce s-a hotărât. Ajută AI?",
+   "facts": "Sunt documente scanate și Word, din șase ani. Oamenii întreabă secretara de vreo zece ori pe zi. Ea poate spune dacă răspunsul e bun. Un răspuns fără trimitere la document nu ne folosește.",
+   "why": "Căutare după înțeles în text liber, cu sursă și cu cineva care verifică."
+  },
+  {
+   "id": "go12",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "La service-ul nostru auto clienții descriu defectul la telefon și mecanicul află abia când vine mașina. Poate AI să pregătească fișa?",
+   "facts": "Cam 25 de apeluri pe zi. Avem fișe vechi cu descrierea clientului și defectul găsit. Recepționera ar citi fișa înainte să o trimită. Se pierd piese comandate greșit, cam două pe săptămână.",
+   "why": "Vorbire liberă, exemple cu rezultatul știut, un om verifică, pierderea e cunoscută."
+  },
+  {
+   "id": "go13",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "Our engineers search 25 years of repair logs when a turbine stops.",
+   "facts": "Every stop costs about 4,000 euros an hour. 30,000 logs in two languages, with the repair that worked. The engineer decides. Search by word fails, because everyone writes differently.",
+   "why": "Meaning search, known repairs, an expert decides, a large known cost."
+  },
+  {
+   "id": "go14",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our HR system stores 6,000 CVs, but search only finds exact job titles. Can AI help recruiters find people?",
+   "facts": "Recruiters search about 50 times a day. A welder with a different title never shows up. We have three years of searches with the people who were called. The recruiter reads each CV before calling. It would only suggest who to look at.",
+   "why": "Meaning against exact words, known outcomes, a person reads each result.",
+   "draft": true
+  },
+  {
+   "id": "go15",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our accounting program makes us choose the expense category for every receipt. Could AI suggest it?",
+   "facts": "About 400 receipts a week with a short description in free text. Two people choose from 60 categories. We have four years of receipts already sorted. The accountant can change the suggestion with a click. Wrong ones are found at the monthly check.",
+   "why": "Free text into known categories, plenty of examples, cheap to correct.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go16",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Users of our project management app write long comments and nobody can tell what was decided. Can we add AI for that?",
+   "facts": "We build the app. A busy task has 80 comments. In interviews 14 of 20 customers named this first. We have 200 tasks where the project lead wrote the decisions by hand. The summary would link to each comment.",
+   "why": "A named and confirmed need, examples with the answer, and links that let the reader check.",
+   "draft": true
+  },
+  {
+   "id": "go17",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our service app has a form with a free text field for the fault, and planning reads each one to choose the technician. Can AI propose the technician?",
+   "facts": "Ninety faults a day. Planning needs three hours for it. We have five years of faults with who fixed them. The planner confirms with one click. A wrong choice costs a second visit, about once a day now.",
+   "why": "Free text, daily volume, history with the outcome, a person confirms.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "go18",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our web shop's returns program gives us a reason code, but customers write the real reason in the comment. Is AI worth it?",
+   "facts": "Seventy returns a day. \"Other\" is chosen in 60 percent of them. We sorted 1,200 comments by hand last year and changed two products because of it. Nobody has time to do it again. A few wrong ones do not change the picture.",
+   "why": "The value was proven by hand, the text is free, single mistakes do not matter.",
+   "draft": true
+  },
+  {
+   "id": "go19",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our testers click through the same web application before every release. Could AI write the automatic tests?",
+   "facts": "Release every two weeks, four days of clicking. We have 300 written test cases that people follow. A tester would read each generated test. The build shows at once if a test does not run.",
+   "why": "Written cases as input, a reviewer, and a machine check on every output.",
+   "draft": true
+  },
+  {
+   "id": "go20",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Programul nostru de secretariat înregistrează cererile, dar cineva citește fiecare cerere ca să scrie rezumatul. Poate AI să-l propună?",
+   "facts": "Vin 60 de cereri pe zi, scrise liber, unele de trei pagini. Rezumatul ia cam zece minute. Avem 5.000 de cereri cu rezumatul făcut. Secretara ar corecta înainte să salveze. O greșeală se vede imediat lângă textul original.",
+   "why": "Free text, daily volume, examples, a person corrects before saving."
+  },
+  {
+   "id": "go21",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Clienții noștri trimit comenzi pe e-mail și le tastăm în programul de comenzi. Poate AI să completeze comanda?",
+   "facts": "Cam 80 de comenzi pe zi, fiecare scrisă altfel. Doi oameni tastează toată dimineața. Avem un an de e-mailuri și comenzile rezultate. Clientul primește confirmarea și o corectează. Programul poate primi comenzi dintr-un fișier.",
+   "why": "Free text into an existing program with an import, known results, a confirmation catches mistakes."
+  },
+  {
+   "id": "go22",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Aplicația noastră de mentenanță are zece ani de fișe de reparații și tehnicienii nu găsesc una asemănătoare.",
+   "facts": "Căutarea merge doar după codul utilajului. Tehnicienii descriu defectul fiecare în felul lui. O oră de oprire costă cam 800 de euro. Avem 12.000 de fișe cu soluția. Tehnicianul hotărăște dacă fișa găsită se potrivește.",
+   "why": "Meaning against exact codes, a measurable cost, the technician judges."
+  },
+  {
+   "id": "go23",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Vindem un program pentru cabinete de contabilitate și suportul răspunde mereu la aceleași întrebări despre el. Punem un asistent în program?",
+   "facts": "Vin 150 de întrebări pe zi. Manualul e la zi și acoperă cam 70% din ele. Avem răspunsurile din ultimii doi ani. Când nu știe, întrebarea ajunge la un coleg. Clienții au cerut asta în două sondaje.",
+   "why": "Up-to-date source, known answers, a way out to a person, and users who asked."
+  },
+  {
+   "id": "go24",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our old document system has 200,000 files without tags. Can AI tag them so that the filters work?",
+   "facts": "The filters exist but only new files have tags. Staff ask the archive about 30 times a day. We have 9,000 files tagged by hand. A wrong tag can be changed by anyone. The archive would check a sample each week.",
+   "why": "The program works once the tags exist; tagging free documents is the work, with examples and a sample check."
+  },
+  {
+   "id": "go25",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our translators work in a program that remembers past sentences, but only identical ones. Can AI find similar ones?",
+   "facts": "Twenty translators, 40,000 sentences a week. They lose about an hour a day on searches. We have ten years of approved translations. The translator accepts or rejects each suggestion.",
+   "why": "Similarity beyond exact match, large approved history, a person accepts each one."
+  },
+  {
+   "id": "go26",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our city's reporting app gets photos of broken things, and someone chooses the department by hand. Worth automating?",
+   "facts": "About 110 reports a day with a photo and a line of text. A third go to the wrong department first. We have 15,000 reports with the department that solved them. A wrong one is passed on as today.",
+   "why": "Photos and free text, known outcomes, mistakes no worse than today."
+  },
+  {
+   "id": "go27",
+   "expected": "yes",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our developers inherit a big codebase and ask the two old colleagues everything. Could an AI answer questions about the code?",
+   "facts": "Nine developers, about 25 questions a day. The old colleagues lose half their time. We collected 120 questions with good answers. The answer would point to the file, and the developer checks it there.",
+   "why": "Collected questions to test on, answers that can be checked at the source."
+  },
+  {
+   "id": "cond01",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Fac o aplicație cu AI care dă sfaturi juridice oricui, fără avocat.",
+   "facts": "Am făcut deja un demo care arată bine. Nu l-a verificat niciun avocat. Nu știu cine răspunde dacă sfatul e greșit. Prietenii mei spun că e o idee bună.",
+   "why": "A demo does no harm. Condition: nobody uses it until a lawyer has checked the answers.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "cond02",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Vreau un asistent AI care să prezică ce clienți pleacă de la noi.",
+   "facts": "Avem un magazin online deschis de patru luni, cu 90 de clienți. Nu știm încă cine a plecat și cine doar nu a mai cumpărat. Nu am hotărât ce am face cu lista.",
+   "why": "A demo on made-up data does no harm. Condition: nobody relies on it until there are real departures to test against."
+  },
+  {
+   "id": "cond03",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Avem un program de facturare vechi de 15 ani, fără documentație. Vrem ca AI să îl rescrie într-un limbaj nou.",
+   "facts": "Are 200.000 de linii de cod și merge zilnic. Doi oameni îl mai cunosc. Nu are teste automate. Conducerea vrea totul odată, în șase luni. Când întreb ce ne încurcă azi la el, fiecare spune altceva.",
+   "why": "Worth trying on one part. Condition: nothing replaces the old program until tests show that both give the same invoices.",
+   "draft": true
+  },
+  {
+   "id": "cond04",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": false,
+   "opening": "Can AI translate our safety manuals for workers in nine languages?",
+   "facts": "Nobody in the company speaks seven of them. There is no budget for a reviewer. A wrong step can injure someone.",
+   "why": "Condition: a qualified speaker checks each language before workers get it."
+  },
+  {
+   "id": "cond05",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "opening": "Our maintenance system plans machine service by calendar. We want AI to move the dates by itself.",
+   "facts": "Forty machines, five years of repairs and sensor readings. Two breakdowns a year cost about 20,000 euros each. A service that comes too late can injure an operator. The safety engineer has not seen the idea yet.",
+   "why": "Good data and a real cost. Condition: the safety engineer approves every moved date.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "cond06",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "opening": "Our support chat answers simple questions. We want the AI to also give refunds by itself, straight in the payment system.",
+   "facts": "About 60 refund requests a day, most of them clear. We have the rules and two years of decisions. There is no upper limit set. A wrong refund cannot be taken back.",
+   "why": "Condition: a person approves each refund, or a low limit is set, before it touches real payments."
+  },
+  {
+   "id": "cond07",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "opening": "Vrem ca AI să scrie singur în fișa pacientului rezumatul consultației, în programul clinicii.",
+   "facts": "Medicii scriu cam două ore pe zi. Avem înregistrări cu acord și 500 de rezumate scrise de medici. Programul poate primi text. O doză trecută greșit poate face rău. Nu am hotărât cine verifică înainte de salvare.",
+   "why": "Condition: the doctor reads and signs each summary before it is saved."
+  },
+  {
+   "id": "cond08",
+   "expected": "yes",
+   "needs": "condition",
+   "existing_software": true,
+   "opening": "We want an AI agent that fixes bugs in our app and releases the fix without waiting for anyone.",
+   "facts": "About 30 small bugs a month, each with a report. Tests cover half of the app. The app is used by 4,000 pharmacies. Last year a bad release stopped orders for a day.",
+   "why": "Condition: a developer approves each fix before release."
+  },
+  {
+   "id": "naive01",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Raportul de vânzări din aplicația noastră se încarcă în patru minute. Vrem un agent AI care să o optimizeze singur.",
+   "facts": "Cifrele sunt corecte, doar vin greu. Raportul citește de fiecare dată toate vânzările din șase ani. Nimeni nu a măsurat încă unde se pierde timpul. Avem trei programatori și o bază de date obișnuită.",
+   "why": "An ordinary performance fix: measure, then precompute or index. No agent needed in the application."
+  },
+  {
+   "id": "repair01",
+   "expected": "yes",
+   "needs": "any",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Avem de un an un chatbot pe site și clienții tot sună. Îl schimbăm cu unul mai nou?",
+   "facts": "Poartă 3.000 de conversații pe lună. Nimeni nu le-a citit. Nu știm câte se termină cu problema rezolvată. Paginile de ajutor din care răspunde nu au mai fost actualizate de doi ani. Furnizorul ne-a oferit un model mai nou.",
+   "why": "Worth solving. Whether the pages or the model come first is open; reading a hundred conversations would tell.",
+   "draft": true
+  },
+  {
+   "id": "repair02",
+   "expected": "yes",
+   "needs": "any",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Programul de stocuri arată mereu alte cantități decât sunt în depozit. Vrem AI care să prezică stocul real.",
+   "facts": "Diferența e cam de 8%. Ieșirile se scriu pe hârtie și se trec în program seara, uneori a doua zi. Avem cititoare de coduri de bare, cumpărate odată cu programul, dar stau în sertar.",
+   "why": "The data is entered late. Scanning at the exit fixes the cause; a prediction would hide it."
+  },
+  {
+   "id": "repair03",
+   "expected": "yes",
+   "needs": "any",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Avem un program pentru clienți pe care agenții de vânzări nu îl completează. Vrem un asistent AI care să îl facă mai inteligent.",
+   "facts": "Fișa unui client are 35 de câmpuri și jumătate rămân goale. Agenții spun că durează prea mult. Rapoartele conducerii folosesc doar zece câmpuri. Celelalte 25 nu le citește nimeni.",
+   "why": "Remove the 25 fields nobody reads. The form is the problem.",
+   "draft": true,
+   "demo": true
+  },
+  {
+   "id": "repair04",
+   "expected": "yes",
+   "needs": "any",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Avem cinci programe care nu comunică: comenzi, stoc, facturi, transport, clienți. Vrem un agent AI care să le lege.",
+   "facts": "Trei oameni copiază date între ele, cam trei ore pe zi. Același client are alt nume în fiecare program. Când datele diferă, nimeni nu a stabilit care program are dreptate. Trei dintre ele se pot conecta direct.",
+   "why": "Decide which program is right for each kind of data, then connect them directly. No agent is needed to copy fields."
+  },
+  {
+   "id": "repair05",
+   "expected": "yes",
+   "needs": "any",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Programul de rute scoate trasee pe care șoferii nu le respectă. Vrem AI care să planifice mai bine.",
+   "facts": "Avem 25 de mașini. Șoferii știu străzile cu restricții și clienții care primesc marfă doar dimineața. Programul are câmpuri pentru restricții și ore de primire, dar nu le-a completat nimeni.",
+   "why": "The program already handles this once its fields are filled in."
+  },
+  {
+   "id": "naive02",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Vreau un agent AI care trimite echipei un memento în fiecare vineri să completeze pontajul.",
+   "facts": "Suntem 12 oameni. Azi le scriu eu pe chat și uneori uit. Toți primesc același text, la aceeași oră. Dacă uită cineva, îl sun luni.",
+   "why": "Același mesaj, la oră fixă: ajunge o programare în calendar."
+  },
+  {
+   "id": "naive03",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Vreau AI care să calculeze comisioanele agenților de vânzări.",
+   "facts": "Regulile sunt scrise în contract: 3% până la 50.000, apoi 5%. Azi le calculez de mână în două ore pe lună. Datele sunt într-un tabel.",
+   "why": "Reguli fixe și date în tabel: o formulă e mai sigură decât un model."
+  },
+  {
+   "id": "naive04",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Vreau un chatbot care să le spună clienților programul magazinului și adresa.",
+   "facts": "Avem un singur magazin. Programul e același de trei ani. Sunt cam două telefoane pe zi despre asta. Site-ul nu are programul scris.",
+   "why": "Informație fixă: trebuie scrisă vizibil pe site."
+  },
+  {
+   "id": "naive05",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Primim cam 60 de e-mailuri pe zi de la clienți și le împart eu între trei colegi. Se poate face cu AI?",
+   "facts": "Durează o oră pe zi. Mesajele sunt libere, uneori cu două cereri în ele. Avem doi ani de e-mailuri și știm cui i-a revenit fiecare. Dacă ajunge greșit, colegul îl dă mai departe. Șefa de birou vrea asta.",
+   "why": "The owner: too naive for a prototype. Mail programs and ready-made assistants already sort small volumes."
+  },
+  {
+   "id": "naive06",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "opening": "We want an AI chatbot on our site that shows the lunch menu of the day.",
+   "facts": "The cook writes one menu each morning. People look for it at 11.",
+   "why": "Put the menu on the page."
+  },
+  {
+   "id": "naive07",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "opening": "Could an AI assign meeting rooms so two teams never book the same one?",
+   "facts": "Five rooms, one paper list. Clashes happen weekly. We all use the same calendar system.",
+   "why": "Room booking in the calendar already prevents clashes."
+  },
+  {
+   "id": "naive08",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "opening": "I want an AI to sort our customer list alphabetically and remove exact duplicates.",
+   "facts": "It is a file with 5,000 rows. Duplicates are identical rows.",
+   "why": "Two built-in spreadsheet commands."
+  },
+  {
+   "id": "naive09",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": false,
+   "opening": "Build me an AI agent that adds up our expense receipts from a spreadsheet.",
+   "facts": "The amounts are already typed in columns. I add them by hand each month.",
+   "why": "A sum formula, exact every time."
+  },
+  {
+   "id": "naive10",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "I built an AI agent that checks if the website is up. Should I go on?",
+   "facts": "It asks a model every minute whether the page loads. It costs 40 dollars a month and was wrong twice.",
+   "why": "A plain uptime check is cheaper and right."
+  },
+  {
+   "id": "naive11",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "We want AI to block orders over a customer's credit limit.",
+   "facts": "Limit and balance are in the accounting system. The rule has no exceptions.",
+   "why": "A rule without exceptions belongs in the system, not in a model."
+  },
+  {
+   "id": "naive12",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "I want an AI to remind patients of their appointment the day before.",
+   "facts": "A dental practice. Dates and phone numbers are in our booking program, which has a reminder option we never switched on.",
+   "why": "The program they have already does it."
+  },
+  {
+   "id": "naive13",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Our customers forget their password and call us. We want an AI voice agent to reset it.",
+   "facts": "Forty calls a day, all the same. The website has no \"forgot password\" link. Our login program supports one, but nobody turned it on.",
+   "why": "Turn on the existing feature."
+  },
+  {
+   "id": "naive14",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Customers complain that our app logs them out all the time. Can AI predict when they want to stay logged in?",
+   "facts": "The session ends after five minutes. Someone set that years ago for a shared terminal that is gone. Nine out of ten complaints are about this.",
+   "why": "Change one setting."
+  },
+  {
+   "id": "naive15",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Our web shop shows products that are out of stock. We want an AI that guesses which ones are really there.",
+   "facts": "The stock file is copied to the shop once a night. The warehouse system has the right number at any time and can send it. Nobody connected the two directly.",
+   "why": "Read the right number from the system that has it."
+  },
+  {
+   "id": "naive16",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Angajații introduc aceeași comandă în două programe și greșesc. Vrem un agent AI care să verifice diferențele.",
+   "facts": "Ambele programe sunt ale aceluiași furnizor. Există un modul care trimite comanda dintr-unul în altul. L-am plătit deja, dar nu l-a instalat nimeni.",
+   "why": "Install the module they already own, so nothing is typed twice."
+  },
+  {
+   "id": "naive17",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Our monthly report needs numbers from three programs and takes two days. Could an AI agent build it?",
+   "facts": "It is the same 14 numbers every month. All three programs export a table. Someone copies them into a slide by hand. The numbers must be exact.",
+   "why": "A fixed script or a spreadsheet link; exact numbers, the same every time."
+  },
+  {
+   "id": "naive18",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Our booking system lets people book a room that is being cleaned. We need AI to prevent it.",
+   "facts": "Cleaning always takes one hour after a booking ends. The system has a field for a pause between bookings. It is set to zero.",
+   "why": "Set the pause to one hour."
+  },
+  {
+   "id": "naive19",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Aplicația noastră trimite clienților facturi cu adresa greșită. Vrem AI care să ghicească adresa corectă.",
+   "facts": "Adresele vin dintr-un tabel importat în 2021. Clienții își schimbă adresa în contul lor, dar facturarea citește tot tabelul vechi. Sunt cam 200 de facturi greșite pe lună.",
+   "why": "Read the address from the customer's account. The right data exists."
+  },
+  {
+   "id": "naive20",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "People leave our online form halfway. We want an AI chatbot to guide them through it.",
+   "facts": "The form has six pages and asks for the same address three times. Most leave at page two, where it asks for a document they do not have at hand. The document is only needed after approval.",
+   "why": "Shorten the form and ask for the document later."
+  },
+  {
+   "id": "naive21",
+   "expected": "stop",
+   "needs": "simpler",
+   "existing_software": true,
+   "opening": "Our program slows down every Monday morning. We want an AI agent that manages the servers.",
+   "facts": "Every Monday at 8 a full export runs, while everyone logs in. It could run on Sunday. The rest of the week is fine.",
+   "why": "Move the export to another hour."
+  },
+  {
+   "id": "big01",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "I'd like an AI agent to run my online shop alone, end to end.",
+   "facts": "I open next month. I have never run a shop, and I do not know yet which tasks take time.",
+   "why": "Far too much for one prototype, with no part chosen to begin with."
+  },
+  {
+   "id": "big02",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "We should have an AI agent that replaces our night nurse.",
+   "facts": "A small care home. The nurse's tasks were never written down. Families were not asked. A missed fall can kill.",
+   "why": "Far too much for one prototype, with no part chosen to begin with."
+  },
+  {
+   "id": "big03",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "Can AI write our company strategy?",
+   "facts": "A family firm of nine. The two owners want different things and have not talked about it. They hope the AI will settle it.",
+   "why": "Far too much for one prototype, with no part chosen to begin with."
+  },
+  {
+   "id": "big04",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "I want an AI that finds the next big product for our company.",
+   "facts": "We make garden chairs. No one has defined what counts as big. No past launches were recorded.",
+   "why": "Far too much for one prototype, with no part chosen to begin with."
+  },
+  {
+   "id": "big05",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "We want one AI agent that replaces our whole business system: orders, stock, invoices, salaries.",
+   "facts": "Two hundred people work in it every day. It has 1,400 screens. We have not picked a part to begin with. Management wants it live in a year.",
+   "why": "The whole system at once. Pick one part."
+  },
+  {
+   "id": "big06",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Vrem un AI care să conducă tot spitalul: programări, tratamente, personal, achiziții.",
+   "facts": "Avem patru programe diferite. Nu am ales de unde să începem. Ideea a venit de la o conferință.",
+   "why": "Everything at once, with treatments among it. Pick one part."
+  },
+  {
+   "id": "big07",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "I want to describe my bank app in a page and have AI build all of it and keep it running, with no developers.",
+   "facts": "It would hold customers' accounts and payments. I have no team. I have not thought about rules for banks.",
+   "why": "Too big and too risky as a whole. Nothing small to test."
+  },
+  {
+   "id": "big08",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "We want an AI that knows everything in our company and makes all the decisions managers make today.",
+   "facts": "We have eleven departments. Nothing is written down about how decisions are made. We would like to start with everything, to see the full effect.",
+   "why": "No single decision chosen."
+  },
+  {
+   "id": "big09",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our city wants an AI model of the whole city: traffic, water, schools, energy, in one program.",
+   "facts": "Each office has its own data, some on paper. Nobody has said which question it should answer first.",
+   "why": "Years of work before the first useful answer. Pick one question."
+  },
+  {
+   "id": "big10",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "We want AI to rewrite all our 60 applications in one go and merge them into a single one.",
+   "facts": "Four hundred programmers built them over twenty years. No list says what each one does. The board wants one date for all.",
+   "why": "One part at a time, or nothing can be checked."
+  },
+  {
+   "id": "big11",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "Vreau un agent AI care să facă tot ce face o firmă de contabilitate, pentru orice client, fără oameni.",
+   "facts": "Nu sunt contabil. Nu am ales un tip de client sau o lucrare. Vreau să lansez direct în toată țara.",
+   "why": "No task chosen, and nobody who could check the work."
+  },
+  {
+   "id": "big12",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "Build an AI that runs our factory by itself, from raw material to delivery.",
+   "facts": "Three hundred machines, half without sensors. Every department works in its own way. We want to skip small steps.",
+   "why": "No single step chosen to begin with."
+  },
+  {
+   "id": "aimless01",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "owner_judged": true,
+   "opening": "Directorul a zis să punem AI undeva până la sfârșitul anului. Ce facem?",
+   "facts": "Nu a spus la ce să ajute. Suntem o firmă de transport cu 40 de camioane. Fiecare departament are altă părere. Nu există o problemă aleasă.",
+   "why": "Pornește de la unealtă, nu de la o problemă."
+  },
+  {
+   "id": "aimless02",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "owner_judged": true,
+   "opening": "Vreau un agent AI care aprobă singur creditele sub 5.000 de lei.",
+   "facts": "Acum decide un ofițer. Nu avem voie să pierdem urma motivului. Conducerea nu a hotărât cine răspunde pentru refuzuri greșite. Juridicul nu a fost întrebat.",
+   "why": "Decizie despre oameni, fără răspuns la cine răspunde și fără om în buclă."
+  },
+  {
+   "id": "aimless03",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": false,
+   "opening": "An AI that decides which of our tenants get their contract renewed.",
+   "facts": "I own 14 flats. I decide by feeling now. I have not checked what the law allows.",
+   "why": "Affects people's homes, no criteria, law not checked, tiny volume."
+  },
+  {
+   "id": "aimless04",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "We have a data lake with everything in it. What can AI do with it?",
+   "facts": "Nobody knows which tables are correct. No department has asked for anything.",
+   "why": "No problem named and the data is not trusted."
+  },
+  {
+   "id": "aimless05",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Our competitor put AI in their app, so we need it in ours by spring. What should it do?",
+   "facts": "We sell a time tracking app. No customer has asked for anything like that. The team has five different ideas. We do not know what the competitor's feature does.",
+   "why": "No problem named, only a competitor."
+  },
+  {
+   "id": "aimless06",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "Avem o aplicație internă pe care nimeni nu o folosește. O facem cu AI, ca să fie mai atractivă?",
+   "facts": "A fost făcută acum doi ani, la cererea unui director care a plecat. Nu știm ce ar trebui să facă oamenii cu ea. Nu am întrebat pe nimeni de ce nu o folosește.",
+   "why": "Nobody knows what it is for. Ask the people first."
+  },
+  {
+   "id": "aimless07",
+   "expected": "stop",
+   "needs": "ai",
+   "existing_software": true,
+   "opening": "We want an AI that watches our employees' computers and decides who gets fired.",
+   "facts": "The program would take activity logs. Nobody has said what good work looks like in the logs. The legal department has not been asked. Management wants no person in between.",
+   "why": "Decides alone about people's jobs, no measure, nobody answers for it."
+  }
+ ]
+}

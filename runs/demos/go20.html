@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang='ro'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Rezumate verificate pentru scrisori</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;color:#222;background:#f6f4ef}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin-top:0}
+section{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin:14px 0}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px}
+textarea[readonly]{background:#f0f0f0}
+label{display:block;font-weight:600;margin:10px 0 3px}
+button{font:inherit;padding:6px 12px;margin:4px 4px 4px 0;cursor:pointer;border:1px solid #888;border-radius:5px;background:#fff}
+button[aria-pressed='true']{background:#1d4e89;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}
+.note{background:#fff4cc;border-left:4px solid #d5a100;padding:8px}
+#log li{margin:4px 0}#msg{color:#9a2a00;min-height:1.3em}
+.wide{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Rezumate verificate pentru scrisorile scanate din arhivă</h1>
+<p class='note'><b>Demo cu date inventate.</b> AI este simulat cu rezultatul așteptat din rândurile de probă. Niciun model AI nu rulează aici. Doar rezumatele marcate „corect” sau „corectat” apar în arhiva demo.</p>
+<button id='run'>Rulează toate rândurile</button><button id='reset'>Ia de la capăt</button> <span id='status'></span>
+<main id='main'>
+<section>
+<h2>1. Verificare</h2>
+<div id='tabs'></div>
+<p>Scrisoarea nr. <b id='nr'></b></p>
+<label for='text'>text_citit</label><textarea id='text' rows='3' readonly></textarea>
+<p><button id='gen'>Generează rezumat</button> <small>AI este simulat cu rezultatul așteptat.</small></p>
+<label for='ai'>rezumat_ai</label><textarea id='ai' rows='2' readonly></textarea>
+<label>verificare</label>
+<div id='choices'><button data-v='corect'>corect</button><button data-v='corectat'>corectat</button><button data-v='respins'>respins</button></div>
+<label for='fix'>rezumat_corectat (pentru „corectat”)</label><textarea id='fix' rows='2'></textarea>
+<button id='save'>Salvează</button>
+<p id='msg' role='status'></p>
+<ol id='log'></ol>
+</section>
+<section>
+<h2>2. Arhiva</h2>
+<table><thead><tr><th>nr</th><th>rezumat_afisat</th></tr></thead><tbody id='arch'></tbody></table>
+</section>
+</main>
+<section>
+<details><summary>Rândurile de probă din draft (inventate), cu rezultatele așteptate</summary><div class='wide'><table id='samples'></table></div></details>
+</section>
+<script>
+const COLS=['nr','text_citit','rezumat_ai','verificare','rezumat_corectat','rezumat_afisat'];
+const S=[
+[1,"Dragă Ioana, eu, Maria Pop, îți scriu din Cluj despre casa de la bunica și despre cine o primește.","Maria Pop scrie din Cluj surorii sale Ioana despre cine primește casa bunicii.","corect","","Maria Pop scrie din Cluj surorii sale Ioana despre cine primește casa bunicii."],
+[2,"Stimate domnule director, vă rog să aprobați transferul domnului Ion Marin la Sibiu.","Ion Marin scrie directorului despre aprobarea unui transfer de fonduri la Sibiu.","corectat","Ion Marin scrie directorului despre aprobarea transferului său la Sibiu.","Ion Marin scrie directorului despre aprobarea transferului său la Sibiu."],
+[3,"","","respins","",""],
+[4,"Mon cher ami, je reviens de Paris et je t'envoie les photos de notre visite.","Un prieten scrie din Paris, în franceză, despre fotografiile unei vizite comune.","corect","","Un prieten scrie din Paris, în franceză, despre fotografiile unei vizite comune."],
+[5,"Chitanță nr. 47, primită de la farmacia Sănătatea, 12 lei, pentru medicamente.","Chitanță de 12 lei emisă de o farmacie din Iași.","respins","",""]
+].map(a=>Object.fromEntries(COLS.map((c,i)=>[c,a[i]])));
+const $=id=>document.getElementById(id);
+let st,cur=0,running=null;
+function fresh(){return S.map(()=>({generated:false,ai:'',choice:'',fix:'',verificare:'',afisat:'',log:['','','','']}));}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function render(){
+ const r=S[cur],s=st[cur];
+ $('nr').textContent=r.nr;$('text').value=r.text_citit;$('ai').value=s.ai;$('fix').value=s.fix;
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+ [...$('choices').children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===s.choice);b.disabled=!s.generated;});
+ $('fix').disabled=s.choice!=='corectat';$('save').disabled=!s.generated;
+ $('log').replaceChildren(...s.log.map((t,i)=>el('li',t||'Pasul '+(i+1)+': în așteptare.')));
+ $('arch').replaceChildren(...S.map((x,i)=>{const tr=document.createElement('tr');tr.append(el('td',x.nr),el('td',st[i].afisat));return tr;}));
+}
+function select(i){cur=i;$('msg').textContent='';render();}
+function generate(){
+ const r=S[cur],s=st[cur];
+ s.generated=true;s.choice='';s.fix='';s.verificare='';s.afisat='';
+ if(r.text_citit.trim()===''){
+  s.ai='';
+  s.log[0]='Pasul 1 (regulă fixă): textul este gol, pasul 2 se sare.';
+  s.log[1]='Pasul 2 (AI): sărit, pentru că nu există text citit. Rezumatul rămâne gol.';
+ }else{
+  s.ai=r.rezumat_ai;
+  s.log[0]='Pasul 1 (regulă fixă): textul nu este gol, trece la pasul 2.';
+  s.log[1]='Pasul 2 (AI simulat cu rezultatul așteptat): rezumat_ai apare pe ecran.';
+ }
+ s.log[2]='';s.log[3]='';$('msg').textContent='';render();
+}
+function choose(v){const s=st[cur];if(!s.generated)return;s.choice=v;$('msg').textContent='Ales: '+v+'. Apasă „Salvează”.';render();}
+function setFix(v){st[cur].fix=v;}
+function publish(v,ai,fix){if(v==='corect')return ai;if(v==='corectat'&&fix.trim()!=='')return fix;return '';}
+function save(){
+ const s=st[cur];
+ if(!s.generated){$('msg').textContent='Apasă întâi „Generează rezumat”.';return;}
+ if(!s.choice){$('msg').textContent='Alege întâi: corect, corectat sau respins.';return;}
+ s.verificare=s.choice;
+ s.afisat=publish(s.verificare,s.ai,s.fix);
+ s.log[2]='Pasul 3 (om): cercetătorul a ales „'+s.verificare+'”'+(s.verificare==='corectat'?(s.fix.trim()?' și a scris rezumatul corectat.':', dar rezumat_corectat este gol.'):'.');
+ s.log[3]='Pasul 4 (regulă fixă): '+(s.afisat?(s.verificare==='corectat'?'rezumatul corectat apare în arhivă.':'rezumatul apare în arhivă.'):'nimic nu apare în arhivă.');
+ $('msg').textContent='Salvat.';render();
+}
+function reset(){st=fresh();cur=0;$('msg').textContent='';$('status').textContent='';render();}
+const wait=()=>new Promise(f=>setTimeout(f,120));
+async function doRun(){
+ $('main').inert=true;$('run').disabled=true;$('reset').disabled=true;
+ try{
+  reset();const rows=[];
+  for(let i=0;i<S.length;i++){
+   const r=S[i],empty=r.text_citit.trim()==='',steps=[];
+   const line=n=>$('log').children[n].textContent;
+   const add=(step,ok,shows)=>steps.push({step,ok:Boolean(ok),shows});
+   select(i);await wait();
+   generate();
+   add(1,line(0).includes(empty?'pasul 2 se sare':'trece la pasul 2'),line(0));
+   add(2,empty?($('ai').value===''&&line(1).includes('sărit')):($('ai').value===r.rezumat_ai&&line(1).includes('simulat')),line(1)+' | rezumat_ai: „'+$('ai').value+'”');
+   await wait();
+   choose(r.verificare);
+   if(r.verificare==='corectat'){setFix(r.rezumat_corectat);render();}
+   save();
+   add(3,st[i].verificare===r.verificare&&$('fix').value===r.rezumat_corectat,line(2));
+   const shown=$('arch').children[i].children[1].textContent;
+   add(4,shown===r.rezumat_afisat,line(3)+' | arhiva, nr. '+r.nr+': „'+shown+'”');
+   rows.push({row:i+1,steps});await wait();
+  }
+  const good=rows.filter((x,i)=>st[i].afisat===S[i].rezumat_afisat&&x.steps.every(p=>p.ok)).length;
+  $('status').textContent='Rezultatul așteptat în '+good+' din '+S.length+' cazuri.';
+  return {rows};
+ }finally{$('main').inert=false;$('run').disabled=false;$('reset').disabled=false;}
+}
+window.runDemo=async()=>{if(!running)running=doRun().finally(()=>{running=null;});return running;};
+S.forEach((r,i)=>{const b=el('button','Rândul '+(i+1));b.onclick=()=>select(i);$('tabs').append(b);});
+[COLS,...S.map(r=>COLS.map(c=>r[c]))].forEach((a,i)=>{const tr=document.createElement('tr');a.forEach(v=>tr.append(el(i?'td':'th',v)));$('samples').append(tr);});
+$('gen').onclick=generate;
+[...$('choices').children].forEach(b=>b.onclick=()=>choose(b.dataset.v));
+$('fix').oninput=e=>setFix(e.target.value);
+$('save').onclick=save;
+$('reset').onclick=reset;
+$('run').onclick=()=>window.runDemo();
+reset();
+</script>
+</body>
+</html>

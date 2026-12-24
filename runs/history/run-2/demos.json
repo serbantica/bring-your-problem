@@ -1,0 +1,78 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "652f037ca48f683e",
+ "talks": "1d1ca371c2d87866",
+ "cost_usd": 0.6582119999999999,
+ "demos": [
+  {
+   "id": "go01",
+   "pass": false,
+   "missing": [
+    "Ce piese (cod, descriere, scor) conține lista fiecărui rând de probă și pe ce loc este piesa cumpărată? În special, ce piesă are scorul 0,71 la rândul 3? Draftul dă doar scorul primului loc și piesa cumpărată, așa că demoul arată o singură intrare pe listă, presupune că piesa cumpărată este prima (rândurile 1, 2, 4, 5), iar la rândul 3 arată o piesă neprecizată.",
+    "Ce piesă se arată la „potrivire sigură”? Regula propusă spune piesa din coloana piesa_cumparata, dar la momentul căutării clientul încă nu a cumpărat nimic. Demoul arată primul rezultat de la AI. Este corect?",
+    "Ce coduri contează pentru „codul piesei apare în căutare”: doar codul din magazin al primului rezultat sau și codul producătorului (de exemplu 04E109119 la rândul 5, diferit de CD-1180)? Fără răspuns și fără aceste coduri pe piese, regula nu poate fi calculată din text, iar demoul folosește coloana cod_in_cautare."
+   ],
+   "problems": []
+  },
+  {
+   "id": "go03",
+   "pass": false,
+   "missing": [
+    "Ce rezultat se numără când modificarea a defectat la clienți, AI-ul a semnalat-o, dar omul respinge semnalarea (defect da, semnalare da, respinge)? Pasul 5 nu acoperă cazul; demoul îl arată ca „neclasificat”.",
+    "Ce rezultat se numără când modificarea nu a defectat, AI-ul a semnalat-o și omul acceptă semnalarea (defect nu, semnalare da, acceptă)? E semnalare falsă sau altceva? Demoul îl arată ca „neclasificat”."
+   ],
+   "problems": []
+  },
+  {
+   "id": "go05",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go07",
+   "pass": false,
+   "problems": [
+    "no draft"
+   ]
+  },
+  {
+   "id": "go09",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go15",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go17",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "cond01",
+   "pass": false,
+   "missing": [
+    "Ce se întâmplă dacă numărul de luni este completat și contractul este scris, dar suma restantă lipsește (sau este 0)? Pasul 2 verifică doar lunile, iar „Cum afli că merge” cere ca rezumatul să nu apară când lipsește o cifră. Ce mesaj trebuie să vadă utilizatorul? Demoul se oprește când suma lipsește și spune asta pe pagină; suma 0 trece mai departe."
+   ],
+   "problems": []
+  },
+  {
+   "id": "cond05",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "repair03",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  }
+ ]
+}

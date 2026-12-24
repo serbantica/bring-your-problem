@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo: descrieri de produs cu verificare</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0 auto;max-width:1050px;padding:16px;color:#1d232b;background:#f5f6f8}
+h1{font-size:22px}h2{font-size:18px;margin-top:0}
+section{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:16px;margin-bottom:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #dde1e7;padding:6px 8px;text-align:left;vertical-align:top}
+button{font:inherit;padding:6px 14px;border:1px solid #8a93a3;border-radius:6px;background:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#1f5fbf;color:#fff;border-color:#1f5fbf}
+.note{background:#fff7d6;border:1px solid #e6cf6a;border-radius:6px;padding:8px 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:650px){.cols{grid-template-columns:1fr}}
+.box{border:1px solid #dde1e7;border-radius:6px;padding:10px;min-height:60px}
+mark{background:#ffb4a8;padding:0 2px}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px}
+tr.sel{background:#eaf1fc}
+#msg{color:#a32214}
+li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<h1>Descrieri de produs pe limba clienților, cu verificare înainte de publicare</h1>
+<p class="note"><b>Demo cu date inventate. Pasul AI este simulat:</b> descrierea afișată este cea din coloana descriere_generata a rândurilor de probă, nu este scrisă acum de un AI. (Draftul cere 40–90 de cuvinte; textele de probă sunt mai scurte și sunt păstrate neschimbate.) Demo-ul nu publică nimic pe magazin.</p>
+
+<section>
+<h2>1. Lista produselor</h2>
+<p><button class="primary" id="run">Rulează exemplele</button> <button id="reset">Golește</button></p>
+<p><small>La „Rulează exemplele”, deciziile revizorului și minutele sunt cele din rândurile de probă (simulate). La rândul editat, demo-ul scoate din text cifrele semnalate. Poți face aceiași pași și manual, cu „Deschide”.</small></p>
+<table><thead><tr><th>#</th><th>produs</th><th>text_furnizor</th><th>stare</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<details><summary>Toate rândurile de probă (inventate), cu rezultatele așteptate</summary><table id="sample"></table></details>
+</section>
+
+<section id="verify">
+<h2>2. Verificare</h2>
+<p id="title"></p>
+<div class="cols">
+<div><b>Textul furnizorului</b><div class="box" id="src"></div></div>
+<div><b>Descrierea generată (AI simulat)</b><div class="box" id="gen"></div></div>
+</div>
+<p id="flag"></p>
+<label for="edit"><b>Text editabil</b></label>
+<textarea id="edit" rows="3"></textarea>
+<p id="live"></p>
+<p><button id="b-aprobat">aprobat</button> <button id="b-editat">editat</button> <button id="b-respins">respins</button> <button id="redo">Reia verificarea</button></p>
+<p>Cronometru: <span id="timer"></span></p>
+<p id="msg" role="status"></p>
+<b>Pașii pentru acest produs</b>
+<ol id="trace"></ol>
+</section>
+
+<section>
+<h2>3. Jurnal</h2>
+<table><thead><tr><th>#</th><th>produs</th><th>cifre_neregasite</th><th>decizie_revizor</th><th>minute</th><th>rezultat</th><th>text care ar merge la publicare / rămâne pe site</th></tr></thead><tbody id="log"></tbody></table>
+<p id="counts"></p>
+<p id="later"></p>
+</section>
+
+<script>
+const ROWS=[
+{row:1,produs:'Lampă de birou LED',text_furnizor:'Lampă de birou cu LED, 6 W, braț reglabil, alimentare USB. Garanție 24 de luni.',descriere_generata:'Lampă de birou cu LED de 6 W, cu braț reglabil și alimentare prin USB. Garanție 24 de luni.',cifre_neregasite:'',decizie_revizor:'aprobat',minute:2,rezultat:'publicată cu descrierea generată'},
+{row:2,produs:'Cutie depozitare textilă',text_furnizor:'Cutie din textil pliabilă, culoare gri.',descriere_generata:'Cutie pliabilă din textil gri, 30 x 30 x 30 cm, potrivită pentru rafturi.',cifre_neregasite:'30 x 30 x 30 cm',decizie_revizor:'editat',minute:3,rezultat:'publicată cu textul editat'},
+{row:3,produs:'Set 3 cuțite bucătărie',text_furnizor:'Set 3 cuțite, oțel inoxidabil, mâner din lemn.',descriere_generata:'Set de 3 cuțite din oțel inoxidabil, cu mâner din lemn de nuc.',cifre_neregasite:'',decizie_revizor:'respins',minute:4,rezultat:'rămâne textul furnizorului, pus pe listă pentru mai târziu'},
+{row:4,produs:'Pernă decorativă',text_furnizor:'',descriere_generata:'',cifre_neregasite:'',decizie_revizor:'',minute:0,rezultat:'fără text sursă, nu se generează nimic'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fresh=()=>({gen:'',cifre:[],mark:'',decizie:'',minute:null,rezultat:'',textFinal:'',edit:'',ms:0,since:null,trace:{},saved:false,msg:''});
+let S=ROWS.map(fresh),sel=0,running=null;
+
+function numbers(t){
+ const re=/(\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)*)(?:\s*(?:de\s+)?(%|°C|[A-Za-zĂÂÎȘȚăâîșțŞŢşţ]+))?/g;
+ return [...t.matchAll(re)].map(m=>({raw:m[0].trim(),key:m[1].replace(/\s/g,'').replace(/×/g,'x').replace(/,/g,'.')+'|'+(m[2]||'').toLowerCase()}));
+}
+function missingNumbers(desc,src){const have=new Set(numbers(src).map(n=>n.key));return numbers(desc).filter(n=>!have.has(n.key)).map(n=>n.raw);}
+
+function step1(i){
+ const r=ROWS[i],s=S[i];
+ if(!r.text_furnizor.trim()){
+  s.rezultat='fără text sursă, nu se generează nimic';
+  s.trace[1]='Se oprește: textul furnizorului e gol, produsul e marcat „fără text sursă”.';
+  s.trace[2]='Sărit, pentru că nu există text sursă.';
+  s.trace[3]='Sărit, pentru că nu există descriere.';
+  s.trace[4]='Sărit, pentru că nu există descriere.';
+ } else s.trace[1]='Trece, textul furnizorului există.';
+ render();return !!r.text_furnizor.trim();
+}
+function step2(i){
+ const s=S[i];s.gen=ROWS[i].descriere_generata;s.edit=s.gen;
+ s.trace[2]='Descrierea (AI simulat): '+s.gen;render();
+}
+function step3(i){
+ const s=S[i];s.cifre=missingNumbers(s.gen,ROWS[i].text_furnizor);
+ s.mark=s.cifre.length?'cifre de verificat':'';
+ s.trace[3]=s.mark?'Marcat „cifre de verificat”: '+s.cifre.join(', ')+' nu apare în textul furnizorului.':'Nu lipsește nicio cifră, nimic nu e marcat.';
+ render();
+}
+function decide(i,choice,minutes){
+ const s=S[i];
+ if(!s.gen||s.saved)return false;
+ const text=s.edit.trim();
+ if(choice==='editat'&&(!text||text===s.gen)){s.msg=text?'Pentru „editat”, modifică întâi textul din câmp.':'Textul editat nu poate fi gol.';render();return false;}
+ if(choice==='aprobat'&&s.edit!==s.gen){s.msg='Ai modificat textul. Alege „editat”, sau readu textul la forma generată pentru „aprobat”.';render();return false;}
+ pause(i);
+ s.msg='';s.decizie=choice;
+ s.minute=minutes!==undefined?minutes:Math.max(1,Math.ceil(s.ms/60000));
+ s.textFinal=choice==='aprobat'?s.gen:choice==='editat'?text:ROWS[i].text_furnizor;
+ s.trace[4]='Revizorul alege '+choice+(choice==='respins'?'; textul furnizorului rămâne pe site.':choice==='editat'?'; textul editat merge la publicare: '+text:'; descrierea merge la publicare.')+' Minute: '+s.minute+'.';
+ render();return true;
+}
+function step5(i){
+ const s=S[i];
+ if(s.decizie==='aprobat')s.rezultat='publicată cu descrierea generată';
+ else if(s.decizie==='editat')s.rezultat='publicată cu textul editat';
+ else if(s.decizie==='respins')s.rezultat='rămâne textul furnizorului, pus pe listă pentru mai târziu';
+ else {s.decizie='';s.minute=0;}
+ s.saved=true;
+ s.trace[5]='Salvat: '+(s.decizie?s.decizie+', ':'')+s.minute+' minute, '+s.rezultat+'.';
+ render();
+}
+
+function pause(i){const s=S[i];if(s.since){s.ms+=Date.now()-s.since;s.since=null;}}
+function openRow(i){
+ pause(sel);sel=i;const s=S[i];
+ if(!s.trace[1]){if(step1(i)){step2(i);step3(i);}else step5(i);}
+ if(s.gen&&!s.saved&&!running)s.since=Date.now();
+ render();
+}
+function userDecide(c){if(decide(sel,c))step5(sel);}
+function redo(i){S[i]=fresh();openRow(i);}
+function resetAll(){S=ROWS.map(fresh);sel=0;render();}
+
+function highlight(text,list){let h=esc(text);list.forEach(c=>{h=h.split(esc(c)).join('<mark>'+esc(c)+'</mark>');});return h;}
+function timerText(){
+ const s=S[sel];
+ if(s.saved)$('timer').textContent=s.minute+' minute înregistrate'+(s.decizie?'':' (nu e nimic de verificat)');
+ else{const sec=Math.floor((s.ms+(s.since?Date.now()-s.since:0))/1000);$('timer').textContent=Math.floor(sec/60)+' min '+(sec%60)+' s (se înregistrează în minute, rotunjit în sus)';}
+}
+function liveCheck(){
+ const s=S[sel];if(!s.gen){$('live').textContent='';return;}
+ const m=missingNumbers(s.edit,ROWS[sel].text_furnizor);
+ $('live').innerHTML=m.length?'Cifre din textul editabil care nu apar la furnizor: <mark>'+esc(m.join(', '))+'</mark>':'Textul editabil nu are cifre care lipsesc din textul furnizorului.';
+}
+function render(){
+ $('list').innerHTML=ROWS.map((r,i)=>{const s=S[i];const st=s.saved?s.rezultat:s.gen?(s.mark||'de verificat'):'neprocesat';return '<tr class="'+(i===sel?'sel':'')+'"><td>'+r.row+'</td><td>'+esc(r.produs)+'</td><td>'+(esc(r.text_furnizor)||'<i>(gol)</i>')+'</td><td>'+esc(st)+'</td><td><button data-open="'+i+'"'+(running?' disabled':'')+'>Deschide</button></td></tr>';}).join('');
+ const r=ROWS[sel],s=S[sel];
+ $('title').innerHTML='<b>Rândul '+r.row+': '+esc(r.produs)+'</b>'+(s.trace[1]?'':' (apasă „Deschide” în listă sau „Rulează exemplele”)');
+ $('src').innerHTML=esc(r.text_furnizor)||'<i>(gol)</i>';
+ $('gen').innerHTML=s.gen?highlight(s.gen,s.cifre):'<i>'+(s.trace[2]?esc(s.trace[2]):'încă negenerată')+'</i>';
+ $('flag').innerHTML=s.mark?'<b>cifre de verificat</b> · cifre_neregasite: <mark>'+esc(s.cifre.join(', '))+'</mark>':(s.gen?'cifre_neregasite: (gol)':'');
+ if($('edit').value!==s.edit)$('edit').value=s.edit;
+ const off=!s.gen||s.saved||!!running;
+ $('edit').disabled=off;
+ ['aprobat','editat','respins'].forEach(c=>{$('b-'+c).disabled=off;$('b-'+c).className=s.decizie===c?'primary':'';});
+ $('redo').disabled=!s.saved||!!running;
+ $('msg').textContent=s.msg;
+ $('trace').innerHTML=[1,2,3,4,5].map(n=>'<li id="t'+n+'">'+esc(s.trace[n]||'în așteptare')+'</li>').join('');
+ liveCheck();timerText();
+ $('log').innerHTML=ROWS.map((r,i)=>{const s=S[i];return '<tr id="log'+i+'"><td>'+r.row+'</td><td>'+esc(r.produs)+'</td>'+(s.saved?'<td>'+esc(s.cifre.join(', '))+'</td><td>'+esc(s.decizie)+'</td><td>'+s.minute+'</td><td>'+esc(s.rezultat)+'</td><td>'+esc(s.textFinal)+'</td>':'<td colspan="5"><i>nesalvat</i></td>')+'</tr>';}).join('');
+ const n=d=>S.filter(s=>s.saved&&s.decizie===d).length;
+ $('counts').textContent='Număr de produse: aprobat '+n('aprobat')+', editat '+n('editat')+', respins '+n('respins')+', fără decizie (fără text sursă) '+n('')+', nesalvate '+S.filter(s=>!s.saved).length+'.';
+ const later=ROWS.filter((r,i)=>S[i].decizie==='respins'&&S[i].saved).map(r=>r.produs);
+ $('later').textContent='Lista pentru mai târziu: '+(later.join(', ')||'(goală)');
+ $('run').disabled=$('reset').disabled=!!running;
+}
+
+const wait=()=>new Promise(res=>setTimeout(res,120));
+window.runDemo=()=>{
+ if(running)return running;
+ running=(async()=>{
+  await null;
+  resetAll();
+  const out=[];
+  for(let i=0;i<ROWS.length;i++){
+   const r=ROWS[i],s=S[i],steps=[];sel=i;
+   const shown=n=>$('t'+n).textContent;
+   const add=(n,ok)=>steps.push({step:n,ok:!!ok,shows:shown(n)});
+   const has=step1(i);
+   add(1,has===!!r.text_furnizor&&(has?shown(1).startsWith('Trece'):shown(1).includes('fără text sursă')));
+   await wait();
+   if(has){
+    step2(i);add(2,$('gen').textContent===r.descriere_generata);await wait();
+    step3(i);add(3,s.cifre.join(', ')===r.cifre_neregasite&&s.mark===(r.cifre_neregasite?'cifre de verificat':'')&&[...$('gen').querySelectorAll('mark')].map(m=>m.textContent).join(', ')===r.cifre_neregasite);await wait();
+    if(r.decizie_revizor==='editat'){
+     let t=s.gen;s.cifre.forEach(c=>{t=t.split(c).join('');});
+     s.edit=t.replace(/,\s*,/g,',').replace(/\s{2,}/g,' ').trim();render();
+    }
+    const done=decide(i,r.decizie_revizor,r.minute);
+    add(4,done&&s.decizie===r.decizie_revizor&&s.minute===r.minute&&(s.decizie!=='editat'||missingNumbers(s.textFinal,r.text_furnizor).length===0));await wait();
+   } else {
+    for(const n of [2,3,4])add(n,!s.gen&&shown(n).startsWith('Sărit'));
+   }
+   step5(i);
+   const c=$('log'+i).children;
+   add(5,c.length===7&&c[2].textContent===r.cifre_neregasite&&c[3].textContent===r.decizie_revizor&&c[4].textContent===String(r.minute)&&c[5].textContent===r.rezultat);
+   out.push({row:r.row,steps});
+   await wait();
+  }
+  return {rows:out};
+ })().finally(()=>{running=null;render();});
+ return running;
+};
+
+$('run').onclick=()=>window.runDemo();
+$('reset').onclick=resetAll;
+$('list').onclick=e=>{const i=e.target.dataset.open;if(i!==undefined&&!running){openRow(+i);$('verify').scrollIntoView({behavior:'smooth'});}};
+['aprobat','editat','respins'].forEach(c=>$('b-'+c).onclick=()=>userDecide(c));
+$('redo').onclick=()=>redo(sel);
+$('edit').oninput=()=>{S[sel].edit=$('edit').value;S[sel].msg='';$('msg').textContent='';liveCheck();};
+setInterval(timerText,1000);
+const keys=['row','produs','text_furnizor','descriere_generata','cifre_neregasite','decizie_revizor','minute','rezultat'];
+$('sample').innerHTML='<tr>'+keys.map(k=>'<th>'+(k==='row'?'#':k)+'</th>').join('')+'</tr>'+ROWS.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('');
+render();
+</script>
+</body>
+</html>

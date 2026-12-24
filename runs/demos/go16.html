@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang='ro'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Citirea bonurilor fotografiate</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c2330}
+main{max-width:1000px;margin:auto;padding:16px}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:0}
+section{background:#fff;border:1px solid #dde;border-radius:8px;padding:14px;margin-bottom:14px;overflow-x:auto}
+.note{background:#fff6d5;border:1px solid #e6cc70;border-radius:6px;padding:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #dde;padding:6px;text-align:left}
+#lista tr{cursor:pointer}#lista tr.sel{background:#e5efff}
+button{padding:8px 14px;border:1px solid #567;border-radius:6px;background:#fff;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.4;cursor:default}button.p{background:#2457c5;color:#fff;border-color:#2457c5}
+.cols{display:flex;gap:18px;flex-wrap:wrap}.cols>div{flex:1;min-width:270px}
+.bon{background:#fffdf6;border:1px dashed #999;font-family:monospace;padding:18px;max-width:300px;line-height:2}
+.blur{filter:blur(.7px);color:#777}
+label{display:block;margin-bottom:8px}input{display:block;width:100%;box-sizing:border-box;padding:7px;margin-top:2px}input[readonly]{background:#eef0f3}
+.err{color:#b00020}li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Citirea bonurilor fotografiate pentru contabilă</h1>
+<p class='note'><b>Demo cu date inventate.</b> Pasul AI (citirea din poză) este <b>simulat</b>: valorile citite sunt luate din tabelul de probă. Pozele sunt desenate din aceleași date. Demoul nu alege contul de cheltuială, nu trimite nimic în contabilitate și nu se conectează la aplicația de facturi.</p>
+<section>
+<h2>1. Lista de bonuri</h2>
+<button class='p' id='bProc'>Procesează eșantionul</button><button id='bReset'>Resetează</button>
+<table><thead><tr><th>Nr</th><th>Fișier</th><th>Stare</th><th>Decizie</th><th>Total salvat</th><th>TVA salvat</th></tr></thead><tbody id='lista'></tbody></table>
+<p>Clic pe un bon pentru a-l deschide.</p>
+</section>
+<section id='verif'>
+<h2 id='titlu'>2. Verificare bon</h2>
+<div class='cols'>
+<div id='poza'></div>
+<div>
+<label>Firma<input id='fFirma' readonly></label>
+<label>Data (AAAA-LL-ZZ)<input id='fData' readonly></label>
+<label>Total<input id='fTotal' readonly></label>
+<label>TVA<input id='fTva' readonly></label>
+<button class='p' id='bConf'>Confirmă</button><button id='bCor'>Corectează</button><button id='bSave' hidden>Salvează corectura</button><button id='bResp'>Respinge</button><button id='bNext'>Bonul următor</button>
+<p id='mesaj' aria-live='polite'></p>
+</div>
+</div>
+<h3>Pașii bonului</h3>
+<ol id='jurnal'></ol>
+</section>
+<section>
+<h2>Rezultate salvate (tabel separat)</h2>
+<table><thead><tr><th>Nr</th><th>Firma</th><th>Data</th><th>Total</th><th>TVA</th></tr></thead><tbody id='salvate'></tbody></table>
+</section>
+<section>
+<h2>Rânduri de probă (inventate)</h2>
+<table id='proba'></table>
+</section>
+</main>
+<script>
+const COL=['#','nr','fisier','firma_citita','data_citita','total_citit','tva_citit','stare','decizie_contabila','total_salvat','tva_salvat'];
+const ROWS=[
+['1','1','bon1.jpg','Librăria Alfa SRL','2024-05-12','120.50','19.24','gata','Confirmă','120.50','19.24'],
+['2','2','bon2.jpg','Market Lux SRL','2024-05-13','','','de verificat','Corectează','87.40','13.95'],
+['3','3','bon3.pdf','','','','','neacceptat','','',''],
+['4','4','bon4.png','Cafenea Dorna SRL','','45.00','3.72','de verificat','Respinge','','']
+].map(a=>Object.fromEntries(COL.map((c,i)=>[c,a[i]])));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const F=['fFirma','fData','fTotal','fTva'],K=['firma','data','total','tva'];
+let bonuri=[],cur=0;
+function nou(r){return{r:r,procesat:false,acceptat:false,campuri:{firma:'',data:'',total:'',tva:''},stare:'neprocesat',decizie:'',salvat:null,editare:false,ciorna:null,log:{}};}
+function pas1(b){b.acceptat=/[.](jpg|jpeg|png)$/i.test(b.r.fisier);if(b.acceptat)b.log[1]='Fișier acceptat ('+b.r.fisier+'), intră în pas.';else{b.stare='neacceptat';b.log[1]='Extensia fișierului '+b.r.fisier+' nu este jpg, jpeg sau png: starea neacceptat.';}}
+function pas2(b){const r=b.r;b.campuri={firma:r.firma_citita,data:r.data_citita,total:r.total_citit,tva:r.tva_citit};b.log[2]='Citit (AI simulat): firma '+(r.firma_citita||'gol')+', data '+(r.data_citita||'gol')+', total '+(r.total_citit||'gol')+', TVA '+(r.tva_citit||'gol')+'.';}
+function pas3(b){const lipsa=K.filter(k=>!b.campuri[k]);b.stare=lipsa.length?'de verificat':'gata';b.log[3]=lipsa.length?'Lipsește: '+lipsa.join(', ')+'. Starea: de verificat.':'Nimic lipsă. Starea: gata.';}
+function proceseazaBon(b){if(b.procesat)return;pas1(b);if(b.acceptat){pas2(b);pas3(b);}else{for(const n of[2,3,4])b.log[n]='Sărit, pentru că fișierul nu a intrat în pas.';b.log[5]='Nu se salvează nimic.';}b.procesat=true;}
+function proceseaza(){bonuri.forEach(proceseazaBon);render();}
+function pas5(b){if(b.decizie==='Confirmă'||b.decizie==='Corectează'){b.salvat=Object.assign({},b.campuri);b.log[5]='Salvat cu total '+(b.salvat.total||'gol')+' și TVA '+(b.salvat.tva||'gol')+(b.decizie==='Corectează'?' după corectare.':'.');}else{b.salvat=null;b.log[5]='Nu se salvează nimic.';}}
+function poateAlege(b){return b.procesat&&b.acceptat&&!b.decizie;}
+function confirma(){const b=bonuri[cur];if(!poateAlege(b)||b.editare)return;b.decizie='Confirmă';b.log[4]='Contabila alege Confirmă.';pas5(b);render();}
+function corecteaza(){const b=bonuri[cur];if(!poateAlege(b))return;b.editare=true;b.ciorna=Object.assign({},b.campuri);render();$('fTotal').focus();}
+function salveazaCorectura(){const b=bonuri[cur];if(!poateAlege(b)||!b.editare)return;const v={};K.forEach((k,i)=>v[k]=$(F[i]).value.trim());const er=[];
+if(v.data){const d=new Date(v.data+'T00:00:00Z');if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v.data)||isNaN(d)||d.toISOString().slice(0,10)!==v.data)er.push('data trebuie să fie o dată validă AAAA-LL-ZZ');}
+for(const k of['total','tva'])if(v[k]){if(/^[0-9]+([.][0-9]{1,2})?$/.test(v[k]))v[k]=Number(v[k]).toFixed(2);else er.push(k+' trebuie să fie un număr cu punct, cel mult două zecimale');}
+if(er.length){$('mesaj').className='err';$('mesaj').textContent='Nu s-a salvat: '+er.join('; ')+'.';return;}
+b.campuri=v;b.editare=false;b.ciorna=null;b.decizie='Corectează';b.log[4]='Contabila alege Corectează și salvează valorile: total '+(v.total||'gol')+', TVA '+(v.tva||'gol')+'.';pas5(b);render();}
+function respinge(){const b=bonuri[cur];if(!poateAlege(b))return;b.editare=false;b.ciorna=null;b.decizie='Respinge';b.log[4]='Contabila alege Respinge; bonul rămâne pentru tastare manuală.';pas5(b);render();}
+function deschide(i){cur=i;render();}
+function urmator(){deschide((cur+1)%bonuri.length);}
+function poza(b){const r=b.r;if(!/[.](jpg|jpeg|png)$/i.test(r.fisier))return '<div class="bon">'+esc(r.fisier)+'<br>Fișier PDF: nu se afișează.</div>';const linie=(n,citit,real)=>n+': '+(citit?esc(citit):real?'<span class="blur">'+esc(real)+'</span> (estompat)':'▒▒▒▒ (ilizibil)');return '<div class="bon" role="img" aria-label="Poza simulată a bonului"><b>BON FISCAL</b><br>'+linie('Firma',r.firma_citita,'')+'<br>'+linie('Data',r.data_citita,'')+'<br>'+linie('TOTAL',r.total_citit,r.total_salvat)+'<br>'+linie('TVA',r.tva_citit,r.tva_salvat)+'</div><small>Poză simulată: '+esc(r.fisier)+'</small>';}
+function render(){
+$('lista').innerHTML=bonuri.map((b,i)=>'<tr tabindex="0" data-i="'+i+'" class="'+(i===cur?'sel':'')+'"><td>'+esc(b.r.nr)+'</td><td>'+esc(b.r.fisier)+'</td><td>'+b.stare+'</td><td>'+(b.decizie||'')+'</td><td>'+esc(b.salvat?b.salvat.total:'')+'</td><td>'+esc(b.salvat?b.salvat.tva:'')+'</td></tr>').join('');
+const s=bonuri.filter(b=>b.salvat);$('salvate').innerHTML=s.length?s.map(b=>'<tr><td>'+esc(b.r.nr)+'</td>'+K.map(k=>'<td>'+esc(b.salvat[k])+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="5">Nimic salvat încă.</td></tr>';
+const b=bonuri[cur];$('titlu').textContent='2. Verificare bon '+b.r.nr+' ('+b.r.fisier+'): '+b.stare;$('poza').innerHTML=poza(b);
+K.forEach((k,i)=>{$(F[i]).value=b.campuri[k];$(F[i]).readOnly=!b.editare;});
+$('bConf').disabled=!poateAlege(b)||b.editare;$('bCor').disabled=!poateAlege(b)||b.editare;$('bResp').disabled=!poateAlege(b);$('bSave').hidden=!b.editare;
+$('mesaj').className='';$('mesaj').textContent=!b.procesat?'Apasă întâi „Procesează eșantionul”.':!b.acceptat?'Bon neacceptat: nu este procesat și nu a fost salvat.':b.editare?'Editează câmpurile, apoi apasă „Salvează corectura”. Nimic nu e salvat încă.':b.salvat?'Bonul a fost SALVAT.':b.decizie==='Respinge'?'Bonul NU a fost salvat; rămâne pentru tastare manuală.':'Bonul nu este salvat. Alege o variantă. (În eșantion: '+b.r.decizie_contabila+')';
+$('jurnal').innerHTML=[1,2,3,4,5].map(n=>'<li data-pas="'+n+'">'+esc(b.log[n]||(n===4&&b.procesat?'Așteaptă alegerea contabilei.':n===5&&b.procesat?'Nesalvat: nu există încă o alegere.':'Neexecutat.'))+'</li>').join('');
+}
+function reset(){bonuri=ROWS.map(nou);cur=0;render();}
+$('fFirma').oninput=$('fData').oninput=$('fTotal').oninput=$('fTva').oninput=()=>{const b=bonuri[cur];if(b.editare)K.forEach((k,i)=>b.campuri[k]=$(F[i]).value);};
+function renunta(){const b=bonuri[cur];if(b.editare){b.campuri=b.ciorna;b.editare=false;b.ciorna=null;}}
+$('bProc').onclick=proceseaza;$('bReset').onclick=reset;$('bConf').onclick=confirma;$('bCor').onclick=corecteaza;$('bSave').onclick=salveazaCorectura;$('bResp').onclick=respinge;
+$('bNext').onclick=()=>{renunta();urmator();};
+$('lista').onclick=e=>{const t=e.target.closest('tr');if(t){renunta();deschide(+t.dataset.i);}};
+$('lista').onkeydown=e=>{if(e.key==='Enter')e.target.click();};
+$('proba').innerHTML='<tr>'+COL.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+ROWS.map(r=>'<tr>'+COL.map(c=>'<td>'+esc(r[c])+'</td>').join('')+'</tr>').join('');
+window.runDemo=async()=>{
+const pauza=()=>new Promise(f=>setTimeout(f,150));
+reset();$('bProc').click();const rows=[];
+for(let i=0;i<bonuri.length;i++){
+derep: {
+const b=bonuri[i],r=b.r,acc=r.stare!=='neacceptat';deschide(i);await pauza();
+const text=n=>$('jurnal').querySelector('[data-pas="'+n+'"]').textContent;
+const sarit=n=>text(n).startsWith('Sărit');
+const steps=[],add=(n,ok)=>steps.push({step:n,ok:!!ok,shows:text(n)+' | stare: '+b.stare+(b.salvat?' | salvat: '+b.salvat.total+' / '+b.salvat.tva:' | nesalvat')});
+add(1,b.acceptat===acc);
+add(2,acc?$('fFirma').value===r.firma_citita&&$('fData').value===r.data_citita&&$('fTotal').value===r.total_citit&&$('fTva').value===r.tva_citit:sarit(2));
+add(3,acc?b.stare===r.stare:sarit(3)&&b.stare==='neacceptat');
+const inainte=b.salvat===null;
+if(r.decizie_contabila==='Confirmă')$('bConf').click();
+else if(r.decizie_contabila==='Corectează'){$('bCor').click();$('fTotal').value=r.total_salvat;$('fTva').value=r.tva_salvat;$('fTotal').oninput();await pauza();$('bSave').click();}
+else if(r.decizie_contabila==='Respinge')$('bResp').click();
+add(4,acc?inainte&&b.decizie===r.decizie_contabila:sarit(4)&&$('bConf').disabled&&$('bCor').disabled&&$('bResp').disabled);
+add(5,r.total_salvat?b.salvat&&b.salvat.total===r.total_salvat&&b.salvat.tva===r.tva_salvat&&b.salvat.firma===r.firma_citita&&b.salvat.data===r.data_citita:b.salvat===null);
+rows.push({row:Number(r['#']),steps:steps});await pauza();
+}
+}
+return{rows:rows};
+};
+reset();
+</script>
+</body>
+</html>

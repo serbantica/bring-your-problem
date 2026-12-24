@@ -13,4 +13,5 @@
 | 2026-12-24 | C1, C4 | What counts as weak is narrower: only ideas that are too naive, such as sorting e-mails, or far too complex. The first look need not be as strict as a release check. Limits unchanged: 2 of 40 and 4 of 40 | Owner |
 | 2026-12-24 | C1, C4 | Weak also covers ideas with no problem named and ideas that decide alone about people, both of which the owner put off when he judged them | Set during the build, told to the owner |
 | 2026-12-24 | C1 | A missing condition no longer counts against C1. How often it was named is shown | Set during the build, told to the owner |
+| 2026-12-24 | C2 | A step that the draft skips for a sample row counts as done when the page skips it and says so | Set after run 1, by the assistant |
 | 2026-12-24 | C1-C4 | A talk that breaks down counts as a failure | Set during the build, stricter reading |

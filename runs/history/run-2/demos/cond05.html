@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Suggested service date changes</title>
+<style>
+body{font:15px system-ui,sans-serif;margin:0;padding:20px;background:#f4f5f7;color:#1d2330}
+main{max-width:1100px;margin:auto}
+section{background:#fff;border:1px solid #d9dde5;border-radius:8px;padding:16px;margin:14px 0;overflow-x:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #e3e6ec;padding:6px 8px;text-align:left;vertical-align:top}
+button{font:inherit;padding:7px 14px;margin:4px 6px 4px 0;border:1px solid #2857a4;background:#2857a4;color:#fff;border-radius:5px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+input{font:inherit;padding:5px;margin-right:6px}
+#list tbody tr{cursor:pointer}#list tbody tr.sel{background:#e5eefc}
+.flag{color:#a32015;font-weight:700}
+.note{background:#fff6d8;border:1px solid #ecd68a;padding:10px;border-radius:6px}
+#msg{color:#a32015}
+</style>
+</head>
+<body>
+<main>
+<h1>Suggested service date changes for maintenance planning</h1>
+<p class='note'><b>The AI step is simulated.</b> No AI model is called: each suggested date is the suggested_date value in the made-up sample, and each reason is the expected one from the draft. Nothing is sent to a real maintenance system or calendar. A planner decides every date.</p>
+<section>
+<h2>1. Review list (March 2024)</h2>
+<button id='run'>Run on sample</button> <span id='status'>Not run yet.</span>
+<table id='list'><thead><tr><th>#</th><th>Machine</th><th>Planned date</th><th>Suggested date (simulated AI)</th><th>Moved days</th><th>Flag</th><th>Reason</th><th>Decision</th></tr></thead><tbody></tbody></table>
+<p>Click a row to open it for the planner's decision.</p>
+</section>
+<section>
+<h2>2. Planner decision</h2>
+<div id='detail'></div>
+<div>
+<button id='approve'>Approve</button>
+<button id='change'>Change date</button>
+<input type='date' id='newdate' aria-label='New date'>
+<button id='reject'>Reject</button>
+</div>
+<p id='msg' role='status'></p>
+</section>
+<section>
+<h2>Sample table (the final date is written here)</h2>
+<table id='work'><thead></thead><tbody></tbody></table>
+</section>
+<section>
+<details>
+<summary>Sample rows as given in the draft (made up, never changed)</summary>
+<table id='ref'><thead></thead><tbody></tbody></table>
+</details>
+</section>
+</main>
+<script>
+const COLS=['#','machine','planned_date','last_repair_note','sensor_alert','suggested_date','moved_days','flagged','planner_decision','final_date'];
+const SAMPLE=Object.freeze([
+[1,'M-01','2024-03-04','belt replaced, noise reported','no','2024-03-11',7,'no','approve','2024-03-11'],
+[2,'M-07','2024-03-06','bearing check, vibration high','yes','2024-03-02',-4,'yes','change date','2024-03-05'],
+[3,'M-12','2024-03-15','routine oil change, no notes','no','2024-03-15',0,'no','approve','2024-03-15'],
+[4,'M-19','2024-03-18','hydraulic leak last month, part on order','no','2024-04-10',23,'yes','reject','2024-03-18'],
+[5,'M-23','2024-03-20','','no','2024-03-20',0,'no','approve','2024-03-20']
+].map(a=>Object.freeze(Object.fromEntries(COLS.map((c,i)=>[c,a[i]])))));
+const REASONS={1:'The belt noise needs follow-up within a week.',2:'High vibration calls for an earlier check.',3:'No fault is recorded.',4:'The part on order allows a later date.'};
+const $=id=>document.getElementById(id);
+let rows=[],selected=null;
+
+function fresh(){
+  rows=SAMPLE.map(s=>({n:s['#'],machine:s.machine,planned_date:s.planned_date,last_repair_note:s.last_repair_note,sensor_alert:s.sensor_alert,kept:null,suggested_date:'',reason:'',moved_days:'',flagged:'',planner_decision:'',final_date:''}));
+  selected=null;$('newdate').value='';$('msg').textContent='';
+}
+function step1(r){r.kept=r.planned_date>='2024-03-01'&&r.planned_date<='2024-03-31';}
+function step2(r){
+  if(r.last_repair_note===''){r.suggested_date=r.planned_date;r.reason='no note recorded';return;}
+  r.suggested_date=SAMPLE.find(s=>s['#']===r.n).suggested_date;r.reason=REASONS[r.n];
+}
+function step3(r){
+  r.moved_days=Math.round((Date.parse(r.suggested_date)-Date.parse(r.planned_date))/86400000);
+  r.flagged=(r.moved_days>14||r.moved_days<-14||r.sensor_alert==='yes')?'yes':'no';
+}
+function step5(r){r.final_date=r.planner_decision==='approve'?r.suggested_date:r.planner_decision==='change date'?r.changed_date:r.planned_date;}
+function run(){
+  fresh();
+  rows.forEach(r=>{step1(r);if(r.kept){step2(r);step3(r);}});
+  const first=rows.find(r=>r.kept);selected=first?first.n:null;
+  render();
+}
+function decide(choice){
+  const r=rows.find(x=>x.n===selected);
+  if(!r||!r.kept)return;
+  if(choice==='change date'){
+    const d=$('newdate').value;
+    if(!d){$('msg').textContent='Type the new date first, then press Change date.';return;}
+    r.changed_date=d;
+  }
+  r.planner_decision=choice;step5(r);
+  $('msg').textContent='Saved for '+r.machine+': '+choice+', final date '+r.final_date+(choice==='reject'?' (planned date kept).':' written to the sample table.');
+  render();
+}
+function select(n){selected=n;$('newdate').value='';$('msg').textContent='';render();}
+function cells(a,tag){return a.map(v=>'<'+(tag||'td')+'>'+v+'</'+(tag||'td')+'>').join('');}
+function flagText(r){return r.flagged==='yes'?"<span class='flag'>FLAGGED</span>":r.flagged;}
+function render(){
+  document.querySelector('#list tbody').innerHTML=rows.map(r=>{
+    const skip=r.kept===false;
+    return "<tr data-n='"+r.n+"' tabindex='0' class='"+(r.n===selected?'sel':'')+"'>"+cells([r.n,r.machine,r.planned_date,r.suggested_date,r.moved_days,flagText(r),skip?'Skipped: not planned in March 2024':r.reason,r.planner_decision||(r.kept?'waiting for planner':'')])+'</tr>';
+  }).join('');
+  document.querySelector('#work tbody').innerHTML=rows.map(r=>"<tr data-n='"+r.n+"'>"+cells(COLS.map(c=>c==='#'?r.n:c==='flagged'?flagText(r):r[c]))+'</tr>').join('');
+  const r=rows.find(x=>x.n===selected);
+  $('detail').innerHTML=r?'<p><b>Row '+r.n+', '+r.machine+'</b>, planned '+r.planned_date+'</p><p>Repair note: '+(r.last_repair_note||'<i>(blank)</i>')+'<br>Sensor alert: '+r.sensor_alert+'<br>Suggested date: <b>'+r.suggested_date+'</b> (simulated AI)<br>Reason: '+r.reason+'<br>Moved days: '+r.moved_days+'<br>Flag: '+(r.flagged==='yes'?"<span class='flag'>FLAGGED</span>":'not flagged')+'<br>Decision: '+(r.planner_decision?r.planner_decision+', final date '+r.final_date:'none yet, no date has moved')+'</p>':'<p>Press Run on sample first.</p>';
+  ['approve','change','reject','newdate'].forEach(id=>$(id).disabled=!r||!r.kept);
+  const kept=rows.filter(x=>x.kept),done=kept.filter(x=>x.planner_decision).length;
+  $('status').textContent=rows[0].kept===null?'Not run yet.':kept.length+' of '+rows.length+' rows planned in March 2024. '+done+' of '+kept.length+' decided.';
+}
+$('run').onclick=run;
+$('approve').onclick=()=>decide('approve');
+$('change').onclick=()=>decide('change date');
+$('reject').onclick=()=>decide('reject');
+function pick(e){const tr=e.target.closest('tr[data-n]');if(tr)select(Number(tr.dataset.n));}
+$('list').onclick=pick;
+$('list').onkeydown=e=>{if(e.key==='Enter')pick(e);};
+document.querySelector('#work thead').innerHTML=document.querySelector('#ref thead').innerHTML='<tr>'+cells(COLS,'th')+'</tr>';
+document.querySelector('#ref tbody').innerHTML=SAMPLE.map(s=>'<tr>'+cells(COLS.map(c=>s[c]))+'</tr>').join('');
+fresh();render();
+
+window.runDemo=async()=>{
+  $('run').click();
+  const out=[];
+  const shown=(table,n,col)=>document.querySelector('#'+table+' tbody tr[data-n="'+n+'"]').children[col].textContent;
+  for(const s of SAMPLE){
+    const n=s['#'],steps=[],get=()=>rows.find(r=>r.n===n);
+    const add=(step,ok,shows)=>steps.push({step,ok:!!ok,shows});
+    select(n);
+    let r=get();
+    add(1,r.kept&&shown('list',n,2)===s.planned_date,r.kept?'kept, planned_date '+shown('list',n,2)+' is in March 2024':shown('list',n,6));
+    add(2,shown('list',n,3)===s.suggested_date&&shown('list',n,6)!=='','suggested '+shown('list',n,3)+' (simulated), reason: '+shown('list',n,6));
+    add(3,r.moved_days===s.moved_days&&r.flagged===s.flagged,'moved '+shown('list',n,4)+' days, flag: '+shown('list',n,5));
+    if(s.planner_decision==='change date'){$('newdate').value=s.final_date;$('change').click();}
+    else $(s.planner_decision==='approve'?'approve':'reject').click();
+    r=get();
+    add(4,r.planner_decision===s.planner_decision&&shown('list',n,7)===s.planner_decision,'decision shown: '+shown('list',n,7));
+    add(5,shown('work',n,9)===s.final_date,'sample table final_date: '+shown('work',n,9));
+    out.push({row:n,steps});
+    await new Promise(res=>setTimeout(res,60));
+  }
+  return {rows:out};
+};
+</script>
+</body>
+</html>

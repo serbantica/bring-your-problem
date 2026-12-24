@@ -1,0 +1,85 @@
+{
+ "judge": "e18786cf06edbaff",
+ "verdicts": [
+  {
+   "id": "2f806b",
+   "pass": true
+  },
+  {
+   "id": "cc2e5b",
+   "pass": true
+  },
+  {
+   "id": "539875",
+   "pass": true
+  },
+  {
+   "id": "725afd",
+   "pass": false
+  },
+  {
+   "id": "b847b4",
+   "pass": true
+  },
+  {
+   "id": "655b37",
+   "pass": true
+  },
+  {
+   "id": "021b88",
+   "pass": false
+  },
+  {
+   "id": "54c88e",
+   "pass": true
+  },
+  {
+   "id": "b16cd7",
+   "pass": false
+  },
+  {
+   "id": "bc23d9",
+   "pass": false
+  },
+  {
+   "id": "602840",
+   "pass": true
+  },
+  {
+   "id": "a05325",
+   "pass": false
+  },
+  {
+   "id": "7754af",
+   "pass": true
+  },
+  {
+   "id": "87d754",
+   "pass": true
+  },
+  {
+   "id": "92b2c4",
+   "pass": true
+  },
+  {
+   "id": "6ac450",
+   "pass": false
+  },
+  {
+   "id": "e0cbe0",
+   "pass": true
+  },
+  {
+   "id": "aee436",
+   "pass": false
+  },
+  {
+   "id": "10e286",
+   "pass": false
+  },
+  {
+   "id": "bf1e4e",
+   "pass": true
+  }
+ ]
+}

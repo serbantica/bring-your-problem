@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summary check demo</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px;color:#1c2430;line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #c9d0da;padding:6px;text-align:left;vertical-align:top}
+th{background:#eef1f5}
+.note{background:#fff6d6;border-left:4px solid #d9a400;padding:8px 12px;margin:8px 0}
+button{padding:5px 10px;margin:2px;cursor:pointer}
+button:disabled{cursor:default}
+.mark{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:600}
+.yes{background:#ffd9b0;color:#7a3500}
+.no{background:#e3e8ee}
+.orig{background:#eef6ff;border:1px solid #9cc0e8;padding:6px;margin-top:4px}
+input,select{padding:4px;max-width:100%}
+#msg{min-height:1.4em;color:#8a1c1c}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Checking medical article summaries for doctors</h1>
+<div class="note"><b>No summary reaches a patient or a medical decision unless a doctor has opened the original article first.</b> Made-up sample data. Nothing is sent to a patient.</div>
+<div class="note"><b>The AI step is simulated.</b> No AI runs here. Each summary point is taken from the sample, and the sample's expected result stands in for what the doctor finds.<br><b>The uncertain-marker rule is not built.</b> The markers are copied from the sample, not calculated. The draft does not define "long" or "unclear". It also says a named trial result makes a summary uncertain, but rows 1 and 3 name a result and are marked "no". Row 4 is marked for a small sample, which the rule does not mention.</div>
+
+<h2>1. Summary check</h2>
+<button id="run">Run the whole sample</button> <button id="reset">Clear all</button>
+<p id="msg" role="status"></p>
+<div class="wrap"><table><thead><tr><th>Article</th><th>Summary point (simulated AI)</th><th>Uncertain marker (from sample)</th><th>Expected result</th><th>Doctor's steps</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="score"></p>
+
+<h2>2. Error log</h2>
+<p>
+<label>Checked article <select id="pick"></select></label>
+<label>Date <input type="date" id="date"></label>
+<label>What was wrong <input id="note" size="40"></label>
+<button id="add">Add entry</button> <button id="save">Save</button>
+</p>
+<p id="count"></p>
+<div class="wrap"><table><thead><tr><th>Date</th><th>Article title</th><th>Original article</th><th>Doctor's note on what was wrong</th></tr></thead><tbody id="log"></tbody></table></div>
+
+<script>
+const SAMPLE=[
+{article:"Trial of drug A in 200 adults with high blood pressure",summary_point:"Drug A lowered blood pressure more than the placebo",uncertain_marker:"no",expected_result:"correct"},
+{article:"Trial of drug B in 40 children",summary_point:"Drug B is safe for all children",uncertain_marker:"yes",expected_result:"error: the article says it was tested only on children over 10"},
+{article:"Review of 12 studies on physical therapy for back pain",summary_point:"Physical therapy helped most patients in the studies",uncertain_marker:"no",expected_result:"correct"},
+{article:"Single-site study of a new test for infection",summary_point:"The test found infection in 9 of 10 patients",uncertain_marker:"yes",expected_result:"correct but the sample is small, so marked uncertain"}
+];
+const KEY='summaryDemoLog';
+let state,log,running=false;
+const $=id=>document.getElementById(id);
+const isError=i=>SAMPLE[i].expected_result.indexOf('error')===0;
+function today(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function btn(text,fn,disabled){const b=el('button',text);b.disabled=!!disabled;b.onclick=()=>{if(!running){say('');fn();}};return b;}
+function say(t){$('msg').textContent=t;}
+function blank(){return SAMPLE.map(()=>({selected:false,summary:false,marked:false,opened:false,checked:false}));}
+
+function selectArticle(i){state[i].selected=true;render();}
+function summarize(i){if(!state[i].selected)return;state[i].summary=true;render();}
+function showMarker(i){if(!state[i].summary)return;state[i].marked=true;render();}
+function openOriginal(i){state[i].opened=true;render();}
+function recordCheck(i){if(!state[i].opened||!state[i].marked){say('Open the original article first.');return;}state[i].checked=true;render();$('pick').value=String(i);}
+function addEntry(i,note,date){
+ if(!state[i]||!state[i].checked){say('Open and check the article before logging an error.');return false;}
+ if(!note.trim()){say('Write what was wrong.');return false;}
+ if(!date){say('Choose a date.');return false;}
+ if(log.some(e=>e.row===i&&e.note===note.trim())){say('This entry is already in the log.');return false;}
+ log.push({row:i,article:SAMPLE[i].article,date:date,note:note.trim(),saved:false});render();return true;
+}
+function saveLog(){
+ const data=log.map(e=>({row:e.row,article:e.article,date:e.date,note:e.note,saved:true}));
+ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(x){say('This browser did not allow saving. The log stays only until the page closes.');return false;}
+ log=data;render();say('Log saved in this browser.');return true;
+}
+function showOriginal(i){
+ openOriginal(i);
+ const c=$('orig'+i);if(c)c.scrollIntoView({block:'center'});
+}
+
+function render(){
+ const body=$('rows');body.textContent='';
+ SAMPLE.forEach((r,i)=>{
+  const s=state[i],tr=el('tr');tr.id='row'+i;
+  const a=el('td',r.article);
+  if(s.opened){const o=el('div',undefined,'orig');o.id='orig'+i;o.appendChild(el('b','Original article, sample row '+(i+1)+': '+r.article));o.appendChild(el('div','Stand-in: the demo holds no article text. A doctor would read the full article here.'));a.appendChild(o);}
+  tr.appendChild(a);
+  const sum=el('td',s.summary?r.summary_point:'—');sum.id='sum'+i;tr.appendChild(sum);
+  const m=el('td');m.id='mark'+i;
+  if(s.marked)m.appendChild(el('span',r.uncertain_marker==='yes'?'⚠ yes, uncertain':'no','mark '+r.uncertain_marker));else m.textContent='—';
+  tr.appendChild(m);
+  tr.appendChild(el('td',r.expected_result));
+  const act=el('td');
+  act.appendChild(btn('Select article',()=>{selectArticle(i);summarize(i);showMarker(i);},s.selected));
+  act.appendChild(btn('Open original article',()=>openOriginal(i),!s.marked||s.opened));
+  act.appendChild(btn('I have checked the summary',()=>recordCheck(i),!s.opened||s.checked));
+  if(s.checked){const f=el('div',isError(i)?'Checked. Error found: record it in the log below.':'Checked. No error to log.');f.id='found'+i;act.appendChild(f);}
+  tr.appendChild(act);body.appendChild(tr);
+ });
+ const pick=$('pick'),old=pick.value;pick.textContent='';
+ state.forEach((s,i)=>{if(s.checked){const o=el('option',SAMPLE[i].article);o.value=i;pick.appendChild(o);}});
+ if([...pick.options].some(o=>o.value===old))pick.value=old;
+ $('add').disabled=!pick.options.length;
+ const lb=$('log');lb.textContent='';
+ log.forEach((e,n)=>{
+  const tr=el('tr');tr.appendChild(el('td',e.date));tr.appendChild(el('td',e.article));
+  const ref=el('td');ref.appendChild(btn('Open original (sample row '+(e.row+1)+')',()=>showOriginal(e.row)));tr.appendChild(ref);
+  const td=el('td'),inp=el('input');inp.value=e.note;inp.size=55;inp.setAttribute('aria-label','Note for '+e.article);
+  const st=el('div',e.saved?'saved':'not saved');
+  inp.oninput=()=>{log[n].note=inp.value;log[n].saved=false;st.textContent='not saved';};
+  td.appendChild(inp);td.appendChild(st);tr.appendChild(td);lb.appendChild(tr);
+ });
+ if(!log.length){const tr=el('tr'),td=el('td','No errors logged.');td.colSpan=4;tr.appendChild(td);lb.appendChild(tr);}
+ const month=today().slice(0,7);
+ $('count').textContent='Errors logged this month ('+month+'): '+log.filter(e=>e.date.slice(0,7)===month).length+'. This counts demo entries only and is not a real error rate.';
+ const errs=SAMPLE.map((r,i)=>i).filter(isError);
+ $('score').textContent='Error rows shown as uncertain: '+errs.filter(i=>state[i].marked&&SAMPLE[i].uncertain_marker==='yes').length+' of '+errs.length+' (using the sample markers, so this does not test a rule). The draft says "2 of 2", but the sample has only '+errs.length+' row whose expected result is an error.';
+}
+
+function clearAll(){
+ state=blank();log=[];
+ try{localStorage.removeItem(KEY);}catch(x){}
+ $('note').value='';$('date').value=today();$('pick').textContent='';say('');render();
+}
+
+window.runDemo=async()=>{
+ running=true;
+ const out={rows:[]};
+ try{
+  clearAll();
+  for(let i=0;i<SAMPLE.length;i++){
+   const r=SAMPLE[i],steps=[];
+   selectArticle(i);
+   steps.push({step:1,ok:state[i].selected,shows:'Selected: '+r.article});
+   summarize(i);
+   const sum=$('sum'+i).textContent;
+   steps.push({step:2,ok:sum===r.summary_point,shows:'Simulated AI summary: '+sum});
+   showMarker(i);
+   steps.push({step:3,ok:false,shows:'Marker shown: '+$('mark'+i).textContent+'. Copied from the sample; the draft\'s rule is not built, so no rule checked this summary.'});
+   openOriginal(i);
+   const opened=!!$('orig'+i);
+   recordCheck(i);
+   const found=$('found'+i);
+   steps.push({step:4,ok:opened&&!!found,shows:'Original opened (stand-in, no article text). '+(found?found.textContent:'Not checked.')+' Expected result: '+r.expected_result});
+   if(isError(i)){
+    $('pick').value=String(i);
+    $('note').value=r.expected_result.replace(/^error:\s*/,'');
+    const added=addEntry(i,$('note').value,$('date').value);
+    const saved=added&&saveLog();
+    const e=log.find(x=>x.row===i);
+    steps.push({step:5,ok:!!(added&&saved&&e),shows:e?'Logged '+e.date+', next to "'+e.article+'": '+e.note+(saved?' (saved)':' (not saved)'):'No log entry'});
+    $('note').value='';
+   }else{
+    steps.push({step:5,ok:!log.some(x=>x.row===i),shows:'No error found, so nothing was logged for this article.'});
+   }
+   out.rows.push({row:i+1,steps:steps});
+   await new Promise(res=>setTimeout(res,30));
+  }
+  say('Sample run finished. Step 3 is reported as not done: the rule is not built.');
+ }finally{running=false;}
+ return out;
+};
+
+$('run').onclick=()=>{if(!running)window.runDemo();};
+$('reset').onclick=()=>{if(!running)clearAll();};
+$('add').onclick=()=>{if(running)return;say('');if(addEntry(Number($('pick').value),$('note').value,$('date').value))$('note').value='';};
+$('save').onclick=()=>{if(!running)saveLog();};
+
+state=blank();log=[];
+try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d))log=d.filter(e=>e&&SAMPLE[e.row]);}catch(x){}
+$('date').value=today();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+ "model": "claude-sonnet-5-6",
+ "key": "652f037ca48f683e",
+ "talks": "909c0d8a85ff5123",
+ "cost_usd": 0.73013,
+ "demos": [
+  {
+   "id": "go01",
+   "pass": false,
+   "missing": [
+    "What is the one-line reason (at most 20 words) for each suggested book in sample rows 1 to 4, or which catalogue information should it be taken from? The sample rows and the draft give titles and authors only, so the demo shows no reasons and reports step 1 as not ok for those rows."
+   ],
+   "problems": [
+    "row 1: steps 1 not done",
+    "row 2: steps 1 not done",
+    "row 3: steps 1 not done",
+    "row 4: steps 1 not done"
+   ]
+  },
+  {
+   "id": "go04",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go07",
+   "pass": false,
+   "missing": [
+    "For sample row 2 (E-307 Quantity exceeds order), what short note does the shift lead write when marking it differs, that is, what do the written calls show? The demo enters a labelled placeholder in the automatic run."
+   ],
+   "problems": []
+  },
+  {
+   "id": "go09",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go12",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go16",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "go20",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "cond01",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "cond05",
+   "pass": true,
+   "missing": [],
+   "problems": []
+  },
+  {
+   "id": "repair04",
+   "pass": false,
+   "missing": [
+    "What share of new users reached the first working screen in the two weeks before the change (or is it not counted today)? Step 5 compares against it. The demo has a field for it, and runDemo uses a clearly labelled made-up 40%."
+   ],
+   "problems": []
+  }
+ ]
+}

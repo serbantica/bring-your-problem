@@ -120,7 +120,7 @@ const LAST="Yes, write the draft with me.";
 
 // Only the few marks our own drafts use. Everything goes in as text, never as HTML.
 function inline(node,s){
-  s.split(/(\*\*.+?\*\*|_\(.+?\)_|^_.+_$)/).forEach(p=>{
+  s.split(/(\*\*.+?\*\*|_\(.+?\)_(?= |$)|^_.+_$)/).forEach(p=>{
     if(/^\*\*.+\*\*$/.test(p))node.append(el('strong',p.slice(2,-2)));
     else if(/^_.+_$/.test(p))node.append(el('em',p.slice(1,-1)));
     else node.append(p.replace(/\\\|/g,'|'));
@@ -145,8 +145,8 @@ function show(md){draft=md;paper(md);$('result').hidden=false}
 
 async function send(text){
   text=text.trim();if(!text)return;
-  const q=say('q',text),last=turns.filter(t=>t.kind).length===13;
-  const w=say('a wait',last?'Writing the draft, then checking it against your words. This can take a minute or two…':'Thinking…');
+  const q=say('q',text);
+  const w=say('a wait','Thinking…'),slow=setTimeout(()=>{w.textContent='Still working. A verdict or a draft is written, then checked against your words. This can take a minute or two…'},9000);
   busy(true);$('status').textContent='';$('choice').hidden=true;w.scrollIntoView({block:'nearest'});
   try{
     const res=await post('/step',{turns:[...turns,{text}]});
@@ -164,7 +164,7 @@ async function send(text){
     if(r.kind==='verdict'){
       w.className='a verdict';w.prepend(el('strong',TITLES[r.verdict]+(r.verdict==='early'&&r.tool==='ai'?'':'. '+TOOLS[r.tool]+'.')));
       $('ask').hidden=true;$('choice').hidden=false;$('more').textContent=/^(go|conditional)$/.test(r.verdict)?'Write the draft with me':'Write the draft anyway';
-      $('left').textContent='The draft takes about seven more questions.';
+      $('left').textContent='The draft takes up to seven more questions.';
     }else{
       $('ask').hidden=false;$('skip').hidden=false;$('prompt').textContent='Your answer';$('answer').rows=2;
       $('left').textContent=r.left?`At most ${r.left} more ${r.left===1?'question':'questions'} after this one.`:'This is the last question.';
@@ -172,7 +172,7 @@ async function send(text){
     }
     w.scrollIntoView({block:'nearest'});
   }catch(e){w.remove();q.remove();if(text===LAST)$('choice').hidden=false;else $('answer').value=text;$('status').textContent=e instanceof TypeError?'I cannot reach my server. Please try again later.':e.message}
-  finally{busy(false)}
+  finally{clearTimeout(slow);busy(false)}
 }
 $('ask').addEventListener('submit',e=>{e.preventDefault();send($('answer').value)});
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('ask').requestSubmit()}});

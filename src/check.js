@@ -27,6 +27,11 @@ export function checkDraft(d, said) {
   const { columns, rows } = d.sample;
   if (rows.length < 3) problems.push('sample: fewer than three rows');
   rows.forEach((r, i) => { if (r.length !== columns.length) problems.push(`sample row ${i + 1}: ${r.length} values for ${columns.length} columns`); });
+  rows.forEach((_, i) => {
+    const n = d.sample.walkthrough.filter((w) => w.row === i + 1).map((w) => w.outcomes.length);
+    if (n.length !== 1 || n[0] !== d.steps.length) problems.push(`walkthrough: row ${i + 1} needs one outcome for each of the ${d.steps.length} steps`);
+  });
+  d.steps.forEach((s, i) => { if (s.exactly.trim().length < 10) problems.push(`step ${i + 1}: \`exactly\` says nothing`); });
   if (d.steps.length < 2) problems.push('steps: fewer than two');
   if (!d.steps.some((s) => s.by === 'person')) problems.push('steps: no step where a person decides or checks');
   if (!d.screens.length) problems.push('screens: none');
@@ -44,6 +49,37 @@ export function finalDraft(d, said) {
     relabelled += 1;
     return { ...it, basis: 'suggested', quote: '' };
   });
-  out.sample.rows = out.sample.rows.filter((r) => r.length === out.sample.columns.length);
-  return { draft: out, relabelled, blocked: commitments(JSON.stringify(out)) };
+  // Rows keep their numbers, because the walkthrough points at them.
+  out.sample.rows = out.sample.rows.map((r) => out.sample.columns.map((_, i) => r[i] ?? ''));
+  return { draft: out, relabelled };
+}
+
+// Every text of the draft that could say something about the visitor, with a way to replace it.
+function texts(d) {
+  const at = (o, key, basis = 'suggested') => ({ basis, text: o[key], set: (t) => { o[key] = t; } });
+  return [
+    at(d, 'title'), ...(d.condition.trim() ? [at(d, 'condition')] : []),
+    ...PARTS.flatMap((p) => d[p]).map((it) => ({ ...at(it, 'text', it.basis), quote: it.quote })),
+    ...d.steps.flatMap((s) => [at(s, 'text'), at(s, 'exactly')]),
+    ...d.screens.map((s) => at(s, 'shows')),
+  ];
+}
+export const statementsOf = (d) => texts(d).map(({ basis, text }) => ({ basis, text }));
+
+// What the third look does not confirm is cut back. A "said" statement becomes the visitor's own
+// words, which are in the conversation by then, so it cannot be wrong. One it skipped is treated
+// as not confirmed.
+export function applyVerify(d, checks) {
+  const out = structuredClone(d);
+  const byId = new Map(checks.map((c) => [c.id, c]));
+  let cut = 0;
+  texts(out).forEach((t, i) => {
+    const c = byId.get(i + 1);
+    if (c?.supported) return;
+    if (t.basis === 'said') t.set(`“${t.quote.replace(/[„“”"]/g, '').trim()}”`);
+    else if (c?.fix?.trim()) t.set(c.fix.trim());
+    else return;
+    cut += 1;
+  });
+  return { draft: out, cut };
 }
