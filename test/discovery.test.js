@@ -44,6 +44,13 @@ test('a figure nobody gave is marked, a fact nobody said is dropped', () => {
   assert.deepEqual(figuresWithoutOrigin(d, said), ['Costă 900 de euro.']);
 });
 
+test('what the visitor does not know is never listed as known', () => {
+  const quote = 'Nu știu cum se numește aplicația.';
+  const d = finalDiscovery(change((x) => { x.known.push({ text: 'Numele aplicației lipsește.', quote }); }), given);
+  assert.equal(d.dropped, 1);
+  assert.ok(!text(d).includes('Numele aplicației'));
+});
+
 test('facts come filled in with their source, and are not checked yet', () => {
   const md = text(finalDiscovery(reply, given));
   assert.match(md, /Vin 250 de bonuri pe zi\. \| spus în conversație \| neverificat \|/);
