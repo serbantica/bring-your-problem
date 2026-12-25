@@ -39,6 +39,7 @@ jobs:
           else
             cp page/index.html _site/
           fi
+          cp page/document.js _site/
           cp results/eval.json _site/data.json
       - uses: actions/upload-pages-artifact@v3
         with:

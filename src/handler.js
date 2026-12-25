@@ -3,6 +3,7 @@
 import { FIRST_QUESTIONS, MORE_QUESTIONS, MAX_ANSWER_CHARS, MAX_CONTACT_CHARS } from './config.js';
 import { nextStep, requestFor, stepWorstCase, run } from './engine.js';
 import { toMarkdown } from './render.js';
+import { buildDiscovery, discoveryWorstCase, runDiscovery, cleanAnswers } from './discovery.js';
 
 const isText = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 const MAX_TURNS = 2 * (FIRST_QUESTIONS + MORE_QUESTIONS) + 3;
@@ -39,7 +40,7 @@ export async function handle(request, deps) {
   };
   const reply = (status, body) => Response.json(body, { status, headers });
   const { pathname } = new URL(request.url);
-  const routes = { '/step': step, '/save': save, '/draft': read, '/forget': forget };
+  const routes = { '/step': step, '/discovery': discovery, '/save': save, '/answers': answers, '/draft': read, '/forget': forget };
 
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method === 'GET' && pathname === '/stats') return reply(200, await deps.ledger.stats());
@@ -79,17 +80,46 @@ async function step(body, deps, reply) {
   });
 }
 
+// The document for the first meeting, from a conversation and a draft that were both written here.
+async function discovery(body, deps, reply) {
+  const talk = await readTurns(body?.turns, deps.sign);
+  if (!talk || !(await isOurDraft(body, deps))) return reply(400, { error: 'conversation' });
+  const said = talk.turns.filter((t) => t.from === 'visitor').map((t) => t.text);
+  const given = { prompts: deps.prompts, said, brief: body.markdown };
+  const held = discoveryWorstCase(buildDiscovery(given));
+  const slot = await deps.ledger.reserve(held);
+  if (!slot.ok) return reply(200, { closed: true });
+  let r;
+  try {
+    r = await runDiscovery({ ask: deps.ask, ...given });
+  } catch (e) {
+    await deps.ledger.settle({ key: slot.key, held, spent: e?.status ? e.spent : held });
+    return reply(502, { error: 'model' });
+  }
+  await deps.ledger.settle({ key: slot.key, held, spent: r.usd });
+  return reply(200, { kit: r.kit, answers: r.answers, sig: await deps.sign(JSON.stringify(['kit', r.kit])) });
+}
+
+const isOurDraft = async (body, deps) => isText(body?.markdown, 60_000) && body.sig === (await deps.sign(JSON.stringify(['draft', body.markdown])));
+
 async function save(body, deps, reply) {
   // The page sends this only from the Save button, under the draft and the notice.
   if (body?.save !== true) return reply(400, { error: 'not saved by the visitor' });
-  if (!isText(body.markdown, 60_000) || body.sig !== (await deps.sign(JSON.stringify(['draft', body.markdown])))) return reply(400, { error: 'draft' });
+  if (!(await isOurDraft(body, deps))) return reply(400, { error: 'draft' });
+  if (body.kit && body.kitSig !== (await deps.sign(JSON.stringify(['kit', body.kit])))) return reply(400, { error: 'document' });
   if (body.contact !== undefined && body.contact !== '' && !isText(body.contact, MAX_CONTACT_CHARS)) return reply(400, { error: 'contact' });
   if (!(await deps.ledger.takeSaveSlot()).ok) return reply(429, { error: 'full' });
-  const s = await deps.shelf.save({ markdown: body.markdown, contact: body.contact?.trim() || null });
+  const s = await deps.shelf.save({ markdown: body.markdown, ...(body.kit ? { kit: body.kit, answers: cleanAnswers(body.kit, body.answers) } : {}), contact: body.contact?.trim() || null });
   let told = true;
   // The visitor's draft is safe whatever happens here; the owner only misses the note.
   try { await deps.notify({ owner: s.owner, delete_on: s.delete_on }); } catch { told = false; }
   return reply(200, { id: s.visitor, link_until: s.link_until, delete_on: s.delete_on, told });
+}
+
+// Answers added later, to a document that was saved. Only from the Save button of that page.
+async function answers(body, deps, reply) {
+  if (body?.save !== true) return reply(400, { error: 'not saved by the visitor' });
+  return (await deps.shelf.answer({ id: body.id, answers: body.answers })) ? reply(200, { ok: true }) : reply(404, { error: 'gone' });
 }
 
 async function read(body, deps, reply) {

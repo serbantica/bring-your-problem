@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verdicts, conditionsNamed, demos, agreement, invented, money } from '../src/eval.js';
+import { verdicts, conditionsNamed, demos, agreement, invented, money, origins, usable } from '../src/eval.js';
 import { readJsonIf, IDEAS } from '../src/files.js';
 
 const needs = (i) => (i < 20 ? 'simpler' : i < 70 ? 'ai' : i < 75 ? 'condition' : 'any');
@@ -61,4 +61,18 @@ test('the test set has the agreed sizes and no repeats', { skip: !readJsonIf(IDE
   assert.ok(all.every((i) => !i.demo || i.draft));
   assert.equal(new Set(all.map((i) => i.opening)).size, all.length);
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);
+});
+
+test('meeting documents: figures without origin, and what the owner says of them', () => {
+  const wanted = ideas.filter((i) => i.demo);
+  const talks = wanted.map((i) => ({ id: i.id, turns: [{ from: 'visitor', text: '60 a day' }] }));
+  const docs = (text) => wanted.map((i) => ({ id: i.id, kit: { blocks: [{ t: 'p', text }] }, answers: {} }));
+  assert.equal(origins(ideas, talks, docs('60 a day')).pass, true);
+  assert.equal(origins(ideas, talks, docs('70 a day')).pass, false);
+  assert.equal(origins(ideas, talks, docs('60 a day').slice(1)).failures.length, 1);
+  assert.equal(origins(ideas, talks, null).pass, null);
+  const csv = (no) => `id,usable,x\n${wanted.map((i, n) => `${i.id},${n < no ? 'no' : 'yes'},`).join('\n')}\n`;
+  assert.equal(usable(ideas, [], csv(2)).pass, true);
+  assert.equal(usable(ideas, [], csv(3)).pass, false);
+  assert.equal(usable(ideas, [], '').pass, null);
 });

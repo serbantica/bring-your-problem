@@ -1,0 +1,45 @@
+{
+ "turns": [
+  {
+   "from": "visitor",
+   "text": "Aplicația de facturi primește bonuri fotografiate și contabila tastează datele. Poate AI să le citească?"
+  },
+  {
+   "from": "assistant",
+   "kind": "question",
+   "text": "Din ce aplicație vine vorba și ce anume tastează contabila din fiecare bon: doar suma și data, sau și furnizorul, TVA-ul, contul de cheltuială? Și câte bonuri pe zi, de exemplu cam 20?"
+  },
+  {
+   "from": "visitor",
+   "text": "Nu știu cum se numește aplicația. Contabila tastează firma, data, totalul și TVA-ul, nu contul de cheltuială, iar bonurile sunt 250 pe zi, nu 20."
+  },
+  {
+   "from": "assistant",
+   "kind": "question",
+   "text": "Aplicația are deja o opțiune de import sau de scanare a bonurilor, chiar dacă nu e folosită? Dacă știți, ce face cu fișierele pe care le primește?"
+  },
+  {
+   "from": "visitor",
+   "text": "Nu știu dacă aplicația are o opțiune de import sau scanare. Despre ce face cu fișierele nu am informații."
+  },
+  {
+   "from": "assistant",
+   "kind": "question",
+   "text": "Cum arată de obicei bonurile fotografiate: se citesc ușor, sau multe sunt estompate, îndoite ori fotografiate prost, de exemplu cam o zi din zece?"
+  },
+  {
+   "from": "visitor",
+   "text": "Nu știu cum arată bonurile în medie și nu am o cifră despre cât de multe sunt estompate sau îndoite. Ce știu: contabila vede poza lângă câmpuri și corectează."
+  },
+  {
+   "from": "assistant",
+   "kind": "verdict",
+   "text": "Problema este reală: contabila tastează manual 250 de bonuri pe zi, iar costul de timp și de greșeli este zilnic. Citirea pozelor de bonuri este muncă cu imagini la un volum mare, iar contabila verifică deja fiecare câmp, deci AI este potrivit aici.\n\nNimic nu se salvează în contabilitate fără ca contabila să verifice datele citite față de poză.\n\nTestați un prototip pe 100 de bonuri reale din luna trecută, comparați rezultatul cu ce a tastat contabila și numărați greșelile pe fiecare câmp, mai ales la TVA."
+  },
+  {
+   "from": "visitor",
+   "text": "Yes, write the draft with me."
+  }
+ ],
+ "markdown": "# Citirea bonurilor fotografiate pentru contabilă\n\n> Draft scris cu un AI, pornind de la o conversație. Rândurile marcate „propunere” sunt idei ale AI-ului, nu fapte despre tine. Rândurile de probă sunt inventate.\n\n## Problema\n\n- Contabila tastează firma, data, totalul și TVA-ul de pe bonuri.\n- Volumul este de 250 de bonuri pe zi.\n- Costul greșelilor de tastare nu este cunoscut. _(nu se știe încă)_\n\n## Cum se face azi\n\n- Aplicația de facturi primește bonuri fotografiate.\n- Contabila vede poza lângă câmpuri și corectează.\n- Contabila nu tastează contul de cheltuială.\n- Nu se știe dacă aplicația are deja o opțiune de import sau scanare. _(nu se știe încă)_\n\n## Ce face prototipul\n\n- Prototipul citește din poza bonului firma, data, totalul și TVA-ul și le arată contabilei lângă poză. _(propunere)_\n- Contabila confirmă sau corectează fiecare bon înainte de salvare; nimic nu se salvează singur. _(propunere)_\n- Prototipul nu alege contul de cheltuială și nu trimite nimic în contabilitate. _(propunere)_\n- Prototipul nu se conectează la aplicația existentă; în demo rezultatele stau într-un tabel separat. _(propunere)_\n\n## Pași\n\n1. **regulă fixă:** Acceptă fișierul doar dacă este JPG sau PNG. _(propunere: Primește fișierul bonului. Dacă extensia fișierului este jpg, jpeg sau png (fără diferență între majuscule și minuscule), bonul intră în pas; în orice alt caz starea bonului este „neacceptat” și bonul nu mai este procesat.)_\n2. **AI:** Citește din poză firma, data, totalul și TVA-ul. _(propunere: Primește poza bonului și returnează pentru fiecare câmp valoarea citită sau gol dacă nu se poate citi: firma ca text, data în forma AAAA-LL-ZZ, totalul și TVA-ul ca numere cu două zecimale, cu punct. Nu completează câmpuri care nu apar pe bon.)_\n3. **regulă fixă:** Marchează bonul „de verificat” dacă lipsește ceva. _(propunere: Dacă firma, data, totalul sau TVA-ul este gol, starea bonului este „de verificat”; în toate celelalte cazuri starea este „gata”.)_\n4. **om:** Contabila verifică poza și câmpurile. _(propunere: Contabila vede poza lângă câmpuri și alege una din trei variante, pentru bonul deschis: „Confirmă” salvează câmpurile așa cum sunt; „Corectează” permite editarea câmpurilor, apoi salvează valorile corectate; „Respinge” nu salvează nimic și bonul rămâne pentru tastare manuală.)_\n5. **regulă fixă:** Salvează doar după alegerea contabilei. _(propunere: Un bon se salvează cu valorile din câmpuri doar dacă contabila a apăsat „Confirmă” sau „Corectează”; după „Respinge” sau fără nicio alegere, nu se salvează nimic, iar bonul nu apare ca salvat.)_\n\n## Ce intră și ce iese\n\n- Intră poza bonului (JPG sau PNG) și, în demo, rândurile din tabelul de mai jos. _(propunere)_\n- Ies firma, data, totalul și TVA-ul citite, starea bonului și, după alegerea contabilei, valorile salvate. _(propunere)_\n\n## Rânduri de probă pentru demo (inventate)\n\n| # | nr | fisier | firma_citita | data_citita | total_citit | tva_citit | stare | decizie_contabila | total_salvat | tva_salvat |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | 1 | bon1.jpg | Librăria Alfa SRL | 2024-05-12 | 120.50 | 19.24 | gata | Confirmă | 120.50 | 19.24 |\n| 2 | 2 | bon2.jpg | Market Lux SRL | 2024-05-13 |  |  | de verificat | Corectează | 87.40 | 13.95 |\n| 3 | 3 | bon3.pdf |  |  |  |  | neacceptat |  |  |  |\n| 4 | 4 | bon4.png | Cafenea Dorna SRL |  | 45.00 | 3.72 | de verificat | Respinge |  |  |\n\n## Ce se întâmplă cu fiecare rând de probă\n\n| Rândul | Pasul 1 | Pasul 2 | Pasul 3 | Pasul 4 | Pasul 5 |\n| --- | --- | --- | --- | --- | --- |\n| 1 | Fișier acceptat, intră în pas. | Citește: Librăria Alfa SRL, 2024-05-12, 120.50, 19.24. | Nimic lipsă, starea gata. | Contabila alege Confirmă. | Salvat cu 120.50 și 19.24. |\n| 2 | Fișier acceptat, intră în pas. | Citește: Market Lux SRL, cu dată, total și TVA goale. | Lipsesc date, starea de verificat. | Contabila vede totalul lipsă, alege Corectează și introduce 87.40 și TVA 13.95. | Salvat cu 87.40 și 13.95 după corectare. |\n| 3 | Extensia .pdf nu este jpg, jpeg sau png: starea neacceptat. | Sărit, pentru că fișierul nu a intrat în pas. | Sărit, pentru că fișierul nu a intrat în pas. | Sărit, pentru că fișierul nu a intrat în pas. | Nu se salvează nimic. |\n| 4 | Fișier acceptat, intră în pas. | Citește: Cafenea Dorna SRL, dată goală, total 45.00, TVA 3.72. | Data lipsește, starea de verificat. | Contabila alege Respinge; bonul rămâne pentru tastare manuală. | Nu se salvează nimic. |\n\n## Cum afli că merge\n\n- Firma, data, totalul și TVA-ul sunt citite corect pe cel puțin 90 din 100 de bonuri lizibile din luna trecută, comparat cu ce a tastat contabila. _(propunere)_\n- În cele 4 rânduri din eșantion și în cele 100 de bonuri din luna trecută, niciun bon nu se salvează fără „Confirmă” sau „Corectează” din partea contabilei. _(propunere)_\n- Bonurile cu câmpuri lipsă sunt marcate „de verificat” în toate cazurile din cele 100 de bonuri, măsurat prin numărarea lor. _(propunere)_\n- Verificarea unui bon, cu poza și câmpurile, durează sub 30 de secunde, măsurat cronometrat pe 20 de bonuri din cele 100. _(propunere)_\n\n## Ce arată demoul\n\n1. **Lista de bonuri:** Cele patru rânduri din eșantion, cu numărul, fișierul, starea și, după decizie, valorile salvate. Butonul „Procesează eșantionul” rulează pașii de citire și de stare pentru toate rândurile. În demo, pasul AI este simulat de valorile citite din tabel, iar ecranul spune asta. Un clic pe un bon deschide ecranul de verificare.\n2. **Verificare bon:** Poza bonului în stânga și câmpurile firmă, dată, total și TVA în dreapta, editabile după apăsarea „Corectează”. Butoanele „Confirmă”, „Corectează” și „Respinge”, apoi „Bonul următor”. După alegere, ecranul arată dacă bonul a fost salvat sau nu.\n\n## Lăsat intenționat în afara demoului\n\n- Alegerea contului de cheltuială\n- Trimiterea în contabilitate sau în aplicația existentă\n- Citirea fișierelor PDF\n- Bonurile cu mai multe cote de TVA\n- Conexiunea cu aplicația de facturi\n\n## Ce nu se știe încă\n\n- Dacă aplicația are deja o opțiune de import sau scanare și ce face cu fișierele primite (răspunde furnizorul sau cine administrează aplicația).\n- Cât de des sunt bonurile estompate, îndoite sau fotografiate prost; cele 100 de bonuri reale din luna trecută ar arăta asta.\n- Câte greșeli face contabila azi și ce costă una: timp, amendă sau plată greșită (răspunde contabila).\n- Câte din cele 250 de bonuri pe zi sunt PDF sau alt format decât poza (răspunde contabila).\n"
+}

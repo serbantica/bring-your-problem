@@ -5,7 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { handle } from '../src/handler.js';
 import { noteFor } from '../src/inbox.js';
 import { LINK_DAYS, KEEP_DAYS } from '../src/config.js';
+import { asksOf } from '../page/document.js';
 import { setup, post, talk, says, verdict, draft } from './helpers.js';
+import { reply as document } from './fixtures-discovery.js';
 
 const SECRET = 'zebra-quilt-4417';
 const dump = (s) => JSON.stringify([...s.store.map]);
@@ -15,7 +17,7 @@ const later = (s, days) => { s.clock.now = new Date(Date.parse('2026-12-24T10:00
 const leaky = { ...draft, title: SECRET, problem: [{ text: SECRET, basis: 'said', quote: SECRET }] };
 const ask = (r) => {
   const p = r.output_config.format.schema.properties;
-  return says(p.question ? { question: `${SECRET}?` } : p.verdict ? { ...verdict, reason: SECRET, problem: SECRET, field: SECRET } : p.checks ? { checks: [] } : leaky);
+  return says(p.question ? { question: `${SECRET}?` } : p.verdict ? { ...verdict, reason: SECRET, problem: SECRET, field: SECRET } : p.checks ? { checks: [] } : p.categories ? { ...document, title: SECRET } : leaky);
 };
 const saved = async (s, extra = {}) => {
   const { r } = await talk(handle, s, { say: () => SECRET });
@@ -82,6 +84,43 @@ test('the visitor can delete the draft at once', async () => {
   for (const x of [id, s.notes[0].owner, 'month:2026-12', undefined, { a: 1 }]) assert.equal((await read(s, x)).status, 404);
 });
 
+// With the meeting document, as the page sends it.
+const withKit = async (s, extra = {}) => {
+  const { r, turns } = await talk(handle, s, { say: () => SECRET });
+  const d = await (await handle(post('/discovery', { turns, markdown: r.markdown, sig: r.sig }), s.deps)).json();
+  const res = await handle(post('/save', { save: true, markdown: r.markdown, sig: r.sig, kit: d.kit, kitSig: d.sig, answers: d.answers, ...extra }), s.deps);
+  return { d, res };
+};
+
+test('the meeting document leaves no word behind without Save, and a changed one cannot be saved', async () => {
+  const s = setup({ ask });
+  const { d, res } = await withKit(s, { save: false });
+  assert.ok(JSON.stringify(d.kit).includes(SECRET));
+  assert.equal(res.status, 400);
+  assert.equal((await withKit(s, { kitSig: 'x' })).res.status, 400);
+  assert.ok(!dump(s).includes(SECRET));
+});
+
+test('answers are kept only after Save and by pressing it, add up from both addresses, and are deleted with the draft', async () => {
+  const s = setup({ ask });
+  const { d, res } = await withKit(s);
+  const { id } = await res.json();
+  const { owner } = s.notes[0];
+  const [a, b] = asksOf(d.kit).filter((q) => q.from === 'client');
+  const add = (id, answers, save = true) => handle(post('/answers', { save, id, answers }), s.deps);
+  assert.equal((await add(id, { [a.id]: { text: 'first-answer' } }, undefined)).status, 200);
+  for (const save of [false, 'true']) assert.equal((await add(id, { [b.id]: { text: 'not-sent' } }, save)).status, 400);
+  assert.equal((await add('0'.repeat(32), { [a.id]: { text: 'lost' } })).status, 404);
+  assert.equal((await add(owner, { [b.id]: { text: 'second-answer', from: 'firm', ok: true }, other: { text: 'stray' } })).status, 200);
+  const { answers } = await (await read(s, id)).json();
+  assert.deepEqual([answers[a.id].text, answers[b.id]], ['first-answer', { text: 'second-answer', from: 'firm', ok: true }]);
+  assert.ok(!/not-sent|lost|stray/.test(dump(s)));
+  later(s, LINK_DAYS);
+  assert.equal((await add(id, { [a.id]: { text: 'late' } })).status, 404);
+  await handle(post('/forget', { id: owner }), s.deps);
+  assert.ok(!/first-answer|second-answer|zebra/.test(dump(s)));
+});
+
 test('the note to the owner holds an address and a date, not the visitor\'s words', async () => {
   const s = setup({ ask });
   await saved(s, { contact: 'a@b.ro' });
@@ -100,5 +139,6 @@ test('the page says what is kept before the first answer, and saves only from th
   assert.ok(page.indexOf('id="notice"') > 0 && page.indexOf('id="notice"') < page.indexOf('id="answer"'));
   for (const w of ['You are talking to an AI', 'Anthropic', 'never your words', 'only if you say so', '90 days']) assert.ok(page.includes(w), w);
   assert.equal(page.match(/post\('\/save'/g).length, 1);
+  assert.equal(page.match(/post\('\/answers'/g).length, 1);
   assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(page));
 });

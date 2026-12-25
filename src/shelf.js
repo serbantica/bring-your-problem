@@ -1,6 +1,7 @@
 // The drafts visitors chose to save, and only those. Each has two secret addresses: the visitor's,
 // good for LINK_DAYS, and the owner's, good until the draft is deleted after KEEP_DAYS.
 import { LINK_DAYS, KEEP_DAYS } from './config.js';
+import { cleanAnswers } from './discovery.js';
 
 const DAY = 86_400_000;
 
@@ -10,10 +11,10 @@ export class Shelf {
     Object.assign(this, { store, now, id });
   }
 
-  async save({ markdown, contact }) {
+  async save({ markdown, kit, answers, contact }) {
     const [visitor, owner] = [this.id(), this.id()];
     const t = this.now().getTime();
-    await this.store.put(`draft:${owner}`, { markdown, contact, visitor, link_until: t + LINK_DAYS * DAY, delete_on: t + KEEP_DAYS * DAY });
+    await this.store.put(`draft:${owner}`, { markdown, ...(kit ? { kit, answers } : {}), contact, visitor, link_until: t + LINK_DAYS * DAY, delete_on: t + KEEP_DAYS * DAY });
     await this.store.put(`link:${visitor}`, owner);
     return { visitor, owner, link_until: t + LINK_DAYS * DAY, delete_on: t + KEEP_DAYS * DAY };
   }
@@ -31,8 +32,16 @@ export class Shelf {
   async read(id) {
     const f = await this.#find(id);
     if (!f) return null;
-    const { markdown, contact, link_until, delete_on } = f.d;
-    return { markdown, link_until, delete_on, ...(f.isOwner ? { contact } : {}) };
+    const { markdown, kit, answers, contact, link_until, delete_on } = f.d;
+    return { markdown, ...(kit ? { kit, answers } : {}), link_until, delete_on, ...(f.isOwner ? { contact } : {}) };
+  }
+
+  // Either address can add answers. What was not sent stays, so two people can work on it.
+  async answer({ id, answers }) {
+    const f = await this.#find(id);
+    if (!f?.d.kit) return false;
+    await this.store.put(`draft:${f.owner}`, { ...f.d, answers: { ...f.d.answers, ...cleanAnswers(f.d.kit, answers) } });
+    return true;
   }
 
   // Either address can delete it at any time.
