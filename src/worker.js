@@ -11,6 +11,8 @@ import verdictReview from '../prompts/verdict-review.md';
 import draft from '../prompts/draft.md';
 import draftReview from '../prompts/draft-review.md';
 import draftVerify from '../prompts/draft-verify.md';
+import discovery from '../prompts/discovery.md';
+import discoveryReview from '../prompts/discovery-review.md';
 
 // One instance, so the cap is exact even when several visitors write at once.
 export class StoreObject extends DurableObject {
@@ -56,9 +58,9 @@ export default {
     const remote = (part, methods) => Object.fromEntries(methods.map((m) => [m, (a) => stub.run(part, m, a)]));
     return handle(request, {
       origin: env.SITE_ORIGIN,
-      prompts: { assistant, verdictReview, draft, draftReview, draftVerify },
+      prompts: { assistant, verdictReview, draft, draftReview, draftVerify, discovery, discoveryReview },
       ledger: remote('ledger', ['reserve', 'settle', 'takeSaveSlot', 'stats']),
-      shelf: remote('shelf', ['save', 'read', 'forget']),
+      shelf: remote('shelf', ['save', 'read', 'answer', 'forget']),
       sign: await signer(env.SIGNING_KEY),
       notify: (note) => notify(env, note),
       // The address is used only as a counter key in Cloudflare's own memory; it is not stored here.

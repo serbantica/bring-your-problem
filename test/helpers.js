@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { Ledger } from '../src/ledger.js';
 import { Shelf } from '../src/shelf.js';
+import { reply as document } from './fixtures-discovery.js';
 
 export const ORIGIN = 'https://serbantica.github.io';
 const usage = { input_tokens: 800, output_tokens: 300 };
@@ -23,7 +24,7 @@ export const allFine = { checks: Array.from({ length: 40 }, (_, i) => ({ id: i +
 // Answers by the shape that was asked for.
 const byShape = (r) => {
   const p = r.output_config.format.schema.properties;
-  return says(p.question ? { question: 'How many a day?', enough: false } : p.verdict ? verdict : p.checks ? allFine : draft);
+  return says(p.question ? { question: 'How many a day?', enough: false } : p.verdict ? verdict : p.checks ? allFine : p.categories ? document : draft);
 };
 
 export function memory() {
@@ -36,7 +37,7 @@ export function setup({ ask = byShape } = {}) {
   const clock = { now: new Date('2026-12-24T10:00:00Z') };
   const s = { store, clock, notes: [], asked: [] };
   s.deps = {
-    origin: ORIGIN, prompts: { assistant: 'A', verdictReview: 'VR', draft: 'D', draftReview: 'DR', draftVerify: 'DV' },
+    origin: ORIGIN, prompts: { assistant: 'A', verdictReview: 'VR', draft: 'D', draftReview: 'DR', draftVerify: 'DV', discovery: 'DD', discoveryReview: 'DDR' },
     ledger: new Ledger(store, () => clock.now), shelf: new Shelf(store, { now: () => clock.now }),
     sign: async (t) => createHmac('sha256', 'test').update(t).digest('base64'),
     allow: async () => true, notify: async (n) => void s.notes.push(n),

@@ -5,6 +5,11 @@ name: real run
 
 on:
   workflow_dispatch:
+    inputs:
+      only_documents:
+        description: Only write the meeting documents, from the talks already recorded
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,16 +33,20 @@ jobs:
       - name: Record the talks, the verdicts and the demos
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY_DOCUMENTS: ${{ inputs.only_documents }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::error::Add the repository secret ANTHROPIC_API_KEY first (Settings -> Secrets and variables -> Actions)."
             exit 1
           fi
           mkdir -p runs
-          npm run -s record
-          npm run -s judge
-          npm run -s build-demos
-          npm run -s ratings:sample
+          if [ "$ONLY_DOCUMENTS" != "true" ]; then
+            npm run -s record
+            npm run -s judge
+            npm run -s build-demos
+            npm run -s ratings:sample
+          fi
+          npm run -s documents
       - name: Score it (no model call)
         run: |
           npm run -s eval | tee eval.txt

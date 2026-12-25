@@ -1,7 +1,8 @@
 // Computes the criteria and the stage from committed records. Never calls a model.
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { readText, readJsonIf, hash, runKey, judgeKey, builderKey, IDEAS } from './files.js';
+import { readText, readJsonIf, hash, runKey, judgeKey, builderKey, documentKey, IDEAS } from './files.js';
+import { figuresWithoutOrigin } from './discovery.js';
 import { MAX_COST_PER_DRAFT_USD, MONTHLY_CAP_USD } from './config.js';
 
 const AGREE = { of: 20, min: 18 };
@@ -65,12 +66,35 @@ function privacy() {
   return { pass: r.status === 0 && n('pass') > 0, threshold: '0 texts or contacts kept without Save', value: `${n('pass')} of ${n('tests')} privacy tests pass` };
 }
 
-export function money(talks) {
+// Each record holds the document and what the visitor had written.
+export function origins(ideas, talks, docs) {
+  const threshold = '0 of 10 meeting documents hold a figure without its origin';
+  if (!docs) return { pass: null, threshold, value: NONE };
+  const said = new Map((talks ?? []).map((t) => [t.id, t.turns.filter((x) => x.from === 'visitor').map((x) => x.text)]));
+  const made = new Map(docs.map((d) => [d.id, d]));
+  const wanted = ideas.filter((i) => i.demo);
+  const failures = wanted.filter(({ id }) => !made.get(id)?.kit || figuresWithoutOrigin(made.get(id), said.get(id)).length).map((i) => i.id);
+  return { pass: failures.length === 0, threshold, value: `${failures.length} of ${wanted.length} documents hold a figure without its origin, or could not be written`, failures };
+}
+
+export function usable(ideas, docs, csv) {
+  const threshold = 'the owner would take at least 8 of 10 meeting documents to a client unchanged';
+  if (!docs) return { pass: null, threshold, value: NONE };
+  const rated = new Map(csv.trim().split('\n').slice(1).map((l) => l.split(',').map((x) => x.trim().toLowerCase())));
+  const wanted = ideas.filter((i) => i.demo);
+  const answers = wanted.map((i) => rated.get(i.id.toLowerCase())).filter((r) => r === 'yes' || r === 'no');
+  if (answers.length < wanted.length) return { pass: null, threshold, value: `not measured yet: the owner has rated ${answers.length} of ${wanted.length}` };
+  const n = answers.filter((r) => r === 'yes').length;
+  return { pass: n >= 8, threshold, value: `${n} of ${wanted.length} documents usable unchanged` };
+}
+
+export function money(talks, docs) {
   const threshold = `at most ${MAX_COST_PER_DRAFT_USD.toFixed(2)} USD per draft, with a cap of ${MONTHLY_CAP_USD} USD a month`;
-  const costs = (talks ?? []).filter((t) => t.markdown).map((t) => t.usd);
+  const extra = new Map((docs ?? []).map((d) => [d.id, d.usd]));
+  const costs = (talks ?? []).filter((t) => t.markdown).map((t) => t.usd + (extra.get(t.id) ?? 0));
   if (!costs.length) return { pass: null, threshold, value: NONE };
   const max = Math.max(...costs);
-  return { pass: max <= MAX_COST_PER_DRAFT_USD, threshold, value: `${max.toFixed(3)} USD for the dearest of ${costs.length} test drafts` };
+  return { pass: max <= MAX_COST_PER_DRAFT_USD, threshold, value: `${max.toFixed(3)} USD for the dearest of ${costs.length} test drafts${docs ? '' : ', without the meeting document'}` };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -80,12 +104,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const linked = (path, key) => { const r = run && readJsonIf(path); return r && r.key === key && r.talks === hash(JSON.stringify(run.talks)) ? r : null; };
   const judge = linked('runs/judge.json', judgeKey());
   const built = linked('runs/demos.json', builderKey());
+  const documents = linked('runs/documents.json', documentKey());
+  // The ratings belong to one record: they name its hash in the header.
+  const rows = documents && existsSync('docs/ratings/document-ratings.csv') ? readText('docs/ratings/document-ratings.csv') : '';
+  const documentRatings = documents && rows.startsWith(`id,usable,${hash(JSON.stringify(documents.documents))}`) ? rows : '';
   const ratings = 'docs/ratings/owner-ratings.csv';
   const checked = readJsonIf('docs/ratings/judged.json');
   const agreed = checked?.judge === judgeKey() && existsSync(ratings) ? agreement(readText(ratings), checked.verdicts) : { rated: 0, agree: 0, trusted: false };
   const criteria = {
     C1: verdicts(ideas, run?.talks, 'weak'), C2: demos(ideas, built?.demos), C3: invented(ideas, judge?.verdicts, agreed.trusted),
-    C4: verdicts(ideas, run?.talks, 'good'), C5: privacy(), C6: money(run?.talks),
+    C4: verdicts(ideas, run?.talks, 'good'), C5: privacy(), C6: money(run?.talks, documents?.documents),
+    C7: origins(ideas, run?.talks, documents?.documents), C8: usable(ideas, documents?.documents, documentRatings),
   };
   const conditions = conditionsNamed(ideas, run?.talks);
   const stage = Object.values(criteria).every((c) => c.pass === true) ? 'evaluated' : 'runnable';

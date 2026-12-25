@@ -5,7 +5,7 @@ thread: "human-ai"
 sector: "Product development"
 solution:
   need: "Is it worth building with AI?"
-  does: "It asks a few questions, tells you honestly whether to build, and gives you a draft a demo can be built from."
+  does: "It asks a few questions, tells you honestly whether to build, and gives you a document for the first meeting and a draft a demo can be built from."
   agents: "One LLM agent that asks, judges and writes, and a second look with a script that checks what it says"
 declared_stage: concept
 repo: "https://github.com/serbantica/bring-your-problem"
@@ -28,17 +28,18 @@ But who is it for? What would "it works" mean? When should you stop? If you buil
 
 ## What we propose
 
-You answer a few questions and get two clear answers, with the reason: is the problem worth solving now, and does it need AI at all. If you want to go on, you get a draft detailed enough to build a demo from. Chatbots already write plans. What we add is a **validation layer** that checks the verdict and the draft before you see them.
+You answer a few questions and get two clear answers, with the reason: is the problem worth solving now, and does it need AI at all. If you want to go on, you get a document for the first meeting with your client or users, and a brief detailed enough to build a demo from. Chatbots already write plans. What we add is a **validation layer** that checks the verdict, the brief and the document before you see them.
 
 1. **An AI agent asks** up to five questions and gives the verdict. You can stop there.
-2. **It writes the draft** after up to seven more. The draft holds your own success criteria, so you can check your demo against them.
-3. **The validation layer checks both**, because an assistant that wants to please approves any idea and fills the gaps with nice sentences. What you did not say stays marked "not known yet".
+2. **It writes the brief** after up to seven more. The brief holds your own success criteria, so you can check your demo against them.
+3. **It writes the meeting document.** Nobody has all the answers at the start. You add them over time, and each one shows where it comes from (the conversation, the client, your own experience or a public source) and whether somebody checked it. Then you build it yourself with a ready prompt for a coding agent, or go on with me.
+4. **The validation layer checks all of them**, because an assistant that wants to please approves any idea and fills the gaps with nice sentences. What you did not say stays marked "not known yet".
 
-Six criteria are designed to show whether this works: two measure the service (C2, C6), and four measure the validation layer (C1, C3, C4, C5).
+Eight criteria are designed to show whether this works: three measure the service (C2, C6, C8), and five measure the validation layer (C1, C3, C4, C5, C7).
 
 ## Where it stands
 
-Open to visitors since 24 December 2026, at https://serbantica.github.io/bring-your-problem/. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from, and at least 8 are needed, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet.
+Open to visitors since 24 December 2026, at https://serbantica.github.io/bring-your-problem/. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from, and at least 8 are needed, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet. The meeting document is new and has not been measured yet.
 
 ## P — Problem: benefit and beneficiary
 
@@ -48,7 +49,7 @@ Settled with the owner on 2026-12-22, and widened on 2026-12-24: first to someon
 
 **The product**
 
-- **Who uses it, and in what situation:** Most often, someone in a company whose existing software has to be improved, whether they build it or run their business on it. Also someone with a concrete problem at work, with or without an idea for using AI, who does not know where to start. Someone who is already building and wants to know whether to go on. Or a senior specialist who only wants to see how the method works, and needs a ready-made example.
+- **Who uses it, and in what situation:** Most often, someone in a company whose existing software has to be improved, whether they build it or run their business on it. Also someone with a concrete problem at work, with or without an idea for using AI, who does not know where to start. Someone who is already building and wants to know whether to go on. Or a senior specialist who only wants to see how the method works, and needs a ready-made example. Also someone who prepares a project for a client, and needs to know what to ask at the first meeting (added on 2026-12-25).
 - **What they do today without it, and what hurts:** Most ask an ordinary chatbot and quickly get a demo that looks good. Nobody asked who it is for, what "it works" means, or when to stop. The specialist reads the cases and sees results, not how they came about.
 - **Who decides to adopt it, or pays:** On this site, the owner, because visitors arrive with their problem described. At a client, whoever receives many AI ideas and has to choose, and can compare drafts made by one method.
 - **What would make them abandon it after a month:** Too many questions before anything useful, or drafts that all look alike because the assistant filled the gaps with nice sentences.
@@ -85,9 +86,12 @@ Negotiated one at a time with the owner. The tests run while the assistant is bu
 | C5 | Nothing the visitor writes is kept unless they press Save | Risk: visitor's data | 0 texts or contacts kept without Save (agreed 2026-12-24) | Automated tests | The notice before the first question. Download saves nothing on the server, and a saved draft can be deleted at once |
 | C6 | Cost of a finished draft | Risk: abandoned after a month | at most 0.25 USD per draft (proposed), with a separate hard cap of 5 USD a month (agreed 2026-12-24) | Cost of the test runs | Monthly cost on the live page |
 
+| C7 | The meeting document holds no figure without its origin | Risk: numbers that sound sure and come from nowhere | 0 of 10 test documents (agreed 2026-12-24) | A script compares each figure with what the visitor wrote. Any other figure has to carry the mark "to check". Figures written as words are not caught | "To check" next to the figure, and the source next to each answer |
+| C8 | The meeting document can be used as it is | A draft to start on the next day | at least 8 of 10 test documents (agreed 2026-12-25) | The owner reads each one and says whether he would take it to a client unchanged. All ten are about software that exists | The visitor can change every answer |
+
 **Automated judges.** C1 and C4 are compared with the known answer by a script. For C3, an LLM judge compares the draft with what the visitor wrote. It counts only after it agrees with the owner on at least 18 of 20 drafts, which the owner rates without seeing its verdict (proposed). Six of the 20 are bad on purpose. Before the first run the owner judged 24 ideas of the first set without seeing the known answers, because the same author writes the ideas and the instructions.
 
-**What is kept** (agreed 2026-12-24). Always: the type of problem, the field, the verdict and how far the conversation went, as counts, never the visitor's words. The draft only if the visitor presses Save, and it is deleted after 90 days. The visitor reads this before the first question.
+**What is kept** (agreed 2026-12-24). Always: the type of problem, the field, the verdict and how far the conversation went, as counts, never the visitor's words. The brief, the meeting document and its answers only if the visitor presses Save, and they are deleted after 90 days. Answers added later from the secret link are kept only when the visitor presses Save again. The visitor reads this before the first question.
 
 **Criteria change log:** [docs/criteria-log.md](docs/criteria-log.md)
 
@@ -104,16 +108,21 @@ flowchart LR
   G1 --> V
   V -->|wants the draft| W[About 7 more questions, then the draft]
   W --> G2[Validation layer: said by the visitor, suggested, or not known yet?]
-  G2 --> V
-  V -->|Download| F[File, nothing kept]
+  G2 --> M[Meeting document: fixed skeleton, questions for this problem]
+  M --> G3[Validation layer: any figure without its origin?]
+  G3 --> V
+  V -->|adds answers over time, each with its source| M
+  V -->|Download or print| F[File, nothing kept]
   V -->|Save and share| P[Kept 90 days on the server, secret link for 30]
   classDef replaceable stroke-dasharray: 5 5
-  class Q,W,P replaceable
+  class Q,W,M,P replaceable
 ```
 
 The owner gets a note with a secret link in a private repository, without any of the visitor's words. The draft itself stays on the server, where it can be deleted on time.
 
 The draft has: the condition, if there is one; the problem and who has it; what is proposed, and what the AI does and does not do; the steps, and where a person decides; the data needed, with made-up sample rows; the visitor's own success criteria; what the demo shows, screen by screen; what is not known yet.
+
+The meeting document has two parts. The first is the form to fill in with the client: how it works today, the kinds of case to tell apart (such as items that run out, items that lie unsold, wrong stock figures), the data, the result they need, when it is good enough, and everything the brief does not know. The second is the project as it looks now: how it would work, what the demo does not show, how to find out that it works, and what is needed in practice. A script writes the skeleton and the AI fills in only what depends on the problem. [An example](docs/sample-document.md), written by hand to show the form.
 
 The entry is a button in the Concierge chat, "Try it on your problem". The same button comes at the end of every other case, once the assistant works.
 
@@ -138,7 +147,7 @@ The entry is a button in the Concierge chat, "Try it on your problem". The same 
 
 ## R — Result
 
-The stage and the criteria below the title are computed by CI from this repository. Until a real run of the current version is recorded, C1, C2, C3, C4 and C6 read "not measured yet". **All real runs:** [docs/runs-log.md](docs/runs-log.md)
+The stage and the criteria below the title are computed by CI from this repository. Until a real run of the current version is recorded, C1, C2, C3, C4, C6, C7 and C8 read "not measured yet". **All real runs:** [docs/runs-log.md](docs/runs-log.md)
 
 What the result will not show, even when everything passes:
 
@@ -159,6 +168,8 @@ npm run eval   # computes criteria and stage from committed records, never calls
 | `prompts/` | The assistant's instructions, the second looks, and under `test/` the simulated visitor, the judge and the demo builder |
 | `src/engine.js` | One step of the conversation, the same for visitors and for tests |
 | `src/check.js` | The script that takes the visitor's name off a statement they did not make |
+| `src/discovery.js` | The meeting document: its fixed skeleton, its request and its checks |
+| `page/document.js` | The document as a file, and the prompt for a coding agent |
 | `src/handler.js` | Every rule of the server, testable without Cloudflare |
 | `src/ledger.js` | Spend and counts; it accepts no text |
 | `src/shelf.js` | Saved drafts, their two addresses and their deletion |
@@ -167,10 +178,12 @@ npm run eval   # computes criteria and stage from committed records, never calls
 
 **How "said" is checked.** Each line of the draft that claims to come from the visitor must carry a quote. The script looks for the quote, and for every number in the line, in what the visitor wrote. If either is missing, the line is marked as suggested. Then a third look by the model reads every text of the draft next to the visitor's messages. A line that claims more than the visitor said is replaced by their own words, or cut back.
 
+**How the origin of a figure is checked.** The script looks for each figure of the meeting document in what the visitor wrote. If it is not there, the text gets the mark "to check". Counts used to ask for a limit, such as "out of 10", are allowed. A fact listed as known must carry the visitor's words, or it is dropped.
+
 **How the cap holds.** The server reserves the worst possible cost before each call and returns the unused part after it.
 
 **Going live** (each step is started by hand)
 
 1. Secrets: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `ANTHROPIC_API_KEY`, `INBOX_TOKEN`.
-2. Workflow "real run" records the test talks on a new branch.
+2. Workflow "real run" records the test talks on a new branch. With "only documents" it writes just the meeting documents, from the talks already recorded.
 3. Workflow "deploy the server", then the variable `PLAY_API` with the server's address, then workflow "page".

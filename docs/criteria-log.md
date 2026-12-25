@@ -15,3 +15,7 @@
 | 2026-12-24 | C1 | A missing condition no longer counts against C1. How often it was named is shown | Set during the build, told to the owner |
 | 2026-12-24 | C2 | A step that the draft skips for a sample row counts as done when the page skips it and says so | Set after run 1, by the assistant |
 | 2026-12-24 | C1-C4 | A talk that breaks down counts as a failure | Set during the build, stricter reading |
+| 2026-12-24 | C7 | Agreed: 0 of 10 test documents hold a figure without its origin (said by the visitor, calculated with the formula shown, or marked "to check") | Owner |
+| 2026-12-25 | C8 | Agreed: the owner would take at least 8 of 10 test documents to a client unchanged, at least half of them about software that exists | Proposed by the assistant, accepted by the owner with the plan |
+| 2026-12-25 | C7, C8 | The ten documents are written from the ten recorded test drafts of C2, all about software that exists | Set during the build |
+| 2026-12-25 | C6 | The cost of the meeting document is added to the cost of the draft, once it is recorded. The limit did not change | Set during the build |

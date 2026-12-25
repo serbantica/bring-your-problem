@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let's play with your problem</title>
-<meta name="description" content="Tell me what goes wrong today. You leave with a draft a demo can be built from, or with a good reason not to build.">
+<meta name="description" content="Tell me what goes wrong today. You leave with a document for the first meeting and a brief a demo can be built from, or with a good reason not to build.">
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--fg:#1e1f24;--body:#3a3d46;--muted:#6b6f7d;--bg:#fff;--soft:#f6f6fa;--line:#e8e8f0;--accent:#4f46e5;--accent-soft:#eef0ff;--ai:#1384c2;--pass:#166534;--pass-soft:#e8f7ee;--warn:#9a3412;--warn-soft:#fff6ed;--radius:14px;color-scheme:light}
@@ -52,6 +52,20 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
 .pill{flex:none;align-self:flex-start;font-size:.8rem;padding:.1rem .6rem;border-radius:999px;background:var(--soft);color:var(--muted)}
 .pill.pass{background:var(--pass-soft);color:var(--pass)}
 .pill.fail{background:var(--warn-soft);color:var(--warn)}
+#kit h1{margin-top:1rem}#kit h2{border-top:2px solid var(--line);padding-top:1.5rem}#kit h3{margin:1.75rem 0 .4rem;font-size:1.08rem}#kit h4{margin:1.4rem 0 .3rem;font-size:1rem;color:var(--accent)}
+#kit>p{margin:.4rem 0}
+.item{border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;margin:.55rem 0}
+.item.star{border-left:4px solid var(--accent)}
+.item label,.item .ask{display:block;margin:0 0 .35rem;font-weight:600;font-size:.95rem}
+.item textarea{display:block;padding:.45rem .6rem;min-height:2.75rem;field-sizing:content;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.three label{font-weight:400;font-size:.85rem;color:var(--muted);margin:0}
+.origin{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;margin-top:.45rem;font-size:.88rem;color:var(--muted)}
+.origin label{display:inline-flex;gap:.4rem;align-items:center;margin:0;font-weight:400;font-size:.88rem;min-height:2.25rem}
+.origin select{font:inherit;padding:.25rem .4rem;border:1px solid #c9c9d6;border-radius:8px;background:#fff;color:var(--fg);max-width:14rem}
+.origin input{width:1.15rem;height:1.15rem}
+summary{cursor:pointer;color:var(--accent);min-height:2.75rem;align-content:center}
+@media(max-width:34rem){.three{grid-template-columns:1fr}}
+@media print{body{max-width:none;padding:0;font-size:10.5pt}.back,.host,#play,.row,.card,#hint,#count,#status,#kept,section[aria-labelledby=board-title]{display:none!important}.item{break-inside:avoid;margin:.3rem 0;padding:.4rem .6rem}.item textarea{border:0;border-bottom:1px solid #999;border-radius:0;min-height:1.6rem;resize:none}.origin{margin-top:.2rem}#kit h2,#kit h3,#kit h4{break-after:avoid}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -60,11 +74,11 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
 <main>
 <header class="host">
   <img src="https://serbantica.github.io/assets/aim-robot.png" alt="" width="64" height="79">
-  <div><h1>Let's play with your problem</h1><p>Tell me what goes wrong today. You leave with a draft a demo can be built from, or with a good reason not to build.</p></div>
+  <div><h1>Let's play with your problem</h1><p>Tell me what goes wrong today. You leave with a document for the first meeting and a brief a demo can be built from, or with a good reason not to build.</p></div>
 </header>
 
 <section id="play">
-<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. I keep the type of problem, the verdict and how far we got, never your words. Your draft is saved only if you say so, and deleted after 90 days. Please leave out names and secrets. Cloudflare counts visits to this page, without cookies.</p>
+<p class="notice" id="notice"><strong>You are talking to an AI, not to Serban.</strong> What you write goes to Anthropic, whose model answers it. I keep the type of problem, the verdict and how far we got, never your words. Your document and its answers are saved only if you say so, and deleted after 90 days. Please leave out names and secrets. Cloudflare counts visits to this page, without cookies.</p>
 <ol id="talk" aria-live="polite" aria-label="Conversation"></ol>
 <div class="row" id="choice" hidden>
   <button class="main" type="button" id="more">Write the draft with me</button>
@@ -73,25 +87,36 @@ label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .3rem}
 <form id="ask">
   <label for="answer" id="prompt">What does your program get wrong, or what problem or idea do you have?</label>
   <textarea id="answer" rows="3" maxlength="1500" required></textarea>
-  <div class="row"><button class="main" type="submit">Send</button><button type="button" id="skip" hidden>I don't know</button></div>
+  <div class="row"><button class="main" type="submit">Send</button><button type="button" id="skip" hidden>I don't know yet</button></div>
 </form>
 <p class="muted" id="left"></p>
 </section>
 <p class="status" id="status" role="status"></p>
 
-<section id="result" hidden aria-label="Your draft">
-  <div id="paper"></div>
-  <div class="row"><button class="main" type="button" id="download">Download</button><button type="button" id="copy">Copy</button><button type="button" id="forget" hidden>Delete it now</button></div>
-  <p class="muted" id="kept"></p>
+<section id="doc" hidden aria-label="Your document">
+  <p class="muted" id="hint">Fill in what you know now and add the rest over time: from your client, from your own experience, or from a source you then check. Each answer keeps where it comes from.</p>
+  <p id="count" class="muted" aria-live="polite"></p>
+  <p class="row"><button type="button" data-to="build">Build it yourself</button><button type="button" data-to="keep">Continue with Serban</button></p>
+  <div id="kit"></div>
+  <div class="row"><button class="main" type="button" id="keepAnswers" hidden>Save my answers</button><button type="button" id="print">Print</button><button type="button" id="download">Download</button><button type="button" id="forget" hidden>Delete it now</button></div>
+  <p class="status" id="kept" role="status"></p>
+</section>
+<p class="row" id="again" hidden><button type="button" id="retry">Write the meeting document again</button></p>
+
+<section class="card" id="build" hidden aria-labelledby="build-title">
+  <h2 id="build-title">Build it yourself</h2>
+  <p>Give this prompt to a coding agent. It holds the technical brief, the answers you filled in above, and how to build and check the demo. Copy it again when you have more answers.</p>
+  <div class="row"><button class="main" type="button" id="copy">Copy the prompt</button><button type="button" id="downloadPrompt">Download the prompt</button></div>
+  <details><summary>Read the technical brief</summary><div id="paper"></div></details>
 </section>
 
 <section class="card" id="keep" hidden aria-labelledby="keep-title">
-  <h2 id="keep-title">Save it and share it with Serban?</h2>
-  <p class="muted">He can then read the draft above, not the conversation. You get a secret address to it, good for 30 days. It is deleted after 90 days, or sooner if you press Delete.</p>
+  <h2 id="keep-title">Continue with Serban</h2>
+  <p class="muted">Saving gives you a secret address, good for 30 days, where you can go on filling in the document. Serban gets one too: he can read and complete the document, its answers and the brief, not the conversation. Everything is deleted after 90 days, or sooner if you press Delete.</p>
   <form id="save">
     <label for="contact">How can he reach you? (optional)</label>
     <input id="contact" maxlength="200" autocomplete="email" placeholder="Email or LinkedIn">
-    <div class="row"><button class="main" type="submit">Save</button></div>
+    <div class="row"><button class="main" type="submit">Save and share</button></div>
   </form>
   <p class="status" id="saved" role="status"></p>
 </section>
@@ -109,7 +134,7 @@ const API='__PLAY_API__';
 const open=/^https:\/\//.test(API)||/^http:\/\/localhost/.test(API);
 const $=id=>document.getElementById(id);
 const turns=[];
-let draft=null,id=null;
+let draft=null,id=null,kit=null,answers={},sigs={},lib=null,dirty=false;const changed=new Set();
 const post=(path,body)=>fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const say=(kind,text)=>{const li=el('li',text,kind);$('talk').append(li);return li};
@@ -141,7 +166,56 @@ function paper(md){
     }else{const tag=k==='-'?'ul':'ol';if(list?.localName!==tag){list=el(tag);out.append(list)}list.append(inline(el('li'),t))}
   }
 }
-function show(md){draft=md;paper(md);$('result').hidden=false}
+function show(md){draft=md;paper(md);$('build').hidden=false}
+
+// The document: headings and lists as written, and a place for each answer.
+function origin(a,w){
+  const box=el('div','','origin'),from=el('label',w.from),sel=el('select'),ok=el('label'),tick=el('input');
+  for(const s of lib.SOURCES){const o=el('option',w[s]);o.value=s;sel.append(o)}
+  sel.value=answers[a.id]?.from??a.from;tick.type='checkbox';tick.checked=answers[a.id]?.ok===true;
+  const set=()=>{answers[a.id]={text:answers[a.id]?.text??'',from:sel.value,ok:tick.checked};touch(a.id)};
+  sel.addEventListener('change',set);tick.addEventListener('change',set);
+  from.append(sel);ok.append(tick,w.checked);box.append(from,ok);return box;
+}
+function field(cell,a){
+  const t=el('textarea');t.rows=1;t.maxLength=1000;t.value=answers[cell]?.text??'';
+  t.addEventListener('input',()=>{answers[cell]={...(cell===a.id?{from:a.from}:{}),ok:false,...answers[cell],text:t.value};touch(cell)});
+  return t;
+}
+function touch(cell){changed.add(cell);dirty=true;count()}
+function count(){
+  const all=lib.asksOf(kit).filter(a=>a.star),done=all.filter(a=>a.cells.some(c=>answers[c]?.text?.trim())).length;
+  $('count').textContent=`★ ${done} of ${all.length} key questions have an answer.`;
+}
+// Without a meeting document there is only the brief to delete.
+function bare(){$('hint').hidden=$('print').hidden=$('download').hidden=true;for(const b of document.querySelectorAll('[data-to]'))b.hidden=true;$('doc').hidden=false}
+function showKit(){
+  $('hint').hidden=$('print').hidden=$('download').hidden=false;
+  const out=$('kit'),w=lib.wordsFor(kit.language);out.replaceChildren();out.lang=kit.language;
+  for(const b of kit.blocks){
+    if(/^h\d$/.test(b.t)||b.t==='p')out.append(el(b.t,b.text));
+    else if(b.t==='ul'||b.t==='ol'){const l=el(b.t);for(const i of b.items)l.append(el('li',i));out.append(l)}
+    else if(b.t==='table'){const box=el('div','','scroll'),t=el('table');for(const [n,r] of [b.head,...b.rows].entries()){const tr=el('tr');for(const c of r)tr.append(el(n?'td':'th',c));t.append(tr)}box.append(t);out.append(box)}
+    else for(const a of b.asks){
+      const item=el('div','','item'+(a.star?' star':'')),q=(a.star?'★ ':'')+a.q;
+      if(b.t==='asks'){const l=el('label',q),f=field(a.id,a);f.id='f-'+a.id;l.htmlFor=f.id;item.append(l,f)}
+      else{const g=el('div','','three');item.append(el('span',q,'ask'));w.cols.forEach((c,i)=>{const l=el('label',c);l.append(field(`${a.id}.${i}`,a));g.append(l)});item.append(g)}
+      item.append(origin(a,w));out.append(item);
+    }
+  }
+  $('doc').hidden=false;document.querySelector('[data-to=keep]').hidden=$('keep').hidden;count();
+}
+async function writeKit(){
+  $('again').hidden=true;$('status').textContent='The technical brief is ready. Now I am writing the document for your first meeting. This takes about a minute…';
+  try{
+    const res=await post('/discovery',{turns,markdown:draft,sig:sigs.draft});
+    if(!res.ok)throw 0;const r=await res.json();
+    if(r.closed){$('status').textContent='The brief is ready, but my budget for this month is used up, so there is no meeting document.';return}
+    kit=r.kit;answers=r.answers;sigs.kit=r.sig;showKit();$('status').textContent='';$('doc').scrollIntoView();
+  }catch{$('status').textContent='The brief is below. The meeting document did not come through.';$('again').hidden=false}
+}
+const file=(name,text)=>{const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const prompt=()=>lib.codingPrompt(draft,kit,answers);
 
 async function send(text){
   text=text.trim();if(!text)return;
@@ -154,17 +228,18 @@ async function send(text){
     if(!res.ok)throw new Error('I lost my thread there. Please send that again.');
     const r=await res.json();
     if(r.closed){w.remove();$('ask').hidden=true;$('left').textContent='';$('status').textContent='I have used up my budget for this month. Concierge can still take a message for Serban: https://serbantica.github.io/concierge/';return}
-    turns.push({text});$('answer').value='';
+    $('answer').value='';
+    if(r.kind!=='draft')turns.push({text});
     if(r.kind==='draft'){
-      w.className='a';w.textContent='Here is your draft.';$('ask').hidden=true;$('left').textContent='';
-      show(r.markdown);$('keep').hidden=false;$('keep').dataset.sig=r.sig;$('result').scrollIntoView();return;
+      w.className='a';w.textContent='Thank you, that is enough to begin with. The answers you do not have yet can be added later.';$('ask').hidden=true;$('left').textContent='';
+      sigs.draft=r.sig;turns.push({text});show(r.markdown);$('keep').hidden=false;await writeKit();return;
     }
     turns.push({kind:r.kind,text:r.text,sig:r.sig});
     w.className='a';w.textContent=r.text;
     if(r.kind==='verdict'){
       w.className='a verdict';w.prepend(el('strong',TITLES[r.verdict]+(r.verdict==='early'&&r.tool==='ai'?'':'. '+TOOLS[r.tool]+'.')));
-      $('ask').hidden=true;$('choice').hidden=false;$('more').textContent=/^(go|conditional)$/.test(r.verdict)?'Write the draft with me':'Write the draft anyway';
-      $('left').textContent='The draft takes up to seven more questions.';
+      $('ask').hidden=true;$('choice').hidden=false;$('more').textContent=/^(go|conditional)$/.test(r.verdict)?'Prepare the project with me':'Prepare the project anyway';
+      $('left').textContent='Up to seven more questions. Tell me what you know now: the rest is added later, from your client, from your own experience or from a source you check.';
     }else{
       $('ask').hidden=false;$('skip').hidden=false;$('prompt').textContent='Your answer';$('answer').rows=2;
       $('left').textContent=r.left?`At most ${r.left} more ${r.left===1?'question':'questions'} after this one.`:'This is the last question.';
@@ -179,35 +254,52 @@ $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.i
 $('skip').addEventListener('click',()=>send("I don't know."));
 $('more').addEventListener('click',()=>send(LAST));
 $('enough').addEventListener('click',()=>{$('choice').hidden=true;$('left').textContent='Good. Nothing you wrote was kept. If you want Serban to know about it, Concierge can take a message.'});
-$('download').addEventListener('click',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([draft],{type:'text/markdown'}));a.download='draft.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy'}});
-$('save').addEventListener('submit',async e=>{
-  e.preventDefault();const b=$('save').querySelector('button');b.disabled=true;$('saved').textContent='Saving…';
+$('download').addEventListener('click',()=>file('first-meeting.md',lib.toMarkdown(kit,answers)));
+$('downloadPrompt').addEventListener('click',()=>file('prompt.md',prompt()));
+for(const b of document.querySelectorAll('[data-to]'))b.addEventListener('click',()=>$(b.dataset.to).scrollIntoView());
+$('print').addEventListener('click',()=>print());
+$('retry').addEventListener('click',writeKit);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(prompt());$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy'}setTimeout(()=>{$('copy').textContent='Copy the prompt'},2500)});
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+$('keepAnswers').addEventListener('click',async()=>{
+  const sent=[...changed],b=$('keepAnswers');b.disabled=true;changed.clear();$('kept').textContent='Saving…';
   try{
-    const res=await post('/save',{save:true,markdown:draft,sig:$('keep').dataset.sig,contact:$('contact').value});
+    const res=await post('/answers',{save:true,id,answers:Object.fromEntries(sent.map(c=>[c,answers[c]]))});
+    if(!res.ok)throw 0;dirty=changed.size>0;$('kept').textContent=dirty?'Saved, except what you changed since.':'Saved.';
+  }catch{for(const c of sent)changed.add(c);$('kept').textContent='That did not go through. Your answers are still on this page: download them to be safe.'}
+  b.disabled=false;
+});
+$('save').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('save').querySelector('button');b.disabled=true;changed.clear();$('saved').textContent='Saving…';
+  try{
+    const res=await post('/save',{save:true,markdown:draft,sig:sigs.draft,...(kit?{kit,kitSig:sigs.kit,answers}:{}),contact:$('contact').value});
     if(!res.ok)throw 0;
-    const r=await res.json();id=r.id;$('save').hidden=true;$('forget').hidden=false;
+    const r=await res.json();id=r.id;dirty=changed.size>0;$('save').hidden=true;$('again').hidden=true;$('forget').hidden=false;if(kit)$('keepAnswers').hidden=false;else bare();
     const link=location.origin+location.pathname+'#'+id,a=el('a',link);a.href=link;
     $('saved').replaceChildren('Saved. Your secret address, good until '+day(r.link_until)+': ',a);
     $('kept').textContent='Deleted on '+day(r.delete_on)+'.';
-  }catch{b.disabled=false;$('saved').textContent='That did not go through. You can still download the draft.'}
+  }catch{b.disabled=false;$('saved').textContent='That did not go through. You can still download everything.'}
 });
 $('forget').addEventListener('click',async()=>{
   $('forget').disabled=true;
-  try{const res=await post('/forget',{id});if(!res.ok&&res.status!==404)throw 0;$('forget').hidden=true;$('kept').textContent='Deleted. This page still shows it until you close it.';$('keep').hidden=true;history.replaceState(null,'',location.pathname)}
+  try{const res=await post('/forget',{id});if(!res.ok&&res.status!==404)throw 0;$('forget').hidden=true;$('kept').textContent='Deleted. This page still shows it until you close it.';$('keep').hidden=$('keepAnswers').hidden=true;dirty=false;history.replaceState(null,'',location.pathname)}
   catch{$('forget').disabled=false;$('kept').textContent='I could not delete it. Please try again.'}
 });
 
+import('./document.js').then(m=>{lib=m;
 const wanted=location.hash.slice(1);
 if(!open){$('play').querySelectorAll('form').forEach(f=>f.hidden=true);$('status').textContent='I am not on duty yet.'}
 else if(/^[0-9a-f]{32}$/.test(wanted)){
-  $('play').hidden=true;id=wanted;$('status').textContent='Fetching the draft…';
+  $('play').hidden=true;id=wanted;$('status').textContent='Fetching the document…';
   post('/draft',{id}).then(async res=>{
-    if(!res.ok)throw 0;const d=await res.json();$('status').textContent='';show(d.markdown);$('forget').hidden=false;
+    if(!res.ok)throw 0;const d=await res.json();$('status').textContent='';show(d.markdown);
+    if(d.kit){kit=d.kit;answers=d.answers;showKit();$('keepAnswers').hidden=false}else bare();
+    $('forget').hidden=false;
     $('kept').textContent='Deleted on '+day(d.delete_on)+'.'+(d.contact?' Contact: '+d.contact:'');
-  }).catch(()=>{$('status').textContent='There is no draft at this address. It may have expired or been deleted.'});
+  }).catch(()=>{$('status').textContent='There is no document at this address. It may have expired or been deleted.'});
 }
-const NAMES={C1:'Does not approve an idea that should not be built',C2:'A demo can be built from the draft alone',C3:'Puts no words in your mouth',C4:'Does not turn away a good idea',C5:'Keeps nothing you write unless you press Save',C6:'Costs little enough to stay open'};
+}).catch(()=>{$('status').textContent='This page did not load completely. Please reload it.'});
+const NAMES={C1:'Does not approve an idea that should not be built',C2:'A demo can be built from the draft alone',C3:'Puts no words in your mouth',C4:'Does not turn away a good idea',C5:'Keeps nothing you write unless you press Save',C6:'Costs little enough to stay open',C7:'Gives no figure in the meeting document without its origin',C8:'Writes meeting documents that Serban would use as they are'};
 fetch('data.json').then(r=>r.json()).then(d=>{
   for(const [c,name] of Object.entries(NAMES)){
     const x=d.criteria?.[c]??{},li=el('li'),left=el('span',name);
