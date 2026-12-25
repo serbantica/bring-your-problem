@@ -6,7 +6,7 @@ import { commitments, unsupported } from './check.js';
 import { costUsd, worstCaseUsd } from './cost.js';
 import { SOURCES, asksOf } from '../page/document.js';
 
-export const MAX_TOKENS = 9000;
+export const MAX_TOKENS = 16_000; // at 9,000, two of five Romanian documents were cut off
 export const MAX_STARS = 12; // of which FIXED_STARS are always there
 const FIXED_STARS = 2;
 export const MAX_ANSWER = 1000;
@@ -51,11 +51,15 @@ function* claims(d) {
 const COUNTS = ['10', '20', '50', '100'];
 const strange = (text, said) => { const known = new Set(said.flatMap(numbers)); return numbers(text).filter((n) => !known.has(n)); };
 
+// "I do not know" is not a fact: it belongs under "still to clarify".
+const NOT_A_FACT = /\b(I|we) (don['’]t|do not) (know|have)\b|\bnot (yet )?known\b|(?<!\p{L})nu (știu|știm|se știe|am idee)(?!\p{L})/iu;
+const isFact = (k, said) => !NOT_A_FACT.test(`${k.quote} ${k.text}`) && !unsupported({ ...k, basis: 'said' }, said);
+
 export function checkDiscovery(d, said) {
   const p = [];
   for (const a of d.limits) for (const n of strange(a.q, said).filter((x) => !COUNTS.includes(x))) p.push(`"${a.q}": the figure ${n} is not in what the visitor wrote`);
   for (const [o, k] of claims(d)) for (const n of strange(o[k], said)) p.push(`"${o[k]}": the figure ${n} is not in what the visitor wrote`);
-  for (const k of d.known) { const why = unsupported({ ...k, basis: 'said' }, said); if (why) p.push(`known "${k.text}": ${why}`); }
+  for (const k of d.known) { const why = unsupported({ ...k, basis: 'said' }, said); if (why) p.push(`known "${k.text}": ${why}`); else if (!isFact(k, said)) p.push(`known "${k.text}": something the visitor does not know is not a fact`); }
   if (d.categories.length < 2 || d.categories.length > 4) p.push(`categories: ${d.categories.length}, not two to four`);
   for (const c of d.categories) if (c.asks.length < 3) p.push(`category "${c.name}": fewer than three questions`);
   for (const k of ['today', 'inputs', 'result', 'limits']) if (d[k].length < 2) p.push(`${k}: fewer than two questions`);
@@ -103,7 +107,7 @@ export function finalDiscovery(reply, { said, brief }) {
   let marked = 0;
   for (const [o, k] of claims(d)) if (strange(o[k], said).length) { o[k] = `${o[k].trim()} (${w.check})`; marked += 1; }
   for (const a of d.limits) if (strange(a.q, said).some((x) => !COUNTS.includes(x))) { a.q = `${a.q.trim()} (${w.check})`; marked += 1; }
-  const known = d.known.filter((k) => !unsupported({ ...k, basis: 'said' }, said));
+  const known = d.known.filter((k) => isFact(k, said));
   const id = (p) => (a, i) => ({ id: `${p}${i + 1}`, q: a.q, from: a.from, star: a.star });
   const fixed = (key, extra = {}) => ({ q: w[key], from: 'client', star: false, ...extra });
   let left = MAX_STARS - FIXED_STARS;
@@ -122,7 +126,7 @@ export function finalDiscovery(reply, { said, brief }) {
     { t: 'grid', about: w.other, note: '', asks: w.otherAsks.map((q) => ({ q, from: 'client', star: false })).map(id('o')) },
     h(3, w.inputs), asks('d', few(d.inputs)), h(3, w.result), asks('r', few(d.result)),
     h(3, w.good), asks('g', [...few(d.limits), fixed('worse'), fixed('quit', { star: true }), fixed('never')]),
-    ...(open.length ? [h(3, w.open), { t: 'asks', asks: open.map(([text, o], i) => ({ id: `u${i + 1}`, q: text + (o?.who?.trim() && !/\)\.?$/.test(text) ? ` (${o.who.trim()})` : '') + (strange(text, said).length ? ` (${w.check})` : ''), from: o?.from ?? 'client', star: false })) }] : []),
+    ...(open.length ? [h(3, w.open), { t: 'asks', asks: open.map(([text, o], i) => ({ id: `u${i + 1}`, q: text + (o?.who?.trim() && !/\)\.?$|answer|răspun/i.test(text) ? ` (${o.who.trim()})` : '') + (strange(text, said).length ? ` (${w.check})` : ''), from: o?.from ?? 'client', star: false })) }] : []),
     h(2, w.part2), p(w.part2Note), p(d.proposal), h(3, w.flow), { t: 'ol', items: d.flow }, h(3, w.demo), p(`${w.demoNote} ${d.not_proved}`), p(w.later), { t: 'ul', items: d.later },
     h(3, w.measure), p(w.measureNote), h(3, w.practical), p(w.practicalNote), { t: 'table', head: w.practicalHead, rows: d.practical.map((x) => [x.aspect, x.settle, FROM[lang][x.from]]) },
     h(2, w.after), { t: 'ol', items: w.steps.map((s) => s || d.test) }, asks('z', w.decision.map((q) => ({ q, from: 'client', star: false }))),

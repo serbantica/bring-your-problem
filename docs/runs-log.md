@@ -84,3 +84,14 @@ The first measurement on the 80 new ideas, with the version corrected after run 
 - *C4:* all three were called worth solving, but with a simpler tool than AI.
 
 Nothing in the assistant was changed after this run, so the record holds for the current version.
+
+## Meeting documents, 2026-12-25
+
+Written from the ten recorded drafts of run 4 that C2 uses. The talks were not repeated.
+
+| Run | Written | C7 | Cost | What happened |
+|---|---|---|---|---|
+| Documents 1 | 8 of 10 | fail, 2 of 10 | 0.08 USD | Two Romanian documents were cut off at the length limit. Some listed "I do not know" as a known fact, and named twice who could answer. Record: `runs/history/documents-1.json` |
+| Documents 2 | 10 of 10 | pass, 0 of 10 | 0.08 USD | Higher length limit. What the visitor does not know is no longer listed as known |
+
+Between the two, the instructions and the script changed, on the same ten drafts, so the second result is not on unseen drafts. C8 waits for the owner's reading.

@@ -1,0 +1,4950 @@
+{
+ "date": "2026-12-25",
+ "key": "024f87cfb5cfb946",
+ "talks": "909c0d8a85ff5123",
+ "cost_usd": 0.081323265,
+ "documents": [
+  {
+   "id": "go01",
+   "kit": {
+    "language": "en",
+    "title": "Finding library books by topic in readers' own words",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Finding library books by topic in readers' own words: first meeting"
+     },
+     {
+      "t": "p",
+      "text": "Find out whether readers' topic questions can be matched to catalogue books, using the saved questions, and what the librarian would do with the suggestions."
+     },
+     {
+      "t": "h2",
+      "text": "How to use this document"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nobody has all the answers now. Write down what you know, and add the rest over time: from the client, from your own experience, or from a public source that you then check.",
+       "Each answer shows where it comes from and whether somebody checked it. Rely only on the checked ones.",
+       "“I do not know” is a good answer. It stays open until somebody can tell.",
+       "The categories are proposals. Cross out, rename or add."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Short of time? Start with the questions marked ★."
+     },
+     {
+      "t": "p",
+      "text": "Ask for this before the meeting: The 800 saved questions with the books that were given, exported by the library team, plus a few examples where the right book is already known."
+     },
+     {
+      "t": "h2",
+      "text": "Part 1. Discovery: the form to fill in together"
+     },
+     {
+      "t": "h3",
+      "text": "What we know already"
+     },
+     {
+      "t": "p",
+      "text": "From the conversation. Correct what is wrong."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "“finds books only by title or author”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "“Readers ask by topic in their own words”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "“About 70 such questions a day reach the desk”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "“We kept 800 questions with the books that were given”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "“I don't know what exact words readers type”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k6",
+        "q": "“Ask the library team for an export of that set”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How it works today"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "What does a librarian do with a topic question now, step by step?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t2",
+        "q": "Does the desk write down which book was given?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t3",
+        "q": "Which screen or paper does the librarian use while the reader is at the desk?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "Who may change the catalogue search?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t5",
+        "q": "If you knew sooner or better, what would you do differently that same day?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t6",
+        "q": "Tell us about the last time it went wrong. What did it cost?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t7",
+        "q": "Who decides whether to use a solution, and who pays for it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What we have to tell apart"
+     },
+     {
+      "t": "p",
+      "text": "For each kind, at most three cases, the most important ones."
+     },
+     {
+      "t": "h4",
+      "text": "Clear topic, a fitting book is in the catalogue (a novel about beekeeping; the history of a bridge)"
+     },
+     {
+      "t": "grid",
+      "about": "Clear topic, a fitting book is in the catalogue",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Which catalogue field holds the topic of the book the librarian gives, and is that field filled in?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c1.2",
+        "q": "How does the librarian recognise a fitting book when its title and author say nothing about the topic?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "How soon must the right book appear while the reader is still at the desk?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "Who confirms that the book fits?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Clear topic, no such book in the catalogue (a book on Mongolian cooking for beginners)"
+     },
+     {
+      "t": "grid",
+      "about": "Clear topic, no such book in the catalogue",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "How does the librarian find out today that no book exists, and how long does that take?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Which other catalogues or shelves does the librarian check before saying that none exists?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "Can a missing book be told apart from a book filed under other words?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Who confirms that there is no such book?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Question too vague to match (something light for a long train ride)"
+     },
+     {
+      "t": "grid",
+      "about": "Question too vague to match",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "What does the librarian ask back today when a question is too vague?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "How can a too vague question be recognised before any book is named?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "Does the reader come back when no suggestion is given?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "Who decides whether to ask the reader a follow-up question?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Another kind, named by the client"
+     },
+     {
+      "t": "grid",
+      "about": "Another kind, named by the client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "What is it, and why does it matter?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "How would we recognise it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Data and tools"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "Can the library team export the 800 saved questions with the books that were given?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Since what date do the saved questions and their records go back?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "Do the catalogue records have subject tags or keywords?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "In what form are the catalogue records held?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "How can a list of catalogue books be given to the program?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "The result you need"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "How soon must the suggestions appear while the reader waits at the desk?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "On which screen does the librarian read the suggestions?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Which log or report must the outcome fit into, for the library's own records?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "When it is good, and when it is not"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Out of 10 saved questions where a fitting book is in the catalogue, how many may the suggestions miss?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Out of 10 suggestions shown to a librarian, how many may be a book that does not fit the question?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Out of 10 questions where no such book exists, how many may still get a suggestion?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "What is worse: a case it misses, or an alarm for nothing?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "What would make you stop using it after a month?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "What must it never do on its own?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Still to clarify"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "The exact words readers type when they ask by topic. (front desk librarians)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Whether librarians already record which book they suggested, and where. (librarians and the desk lead)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Whether the catalogue records have subject tags or keywords, and how complete they are. (catalogue team)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "Who may send reader questions to an outside AI service, and under what rules for personal data. (library director with the person responsible for data protection)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u5",
+        "q": "Access to the 800 saved questions with the books that were given, which the library team must export. (library systems team)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Part 2. The project, as we see it now"
+     },
+     {
+      "t": "p",
+      "text": "All of this is a proposal until Part 1 is answered."
+     },
+     {
+      "t": "p",
+      "text": "Propose that the AI only suggests catalogue books that may fit a reader's topic question, and only from the catalogue list. A librarian looks at the suggestions and decides which book, if any, goes to the reader."
+     },
+     {
+      "t": "h3",
+      "text": "How it would work"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "The reader's question is typed as it was asked, in any words.",
+       "The AI reads it and names catalogue books that may fit, with a short reason for each, or names none.",
+       "The librarian sees the question and the names, and picks one book or none.",
+       "The choice and the result are written to a log, which is checked against the saved questions."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What the demo shows, and what it does not"
+     },
+     {
+      "t": "p",
+      "text": "The demo shows the screens and the steps, with made-up data. The AI step in the demo is simulated from a stored list, so the demo does not show how well a real AI matches readers' own words. This is found out by running the saved questions through the real step and comparing the results with the books that were given."
+     },
+     {
+      "t": "p",
+      "text": "Left out of the first version:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Reader-facing search on the library website.",
+       "A live link to the catalogue system.",
+       "Storing reader data beyond the test log.",
+       "Any change to how the catalogue itself searches."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How we find out that it works"
+     },
+     {
+      "t": "p",
+      "text": "The person who knows the work judges the test cases before seeing the system’s answers. Otherwise nobody finds out what it missed. The limits come from Part 1."
+     },
+     {
+      "t": "h3",
+      "text": "What we need in practice"
+     },
+     {
+      "t": "p",
+      "text": "No figure stands here without its origin. What has to be settled:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "What to settle",
+       "Find out from"
+      ],
+      "rows": [
+       [
+        "Access to catalogue records",
+        "who gives a copy of the catalogue list, and how often it is refreshed",
+        "client or users"
+       ],
+       [
+        "Outside AI service and personal data",
+        "whether reader questions may leave the library, and under which rules",
+        "public source, then check"
+       ],
+       [
+        "Desk screen",
+        "where the librarian sees the suggestions while the reader waits",
+        "client or users"
+       ],
+       [
+        "Computing power and connection",
+        "whether the AI step can run on library equipment or needs an outside connection",
+        "own experience"
+       ],
+       [
+        "Who does what",
+        "who checks the log and who signs off the result",
+        "client or users"
+       ],
+       [
+        "Waiting time at the desk",
+        "how long a reader may wait for suggestions",
+        "client or users"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "After the meeting"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Send the filled-in form to the client, so that they can correct what we misunderstood.",
+       "Choose one problem and one kind of case to begin with.",
+       "Give a librarian a sample of saved questions without the books that were given, and ask her to name the catalogue books that fit each one. Then compare her names with the recorded books. If she cannot name a fitting book from the question alone, the questions are too vague for matching, and the idea must be reconsidered before anything is built.",
+       "Decide together: go on, change something or stop. Stopping here is a good result, because nothing was built in vain.",
+       "Build the demo, then try it on real cases against the limits from Part 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "What did we decide at the end of the meeting?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Who takes the next step, and by when?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "The library catalogue finds books only by title or author.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "Readers ask by topic, in their own words.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "About 70 such questions a day reach the desk, and a librarian answers each in about three minutes.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "800 questions were kept together with the books that were given.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "The exact words readers type are not known.",
+     "from": "chat",
+     "ok": false
+    },
+    "k6": {
+     "text": "The saved set has to be requested from the library team.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.007319185000000001
+  },
+  {
+   "id": "go04",
+   "kit": {
+    "language": "en",
+    "title": "Matching typed meals to database ingredients, confirmed by the user before saving",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Matching typed meals to database ingredients, confirmed by the user before saving: first meeting"
+     },
+     {
+      "t": "p",
+      "text": "Find out whether typed meals can be matched to the right database ingredients well enough to offer as suggestions, and what the team would do with the measured result."
+     },
+     {
+      "t": "h2",
+      "text": "How to use this document"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nobody has all the answers now. Write down what you know, and add the rest over time: from the client, from your own experience, or from a public source that you then check.",
+       "Each answer shows where it comes from and whether somebody checked it. Rely only on the checked ones.",
+       "“I do not know” is a good answer. It stays open until somebody can tell.",
+       "The categories are proposals. Cross out, rename or add."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Short of time? Start with the questions marked ★."
+     },
+     {
+      "t": "p",
+      "text": "Ask for this before the meeting: A few real typed meals with the ingredient the user finally saved for each food, a copy of the full ingredient list with names, and a note of which saved records were ever changed or checked afterwards."
+     },
+     {
+      "t": "h2",
+      "text": "Part 1. Discovery: the form to fill in together"
+     },
+     {
+      "t": "h3",
+      "text": "What we know already"
+     },
+     {
+      "t": "p",
+      "text": "From the conversation. Correct what is wrong."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "“We build a recipe app and users type what they ate in free text.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "“Today nothing is parsed: the user searches each ingredient by hand, and about half of them give up.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "“I don't know how often the wrong ingredient ends up in the record.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "“I don't know whether anyone checks the saved records afterwards, or whether the calorie counts use them as they are.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "“About 9,000 entries a day, not 200.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How it works today"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "At which point do users give up when they search for an ingredient today?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Who may change the search and the saved records today?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t3",
+        "q": "If you knew sooner or better, what would you do differently that same day?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t4",
+        "q": "Tell us about the last time it went wrong. What did it cost?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t5",
+        "q": "Who decides whether to use a solution, and who pays for it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What we have to tell apart"
+     },
+     {
+      "t": "p",
+      "text": "For each kind, at most three cases, the most important ones."
+     },
+     {
+      "t": "h4",
+      "text": "Clear match (eggs, spinach)"
+     },
+     {
+      "t": "grid",
+      "about": "Clear match",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "For one typed food with one clear match, which database entry does the user expect?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.2",
+        "q": "Does the saved record keep the typed food name next to the chosen name?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "What could this food be mistaken for, such as a similar food with different calories?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "How soon must a wrong match of this kind be caught?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.5",
+        "q": "Who besides the user confirms a clear match, if anyone?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Close candidates (olive oil, extra virgin olive oil, white or brown rice)"
+     },
+     {
+      "t": "grid",
+      "about": "Close candidates",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "For one typed food, which database entries are so close that a user could pick either?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "How much does a wrong pick change the calorie count, according to the data sheet of each entry?",
+        "from": "public",
+        "star": true
+       },
+       {
+        "id": "c2.3",
+        "q": "Does the user need to see the difference between close entries?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Who decides between close entries when the user skips the choice?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.5",
+        "q": "How soon after saving must a wrong pick of this kind be found?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "No match in the list (chili crisp, brand-name sauces, dishes named by the cook)"
+     },
+     {
+      "t": "grid",
+      "about": "No match in the list",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "How many typed foods today have no entry in the database at all?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c3.2",
+        "q": "When a food has no entry, what should happen to it?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "Can a missing item be mistaken for a close entry?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "Who adds a missing entry to the database?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.5",
+        "q": "How soon should a missing entry be added to the list?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "No clear amount (some, a handful, one spoon)"
+     },
+     {
+      "t": "grid",
+      "about": "No clear amount",
+      "asks": [
+       {
+        "id": "c4.1",
+        "q": "For one typed food with no clear amount, what does the calorie count do?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c4.2",
+        "q": "How often does a typed food come with no amount at all?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.3",
+        "q": "Who decides the amount when the user leaves it out?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.4",
+        "q": "How soon must a missing amount be known before the meal is saved?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.5",
+        "q": "Which typed amounts can the database not use as they are?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Another kind, named by the client"
+     },
+     {
+      "t": "grid",
+      "about": "Another kind, named by the client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "What is it, and why does it matter?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "How would we recognise it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Data and tools"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "Can the full list of ingredients be exported with its names?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Since what date do saved meal records exist?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "May a copy of old typed meals be used for the test?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "How does the app take in typed meal text?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "Which rules apply to storing typed meal text about users?",
+        "from": "public",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "The result you need"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "How soon must the suggestions appear after the user types, so that the user does not leave?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "r2",
+        "q": "Where does the team read the daily count of changes?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Which program or paper must the saved meal fit?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "When it is good, and when it is not"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Out of 10 typed meals, how many may get a wrong ingredient that the user does not notice?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Out of 100 items, how many suggestions may the user have to reject?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Out of 100 items, how many may have no suggestion when the right entry is in the list?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "What is worse: a case it misses, or an alarm for nothing?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "What would make you stop using it after a month?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "What must it never do on its own?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Still to clarify"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "How often a wrong ingredient ends up in a saved record today is not known. Who could answer: someone you choose. (the person you choose from the team who knows the saved records)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Whether anyone checks saved records, or whether calorie counts use them unchanged, is not known. Who could answer: someone you choose. (the person you choose who handles saved records)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "How many ingredients the database holds, and whether its names are clear enough to match, is not known. Who could answer: someone you choose. (the person who maintains the ingredient database)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "Whether users keep going once they must confirm each item, or give up at that step. Who could answer: users, through a short test. (users, in a short test)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Part 2. The project, as we see it now"
+     },
+     {
+      "t": "p",
+      "text": "All of this is a proposal until Part 1 is answered."
+     },
+     {
+      "t": "p",
+      "text": "We propose that the AI only suggests up to three database ingredients for each typed food, and that the user confirms, corrects, or removes each one before a meal is saved. A person decides every saved item, and the team reads the daily count of changes."
+     },
+     {
+      "t": "h3",
+      "text": "How it would work"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "The user types the meal in plain words.",
+       "The AI splits the meal into foods and suggests up to three matching database ingredients for each one.",
+       "The user confirms, picks another suggestion, searches by hand, or removes each food.",
+       "The app saves the meal only when no food is left open, and counts each change the user made.",
+       "The team reads the daily count of changes and checks the results."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What the demo shows, and what it does not"
+     },
+     {
+      "t": "p",
+      "text": "The demo shows the screens and the steps, with made-up data. The demo's AI step is simulated by fixed candidate columns, so it shows nothing about how well a real model matches typed food. Whether the suggestions are right must be found by running real typed meals against the real ingredient list and counting the results."
+     },
+     {
+      "t": "p",
+      "text": "Left out of the first version:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Calorie calculation",
+       "Saving to the real database",
+       "Languages other than English",
+       "Photos or speech as input",
+       "Recipes from other users"
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How we find out that it works"
+     },
+     {
+      "t": "p",
+      "text": "The person who knows the work judges the test cases before seeing the system’s answers. Otherwise nobody finds out what it missed. The limits come from Part 1."
+     },
+     {
+      "t": "h3",
+      "text": "What we need in practice"
+     },
+     {
+      "t": "p",
+      "text": "No figure stands here without its origin. What has to be settled:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "What to settle",
+       "Find out from"
+      ],
+      "rows": [
+       [
+        "Access to the existing app and database",
+        "who may export the ingredient list and a copy of past entries",
+        "client or users"
+       ],
+       [
+        "Computing power and cost of the AI step at this daily volume",
+        "what one entry costs and where the step runs",
+        "own experience"
+       ],
+       [
+        "Connection speed on users' phones",
+        "how long a user may wait for suggestions",
+        "own experience"
+       ],
+       [
+        "Screen space for up to three choices per food",
+        "how the choices fit on a small phone screen",
+        "own experience"
+       ],
+       [
+        "Who checks saved records and when",
+        "who reads the correction count and who fixes the list",
+        "client or users"
+       ],
+       [
+        "Privacy of typed meal text",
+        "which rules apply to storing it and for how long",
+        "public source, then check"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "After the meeting"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Send the filled-in form to the client, so that they can correct what we misunderstood.",
+       "Choose one problem and one kind of case to begin with.",
+       "Take a few real typed meals whose right ingredients are known, and have a person who did not build the app match each food to the list without seeing the answer. If that person cannot tell which suggestion is right, or cannot find a right one in the list, the suggestions are not good enough to show to users.",
+       "Decide together: go on, change something or stop. Stopping here is a good result, because nothing was built in vain.",
+       "Build the demo, then try it on real cases against the limits from Part 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "What did we decide at the end of the meeting?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Who takes the next step, and by when?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "The app takes meals typed as free text.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "Today users search each ingredient by hand, and about half of them give up.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "How often a wrong ingredient ends up in a saved record is not known.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "Whether anyone checks saved records, or whether calorie counts use them as they are, is not known.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "The app gets about 9,000 entries a day.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.007962219999999999
+  },
+  {
+   "id": "go07",
+   "kit": {
+    "language": "en",
+    "title": "Explaining scanner error texts to new warehouse staff",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Explaining scanner error texts to new warehouse staff: first meeting"
+     },
+     {
+      "t": "p",
+      "text": "Find out whether the same error text always gets the same fix in the written calls, and whether a short draft from the handbook can match it, before anyone builds anything."
+     },
+     {
+      "t": "h2",
+      "text": "How to use this document"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nobody has all the answers now. Write down what you know, and add the rest over time: from the client, from your own experience, or from a public source that you then check.",
+       "Each answer shows where it comes from and whether somebody checked it. Rely only on the checked ones.",
+       "“I do not know” is a good answer. It stays open until somebody can tell.",
+       "The categories are proposals. Cross out, rename or add."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Short of time? Start with the questions marked ★."
+     },
+     {
+      "t": "p",
+      "text": "Ask for this before the meeting: A few real examples from the 300 written calls: the error text as it was shown, and the fix that was done, if the records can be shown."
+     },
+     {
+      "t": "h2",
+      "text": "Part 1. Discovery: the form to fill in together"
+     },
+     {
+      "t": "h3",
+      "text": "What we know already"
+     },
+     {
+      "t": "p",
+      "text": "From the conversation. Correct what is wrong."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "“new staff do not understand it”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "“Most of the time, staff call a shift lead”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "“300 written calls that show what was done in each case”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "“About 140 different error texts.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "“The handbook explains the errors on 60 pages.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k6",
+        "q": "“I don't have the actual call records to copy from.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How it works today"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "Does the same error text always get the same fix, according to the written calls?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Who may change the handbook or the wording of the error texts?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t3",
+        "q": "Do new staff read the handbook during a shift today, or only shift leads?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "If you knew sooner or better, what would you do differently that same day?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t5",
+        "q": "Tell us about the last time it went wrong. What did it cost?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t6",
+        "q": "Who decides whether to use a solution, and who pays for it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What we have to tell apart"
+     },
+     {
+      "t": "p",
+      "text": "For each kind, at most three cases, the most important ones."
+     },
+     {
+      "t": "h4",
+      "text": "Errors with one clear fix (for example a location that cannot be found, a count that does not match)"
+     },
+     {
+      "t": "grid",
+      "about": "Errors with one clear fix",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Which fix do the written calls show most often for this error?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c1.2",
+        "q": "How does this error show in the written calls?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "What might a new person mistake it for?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "How soon must a shift lead know that it has happened?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.5",
+        "q": "Who confirms that the fix is right?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Errors where the fix depends on the situation (for example an item already received, an order with too many items)"
+     },
+     {
+      "t": "grid",
+      "about": "Errors where the fix depends on the situation",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Which facts decide which fix applies in this case?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Does the handbook name those facts, or leave them to the shift lead?",
+        "from": "public",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "When does this error appear during a shift?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "What might a new person mistake it for?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c2.5",
+        "q": "Who confirms that the fix is right?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Errors with no section in the handbook (for example a battery warning on the scanner)"
+     },
+     {
+      "t": "grid",
+      "about": "Errors with no section in the handbook",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "Does this error text have a section in the handbook?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "What do the written calls say was done for this error?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "How soon must a shift lead be called for this error?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "Does the scanner or the app come with a manual that explains this error?",
+        "from": "public",
+        "star": false
+       },
+       {
+        "id": "c3.5",
+        "q": "Who confirms that the fix is right?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Another kind, named by the client"
+     },
+     {
+      "t": "grid",
+      "about": "Another kind, named by the client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "What is it, and why does it matter?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "How would we recognise it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Data and tools"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "Can the 300 written calls be shown to the team?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Is the handbook available in digital form that a computer can read?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d3",
+        "q": "Is there a list of all error texts in the warehouse app?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "Who may see the written calls and the handbook?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "How does the warehouse app pass an error text out, if it does at all?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "The result you need"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "How soon after an error text is entered must the answer be ready?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "Where should new staff read the answer: on the scanner, on a screen or on paper?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Must a shift lead check each draft before new staff use it, every time?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r4",
+        "q": "Is there a form that the shift lead fills in after a call?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "When it is good, and when it is not"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Out of 10 cases where a shift lead gives a clear fix, how many may the screen say no answer for?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Out of 10 drafts, how many may give a different fix from the written calls?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Out of 10 error texts with no handbook section, how many may get a draft answer anyway?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "What is worse: a case it misses, or an alarm for nothing?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "What would make you stop using it after a month?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "What must it never do on its own?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Still to clarify"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Whether the same error text always gets the same fix. The written calls may show this, and a shift lead can answer it. (shift lead)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Whether the 300 written calls can be copied as examples. The visitor does not have the records to copy from. (the person who keeps the written calls)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Whether the handbook exists in digital form that the AI can read. (the person who keeps the handbook)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "How many hours a week the shift leads can spend checking drafts. A shift lead can answer this. (shift lead)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u5",
+        "q": "The exact form of the error text on the scanners, such as whether the code and sentence always appear together. The warehouse app team can answer this. (warehouse app team)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Part 2. The project, as we see it now"
+     },
+     {
+      "t": "p",
+      "text": "All of this is a proposal until Part 1 is answered."
+     },
+     {
+      "t": "p",
+      "text": "A helper is proposed that finds the handbook section for an error text and writes a short draft answer with its page number, for new staff to read. A person, a shift lead, decides whether a draft is used."
+     },
+     {
+      "t": "h3",
+      "text": "How it would work"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "New staff enter the error text as it is shown on the scanner.",
+       "The helper finds the matching handbook section and writes a short draft with its page number.",
+       "If no section matches, the screen says to call a shift lead.",
+       "A shift lead compares the draft with the written calls and marks it same, differs or rejected.",
+       "Only drafts that the shift lead marks as same or differs stay on the screen."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What the demo shows, and what it does not"
+     },
+     {
+      "t": "p",
+      "text": "The demo shows the screens and the steps, with made-up data. The demo does not run a real search: its answers come from sample rows written by hand, so it cannot show whether a search finds the right handbook section. This is found out by running the search on real error texts and having a shift lead check the results."
+     },
+     {
+      "t": "p",
+      "text": "Left out of the first version:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Reading the full 60-page handbook with the AI.",
+       "Covering all 140 error texts.",
+       "A live link to the scanners or the warehouse app.",
+       "Learning from the shift leads' marks over time."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How we find out that it works"
+     },
+     {
+      "t": "p",
+      "text": "The person who knows the work judges the test cases before seeing the system’s answers. Otherwise nobody finds out what it missed. The limits come from Part 1."
+     },
+     {
+      "t": "h3",
+      "text": "What we need in practice"
+     },
+     {
+      "t": "p",
+      "text": "No figure stands here without its origin. What has to be settled:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "What to settle",
+       "Find out from"
+      ],
+      "rows": [
+       [
+        "Shift lead time",
+        "how many hours a week shift leads can give to checking drafts",
+        "client or users"
+       ],
+       [
+        "Handbook format",
+        "whether the handbook can be read by a computer or only on paper",
+        "client or users"
+       ],
+       [
+        "Call records",
+        "who may give the written calls to the team, and in what form",
+        "client or users"
+       ],
+       [
+        "Scanner screen",
+        "whether the full error text, code and sentence, always appears together",
+        "client or users"
+       ],
+       [
+        "Where the answer shows",
+        "whether the scanner screen or a separate device shows the draft",
+        "client or users"
+       ],
+       [
+        "Computing power",
+        "whether the AI step runs inside the company or outside it",
+        "own experience"
+       ],
+       [
+        "Privacy",
+        "whether call records hold names of staff, and who may see them",
+        "client or users"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "After the meeting"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Send the filled-in form to the client, so that they can correct what we misunderstood.",
+       "Choose one problem and one kind of case to begin with.",
+       "Take real error texts from the written calls and hide what was done. A shift lead writes a fix from the handbook alone, and a second shift lead compares it with the call record. If the two cannot agree, or the handbook gives no clear fix, the idea is not ready to build.",
+       "Decide together: go on, change something or stop. Stopping here is a good result, because nothing was built in vain.",
+       "Build the demo, then try it on real cases against the limits from Part 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "What did we decide at the end of the meeting?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Who takes the next step, and by when?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "New staff do not understand the error texts that the scanners show.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "Most of the time, staff call a shift lead when an error text shows.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "There are 300 written calls that record what was done.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "There are about 140 different error texts.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "The handbook explains the errors on 60 pages.",
+     "from": "chat",
+     "ok": false
+    },
+    "k6": {
+     "text": "The call records cannot be copied yet.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.00739252
+  },
+  {
+   "id": "go09",
+   "usd": 0.00986262,
+   "error": "502 Error: no usable reply"
+  },
+  {
+   "id": "go12",
+   "kit": {
+    "language": "ro",
+    "title": "Propunerea orei libere din cererile de programare de pe chat",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Propunerea orei libere din cererile de programare de pe chat: prima întâlnire"
+     },
+     {
+      "t": "p",
+      "text": "Întâlnirea trebuie să afle dacă cererile reale pot fi înțelese după zi, angajată și interval și dacă orele libere pot fi luate din programul existent, înainte ca cineva să construiască ceva."
+     },
+     {
+      "t": "h2",
+      "text": "Cum folosim documentul"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nimeni nu are acum toate răspunsurile. Notați ce știți și adăugați restul pe parcurs: de la client, din experiența voastră sau dintr-o sursă publică pe care apoi o verificați.",
+       "Fiecare răspuns arată de unde vine și dacă l-a verificat cineva. Bazați-vă doar pe cele verificate.",
+       "„Nu știu” este un răspuns bun. Rămâne deschis până când poate răspunde cineva.",
+       "Categoriile sunt propuneri. Se pot tăia, redenumi sau adăuga."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Dacă timpul e scurt, începeți cu întrebările marcate cu ★."
+     },
+     {
+      "t": "p",
+      "text": "De cerut înainte de întâlnire: Câteva mesaje reale primite de recepție, pentru care se știe deja ce oră s-a ales în final, cu ziua, angajata și ora scrise lângă fiecare."
+     },
+     {
+      "t": "h2",
+      "text": "Partea 1. Discovery: formularul de completat împreună"
+     },
+     {
+      "t": "h3",
+      "text": "Ce știm deja"
+     },
+     {
+      "t": "p",
+      "text": "Din conversație. Corectați ce este greșit."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "„Clientele scriu pe chat când pot veni”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "„Programul știe orele libere”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "„joi după serviciu, la Ana dacă se poate”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "„Vin cam 40 de mesaje pe zi la salon”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "„Nu știu cum arată exact filtrarea pe angajat sau pe zi.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum se lucrează azi"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "Cum caută recepția azi ora liberă: în calendarul angajatei sau în mai multe programe?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Cum se filtrează orele libere în programul actual, după angajată și după zi?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "t3",
+        "q": "Cine are voie să modifice programul de rezervări?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "Dacă ați afla mai devreme sau mai exact, ce ați face altfel chiar în ziua aceea?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t5",
+        "q": "Povestiți ultima dată când a mers prost. Cât a costat?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t6",
+        "q": "Cine hotărăște dacă se folosește o soluție și cine o plătește?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce trebuie să deosebim"
+     },
+     {
+      "t": "p",
+      "text": "Pentru fiecare categorie, cel mult trei cazuri, cele mai importante."
+     },
+     {
+      "t": "h4",
+      "text": "Cerere completă (joi la Ana, după serviciu)"
+     },
+     {
+      "t": "grid",
+      "about": "Cerere completă",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Cum recunoaște AI-ul că în mesaj sunt clare ziua, angajata și intervalul, și ce ar putea fi confundat cu o astfel de cerere?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "c1.2",
+        "q": "Cum scriu clientele numele angajatei, de exemplu doar prenumele?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "Cât timp poate aștepta clienta pe chat până primește ora?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "Cine confirmă că ora aleasă este bună: recepția sau cineva din echipă?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Cerere fără angajată sau fără interval (dacă se poate, orice zi)"
+     },
+     {
+      "t": "grid",
+      "about": "Cerere fără angajată sau fără interval",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Ce formulări folosesc clientele când nu spun angajata?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Ce face recepția acum când lipsește angajata sau intervalul?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "Ce mesaje pot arăta ca o cerere fără angajată, dar sunt de fapt altceva?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Cine decide dacă recepția caută singură, fără propunere, în acest caz?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Cerere fără nicio oră liberă (sâmbătă după-amiaza, la Ana, când e tot ocupat)"
+     },
+     {
+      "t": "grid",
+      "about": "Cerere fără nicio oră liberă",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "Cum arată în calendar o zi fără nicio oră liberă?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "Cât timp trece până când recepția află că nu este nimic liber?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "Ce face clienta după un răspuns „nu e loc”?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "Cine trebuie să știe că cererea a rămas nerezolvată?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Altă categorie, propusă de client"
+     },
+     {
+      "t": "grid",
+      "about": "Altă categorie, propusă de client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "Care este și de ce contează?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "După ce am recunoaște-o?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Cine o confirmă?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Date și unelte"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "Din cele cam 40 de mesaje pe zi, câte cer o oră de felul „joi după serviciu, la Ana”?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "În ce formă există datele despre orele libere?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "Cum se pot scoate datele din programul actual, de exemplu într-un fișier?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "d4",
+        "q": "Cine are voie să vadă mesajele clientelor?",
+        "from": "public",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Rezultatul de care aveți nevoie"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "În cât timp după mesajul clientei trebuie să apară cele trei ore propuse?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "Unde citește recepția propunerile: lângă chat sau direct în programul de rezervări?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Trebuie ca propunerile să apară chiar în programul de rezervări, sau o listă clară pentru recepție este de ajuns?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Când e bun și când nu"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Din 10 cereri reale cu zi, angajată și interval clare, câte nu sunt extrase corect?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g2",
+        "q": "Din 10 propuneri de ore, câte sunt deja ocupate sau nu sunt libere în calendarul real?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g3",
+        "q": "Din 10 cereri reale în care există o oră potrivită, câte rămân fără nicio propunere?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "Ce e mai grav: un caz ratat sau o alarmă degeaba?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "Ce v-ar face să renunțați după o lună?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "Ce nu trebuie să facă niciodată singur?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "De clarificat"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Cum se filtrează orele libere în programul actual, după angajat și după zi, și dacă are export sau interfață pentru a citi calendarul. Poate răspunde cineva ales de tine. (cineva care știe programul existent, de exemplu cel care îl administrează)",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Câte din cele 40 de mesaje pe zi sunt cereri de felul „joi după serviciu, la Ana”. Pot număra recepția timp de o săptămână. (recepția, timp de o săptămână)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Orele de lucru ale saloanelor și durata serviciilor, care schimbă ce ore se pot propune. Poate răspunde cineva ales de tine. (cel care conduce salonul)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "Dacă recepția trimite singură confirmarea sau dacă se poate trimite direct clientei. Poate răspunde cineva ales de tine. (cel care hotărăște cum se trimit confirmările)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Partea 2. Proiectul, așa cum îl vedem acum"
+     },
+     {
+      "t": "p",
+      "text": "Totul este o propunere, până la răspunsurile din Partea 1."
+     },
+     {
+      "t": "p",
+      "text": "Propunem ca AI-ul să citească mesajul clientei și să scoată ziua, angajata și intervalul, apoi să arate recepției cel mult trei ore libere din acel interval. Recepția decide, iar programarea se scrie doar după alegerea ei."
+     },
+     {
+      "t": "h3",
+      "text": "Cum ar funcționa"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Mesajul clientei intră în prototip.",
+       "AI-ul scoate ziua, angajata și intervalul, iar ce lipsește se scrie „nespecificat”.",
+       "Programul arată cel mult trei ore libere ale angajatei în acel interval.",
+       "Recepția alege una dintre ore, scrie alt interval sau alege „niciuna”.",
+       "Doar după alegere se scrie programarea, iar confirmarea se trimite după regula stabilită."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce arată demoul și ce nu"
+     },
+     {
+      "t": "p",
+      "text": "Demoul arată ecranele și pașii, cu date inventate. În prototip, pasul AI este simulat cu valori completate dinainte, deci nu arată cât de bine înțelege AI-ul mesajele reale. Asta se află citind mesaje reale și comparând ce scoate AI-ul cu ce s-a ales de fapt."
+     },
+     {
+      "t": "p",
+      "text": "Rămân în afara primei versiuni:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Legătura directă cu programul de rezervări și citirea automată a calendarului.",
+       "Trimiterea de mesaje către clientă și confirmarea automată.",
+       "Mesajele primite prin telefon sau e-mail.",
+       "Mai multe saloane sau mai mulți angajați odată."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum aflăm că merge"
+     },
+     {
+      "t": "p",
+      "text": "Omul care cunoaște munca judecă întâi cazurile de test, fără să vadă răspunsurile sistemului. Altfel nu aflăm ce a ratat. Limitele vin din Partea 1."
+     },
+     {
+      "t": "h3",
+      "text": "Ce ne trebuie practic"
+     },
+     {
+      "t": "p",
+      "text": "Aici nu apare nicio cifră fără origine. De stabilit:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "Ce trebuie stabilit",
+       "De unde aflăm"
+      ],
+      "rows": [
+       [
+        "Acces la programul existent",
+        "cum se citesc orele libere și dacă datele pot fi luate fără a schimba programul",
+        "experiența firmei"
+       ],
+       [
+        "Confirmarea către clientă",
+        "cine trimite confirmarea și pe ce canal",
+        "client sau utilizatori"
+       ],
+       [
+        "Orele de lucru și durata serviciilor",
+        "ce ore se pot propune și cât durează fiecare serviciu",
+        "client sau utilizatori"
+       ],
+       [
+        "Datele personale din mesaje",
+        "cine vede mesajele clientelor și cât sunt păstrate",
+        "sursă publică, apoi verificare"
+       ],
+       [
+        "Timpul de răspuns pe chat",
+        "cât de repede trebuie să apară propunerile în timpul conversației",
+        "client sau utilizatori"
+       ],
+       [
+        "Serviciul de înțelegere a mesajelor",
+        "unde rulează AI-ul și cine plătește folosirea lui",
+        "experiența firmei"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "După întâlnire"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Trimiteți clientului formularul completat, ca să corecteze ce s-a înțeles greșit.",
+       "Alegeți o singură problemă și un singur fel de caz pentru început.",
+       "Cineva de la recepție citește câteva mesaje reale, fără să vadă ce oră s-a ales, și scrie ziua, angajata și intervalul. Apoi se compară cu ce s-a făcut de fapt. Dacă nici oamenii nu pot spune ce ore sunt libere fără calendar, atunci mesajele nu pot fi înțelese fără acces la calendarul real, și asta trebuie știut înainte de orice construcție.",
+       "Hotărâți împreună: continuați, schimbați ceva sau vă opriți. Oprirea aici este un rezultat bun, pentru că nu s-a construit nimic degeaba.",
+       "Construiți demoul, apoi încercați-l pe cazuri reale, cu limitele din Partea 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "Ce am hotărât la finalul întâlnirii?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Cine face următorul pas și până când?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "Clientele scriu pe chat când pot veni, iar recepția caută ora.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "Programul de rezervări știe orele libere.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "Recepția caută ora după mesaje scrise liber, de exemplu cererea de după serviciu la o anumită angajată.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "Vin cam 40 de mesaje pe zi la salon, dar nu se știe câte cer o oră.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "Nu se știe cum se caută orele libere în programul actual.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.00800252
+  },
+  {
+   "id": "go16",
+   "usd": 0.00978622,
+   "error": "502 Error: no usable reply"
+  },
+  {
+   "id": "go20",
+   "kit": {
+    "language": "ro",
+    "title": "Rezumate pentru scrisorile scanate din arhivă",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Rezumate pentru scrisorile scanate din arhivă: prima întâlnire"
+     },
+     {
+      "t": "p",
+      "text": "Aflăm dacă scrisorile potrivite pot fi găsite din scanările existente și ce ar face cercetătorii cu rezultatul."
+     },
+     {
+      "t": "h2",
+      "text": "Cum folosim documentul"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nimeni nu are acum toate răspunsurile. Notați ce știți și adăugați restul pe parcurs: de la client, din experiența voastră sau dintr-o sursă publică pe care apoi o verificați.",
+       "Fiecare răspuns arată de unde vine și dacă l-a verificat cineva. Bazați-vă doar pe cele verificate.",
+       "„Nu știu” este un răspuns bun. Rămâne deschis până când poate răspunde cineva.",
+       "Categoriile sunt propuneri. Se pot tăia, redenumi sau adăuga."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Dacă timpul e scurt, începeți cu întrebările marcate cu ★."
+     },
+     {
+      "t": "p",
+      "text": "De cerut înainte de întâlnire: Câteva scrisori reale despre care cineva știe deja ce conțin, împreună cu scanările lor și cu modul în care apar în programul de arhivă."
+     },
+     {
+      "t": "h2",
+      "text": "Partea 1. Discovery: formularul de completat împreună"
+     },
+     {
+      "t": "h3",
+      "text": "Ce știm deja"
+     },
+     {
+      "t": "p",
+      "text": "Din conversație. Corectați ce este greșit."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "„Programul nostru de arhivă are 30.000 de scrisori scanate fără rezumat.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "„Cercetătorii deschid zeci până găsesc una.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "„Rezumatul spune cine scrie, cui și despre ce, în două rânduri.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "„Știu doar că scrisorile sunt tipărite și scanate fără rezumat.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "„Nu știu cum caută acum și nici câte deschid pe zi.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k6",
+        "q": "„Nu știu dacă programul poate căuta după cuvinte în scanări.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum se lucrează azi"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "Cum caută cercetătorii acum: după titlu, dată, nume sau altfel?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Unde ocolesc oamenii programul de arhivă când caută?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t3",
+        "q": "Ce trebuie să rămână neschimbat în programul de arhivă?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "Cine are voie să schimbe programul de arhivă?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t5",
+        "q": "Dacă ați afla mai devreme sau mai exact, ce ați face altfel chiar în ziua aceea?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t6",
+        "q": "Povestiți ultima dată când a mers prost. Cât a costat?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t7",
+        "q": "Cine hotărăște dacă se folosește o soluție și cine o plătește?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce trebuie să deosebim"
+     },
+     {
+      "t": "p",
+      "text": "Pentru fiecare categorie, cel mult trei cazuri, cele mai importante."
+     },
+     {
+      "t": "h4",
+      "text": "Scrisori cu text citibil (scanare curată, text tipărit)"
+     },
+     {
+      "t": "grid",
+      "about": "Scrisori cu text citibil",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Cum se vede în date că o scrisoare are text citibil?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.2",
+        "q": "Ce poate fi luat greșit drept text citibil, de exemplu o pată sau o margine?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "Cât de repede trebuie să fie gata rezumatul pentru această scrisoare?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "Cine confirmă că rezumatul este corect?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Scrisori fără text citibil (de exemplu scris de mână sau pete)"
+     },
+     {
+      "t": "grid",
+      "about": "Scrisori fără text citibil",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Cum se vede în date că o scanare nu are text citibil?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Ce poate fi confundat cu o scanare fără text citibil, de exemplu o pagină goală?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "Cât de repede trebuie știut că o scrisoare nu se poate citi?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Cine confirmă că o scrisoare nu se poate citi?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Altă categorie, propusă de client"
+     },
+     {
+      "t": "grid",
+      "about": "Altă categorie, propusă de client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "Care este și de ce contează?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "După ce am recunoaște-o?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Cine o confirmă?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Date și unelte"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "În ce format sunt scanările?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Are scanarea deja un text pe care calculatorul îl poate citi?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "Cine are voie să vadă scanările?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "Ce poate scoate programul de arhivă, de exemplu titlu, dată sau nume?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "Cum ar intra un rezumat în programul de arhivă?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Rezultatul de care aveți nevoie"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "În cât timp trebuie să fie gata un rezumat după ce scrisoarea intră în arhivă?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "Unde citește cercetătorul rezumatul și scrisoarea?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "r3",
+        "q": "Cine decide dacă un rezumat apare în arhivă?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Când e bun și când nu"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Din 10 scrisori care contează pentru cercetător, câte poate căutarea să nu le găsească?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Din 10 rezumate afișate, câte pot conține un nume care nu apare în scrisoare?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Ce e mai grav: un caz ratat sau o alarmă degeaba?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "Ce v-ar face să renunțați după o lună?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g5",
+        "q": "Ce nu trebuie să facă niciodată singur?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "De clarificat"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Dacă programul de arhivă poate căuta după cuvinte în scanări sau doar după titlu, dată și nume. Poate răspunde o persoană care cunoaște programul. (o persoană care cunoaște programul de arhivă)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Cât timp pierd cercetătorii pe zi și câte scrisori deschid. Pot răspunde cercetătorii. (cercetătorii)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Cine verifică rezumatele și cât timp are pentru fiecare. Poate răspunde o persoană pe care o alegi. (persoana aleasă de client pentru verificarea rezumatelor)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "În ce format sunt scanările și dacă au deja un text citibil. Poate răspunde cine a făcut scanarea. (cine a făcut scanarea)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Partea 2. Proiectul, așa cum îl vedem acum"
+     },
+     {
+      "t": "p",
+      "text": "Totul este o propunere, până la răspunsurile din Partea 1."
+     },
+     {
+      "t": "p",
+      "text": "Propunem un rezumat de cel mult două propoziții pentru fiecare scrisoare, scris de AI doar din textul citit din scanare. Un cercetător verifică fiecare rezumat și decide dacă apare în arhivă."
+     },
+     {
+      "t": "h3",
+      "text": "Cum ar funcționa"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Scanarea unei scrisori și textul citit din ea intră în program, cu numărul scrisorii.",
+       "AI scrie două propoziții despre cine scrie, cui și despre ce, doar din ce apare în text.",
+       "Cercetătorul citește scrisoarea și rezumatul și alege corect, corectat sau respins.",
+       "Doar rezumatul corect sau corectat apare în arhivă, iar restul rămâne ascuns."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce arată demoul și ce nu"
+     },
+     {
+      "t": "p",
+      "text": "Demoul arată ecranele și pașii, cu date inventate. Prototipul nu arată citirea textului din imagine, iar rezumatele de probă sunt inventate și AI-ul este simulat, deci nu dovedește că rezumatele sunt corecte. Asta se află pe scrisori reale, verificate de un cercetător."
+     },
+     {
+      "t": "p",
+      "text": "Rămân în afara primei versiuni:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Legătura cu programul de arhivă real și cu toate scrisorile",
+       "Citirea scanărilor din imagine",
+       "Căutarea în rezumate și în text",
+       "Conturi, drepturi de acces și jurnalul modificărilor"
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum aflăm că merge"
+     },
+     {
+      "t": "p",
+      "text": "Omul care cunoaște munca judecă întâi cazurile de test, fără să vadă răspunsurile sistemului. Altfel nu aflăm ce a ratat. Limitele vin din Partea 1."
+     },
+     {
+      "t": "h3",
+      "text": "Ce ne trebuie practic"
+     },
+     {
+      "t": "p",
+      "text": "Aici nu apare nicio cifră fără origine. De stabilit:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "Ce trebuie stabilit",
+       "De unde aflăm"
+      ],
+      "rows": [
+       [
+        "Accesul la programul de arhivă",
+        "cine îl poate deschide și cum se leagă rezumatele de el",
+        "client sau utilizatori"
+       ],
+       [
+        "Citirea scanărilor",
+        "unde și cum se face textul citibil din scanare",
+        "experiența firmei"
+       ],
+       [
+        "Drepturi și confidențialitate",
+        "cine vede scrisorile și ce date personale apar în ele",
+        "sursă publică, apoi verificare"
+       ],
+       [
+        "Timp și oameni",
+        "cine verifică rezumatele și în ce interval de timp",
+        "client sau utilizatori"
+       ],
+       [
+        "Calculul",
+        "unde rulează AI-ul și de unde vine puterea de calcul",
+        "experiența firmei"
+       ],
+       [
+        "Ecranul cercetătorului",
+        "unde și cum apare rezumatul alături de scrisoare",
+        "client sau utilizatori"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "După întâlnire"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Trimiteți clientului formularul completat, ca să corecteze ce s-a înțeles greșit.",
+       "Alegeți o singură problemă și un singur fel de caz pentru început.",
+       "Un cercetător alege câteva scrisori reale despre care știe deja ce conțin și arată rezumatele AI, fără să spună dacă sunt corecte. Dacă el însuși nu poate spune din rezumat ce conține scrisoarea, rezumatul nu ajută și nu se merge mai departe.",
+       "Hotărâți împreună: continuați, schimbați ceva sau vă opriți. Oprirea aici este un rezultat bun, pentru că nu s-a construit nimic degeaba.",
+       "Construiți demoul, apoi încercați-l pe cazuri reale, cu limitele din Partea 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "Ce am hotărât la finalul întâlnirii?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Cine face următorul pas și până când?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "Arhiva are 30.000 de scrisori scanate fără rezumat.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "Cercetătorii deschid zeci de scrisori până găsesc una.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "Un rezumat ar spune cine scrie, cui și despre ce, în două rânduri.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "Scrisorile sunt tipărite și scanate, fără rezumat.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "Nu se știe cum caută cercetătorii acum și nici câte scrisori deschid pe zi.",
+     "from": "chat",
+     "ok": false
+    },
+    "k6": {
+     "text": "Nu se știe dacă programul poate căuta după cuvinte în scanări.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.00868542
+  },
+  {
+   "id": "cond01",
+   "kit": {
+    "language": "en",
+    "title": "Plain-language answers to users' questions about their own tax return",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Plain-language answers to users' questions about their own tax return: first meeting"
+     },
+     {
+      "t": "p",
+      "text": "Find out whether the questions users ask can be sorted by topic and answered from the figures already on their return, and what the client would do with that result."
+     },
+     {
+      "t": "h2",
+      "text": "How to use this document"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nobody has all the answers now. Write down what you know, and add the rest over time: from the client, from your own experience, or from a public source that you then check.",
+       "Each answer shows where it comes from and whether somebody checked it. Rely only on the checked ones.",
+       "“I do not know” is a good answer. It stays open until somebody can tell.",
+       "The categories are proposals. Cross out, rename or add."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Short of time? Start with the questions marked ★."
+     },
+     {
+      "t": "p",
+      "text": "Ask for this before the meeting: Ask for a sample of last year's questions with the return figures each user had, and for the answers that were given, so that real cases can be read and judged."
+     },
+     {
+      "t": "h2",
+      "text": "Part 1. Discovery: the form to fill in together"
+     },
+     {
+      "t": "h3",
+      "text": "What we know already"
+     },
+     {
+      "t": "p",
+      "text": "From the conversation. Correct what is wrong."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "“We want our tax program to answer users' questions about their own tax return with AI.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "“We have about 600 questions a day in March”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "“3,000 past questions with answers, but I don't have a breakdown by topic.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "“Nothing I have says whether the answers were right or whether users were satisfied.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "“Nothing I have says what the program already shows on screen.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How it works today"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "How do users get answers to their questions about the return today?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t2",
+        "q": "What does the program show on screen today when a user looks at a return?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t3",
+        "q": "Who may change the program, and how is a change approved?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "If you knew sooner or better, what would you do differently that same day?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t5",
+        "q": "Tell us about the last time it went wrong. What did it cost?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t6",
+        "q": "Who decides whether to use a solution, and who pays for it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What we have to tell apart"
+     },
+     {
+      "t": "p",
+      "text": "For each kind, at most three cases, the most important ones."
+     },
+     {
+      "t": "h4",
+      "text": "Refund or tax still to pay (why the refund is low; why tax is still owed)"
+     },
+     {
+      "t": "grid",
+      "about": "Refund or tax still to pay",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Which figure on the return does the user mean in this kind of question?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.2",
+        "q": "How often does this kind of question come up in March?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "Which return figures are needed to explain this case in plain words?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "c1.4",
+        "q": "What does the user usually do after reading such an answer?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.5",
+        "q": "How soon must the user have this answer to avoid a missed deadline?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.6",
+        "q": "What must a tax expert check on the return to be sure this answer is right?",
+        "from": "public",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Deductions and what counts (can I deduct a home office; which costs count)"
+     },
+     {
+      "t": "grid",
+      "about": "Deductions and what counts",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Which rule or source decides whether this cost can be deducted?",
+        "from": "public",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Which return figures show that the deduction was claimed?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "How often does this kind of question come up in March?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Can the answer be given from the return alone, without knowing the user's documents?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c2.5",
+        "q": "How soon must the user have this answer?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.6",
+        "q": "What would a tax expert need to see before saying yes or no?",
+        "from": "public",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "A figure on the return looks wrong (income missing; a deduction shows as zero)"
+     },
+     {
+      "t": "grid",
+      "about": "A figure on the return looks wrong",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "Which figure does the user say looks wrong?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "How often does this kind of question come up in March?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "Can the program show where the figure came from?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "How will someone check the figure against the user's own papers?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.5",
+        "q": "How soon must such a figure be corrected?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.6",
+        "q": "Who fixes a wrong figure in the return?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Questions the return cannot answer (a case from a past year; a case not on the return)"
+     },
+     {
+      "t": "grid",
+      "about": "Questions the return cannot answer",
+      "asks": [
+       {
+        "id": "c4.1",
+        "q": "Which questions of this kind must go straight to a person in your team?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c4.2",
+        "q": "What data does the program hold that is outside the return?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.3",
+        "q": "Which source says when a question must be handled by a tax expert?",
+        "from": "public",
+        "star": false
+       },
+       {
+        "id": "c4.4",
+        "q": "How will the user be told that a person will answer instead?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.5",
+        "q": "How soon must such a question be passed on?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.6",
+        "q": "Who receives the passed-on question and keeps the record?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Another kind, named by the client"
+     },
+     {
+      "t": "grid",
+      "about": "Another kind, named by the client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "What is it, and why does it matter?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "How would we recognise it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Data and tools"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "What does each of the 3,000 past questions contain: the question, the answer, and the return figures?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Are the past questions and answers kept in a file that can be opened, or only on screen?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "Do the return figures exist in a form that can be read, and since which year?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "Who may see return figures for a test?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d5",
+        "q": "How does the program let figures in and out today?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "The result you need"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "How soon after the question must the user see the answer?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "Where does the user read the answer: inside the program, by email, or somewhere else?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Who acts on the answer: the user alone, or a person in your team first?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r4",
+        "q": "Which screen or paper must the answer fit?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "When it is good, and when it is not"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Out of 10 real questions, how many may the tool answer wrongly without a tax expert noticing?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Out of 10 questions the tool could answer, how many may it send to a person anyway?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Out of 10 answers the tool gives, how many would a tax expert need to rewrite before a user sees them?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "What is worse: a case it misses, or an alarm for nothing?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "What would make you stop using it after a month?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "What must it never do on its own?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Still to clarify"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Which questions come up most and where users get stuck is not known. A person sorting last year's questions by topic would show this. (Someone in your team who holds last year's questions and can sort them by topic)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Whether past answers were right is not known. A person reading last year's questions would show this. (A tax expert or support lead who can read past answers and judge them)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "What the program already shows on screen, and whether the figures can be read from it, is not known. A person who knows the program can answer this. (Whoever in your team knows the program best)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "How many answers a reviewer can check in a day is not known. The visitor can answer this. (You, the visitor, who can say how many answers a reviewer can check in a day)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u5",
+        "q": "Who answers for a wrong answer that a user acted on is not known. Someone you choose must decide this. (Whoever in your team decides who answers for a wrong answer a user acted on)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Part 2. The project, as we see it now"
+     },
+     {
+      "t": "p",
+      "text": "All of this is a proposal until Part 1 is answered."
+     },
+     {
+      "t": "p",
+      "text": "We propose to test whether the questions can be sorted by topic and answered from the figures each return already holds. A person decides what, if anything, reaches a user."
+     },
+     {
+      "t": "h3",
+      "text": "How it would work"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Take real past questions with the return figures each user had.",
+       "A person who knows tax sorts the questions by topic and writes the right answer for each.",
+       "The AI reads each question and the figures and writes a draft answer that names the figures it used.",
+       "A tax expert compares the draft with the right answer and with the return.",
+       "A person in your team decides whether the answer goes to the user, is corrected, or is not sent."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What the demo shows, and what it does not"
+     },
+     {
+      "t": "p",
+      "text": "The demo shows the screens and the steps, with made-up data. The demo's AI step is simulated and its rows are made up, so it cannot show whether the AI gets real questions right. This is found out by checking real past questions with a tax expert, as described in the test."
+     },
+     {
+      "t": "p",
+      "text": "Left out of the first version:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "A live connection to the tax program",
+       "Typing new questions for the live AI",
+       "Uploading or changing a return",
+       "Advice beyond explaining the figures on the return"
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How we find out that it works"
+     },
+     {
+      "t": "p",
+      "text": "The person who knows the work judges the test cases before seeing the system’s answers. Otherwise nobody finds out what it missed. The limits come from Part 1."
+     },
+     {
+      "t": "h3",
+      "text": "What we need in practice"
+     },
+     {
+      "t": "p",
+      "text": "No figure stands here without its origin. What has to be settled:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "What to settle",
+       "Find out from"
+      ],
+      "rows": [
+       [
+        "Access to the tax program",
+        "who can give access to the figures and the screen",
+        "client or users"
+       ],
+       [
+        "What the program shows now",
+        "what the program shows on screen and whether the figures can be read from it",
+        "client or users"
+       ],
+       [
+        "Privacy of return data",
+        "who may see the figures and where they may be stored",
+        "public source, then check"
+       ],
+       [
+        "Expert time",
+        "how many answers a reviewer can check in a day",
+        "client or users"
+       ],
+       [
+        "Computing power and connection",
+        "where the AI runs and how fast it must reply",
+        "own experience"
+       ],
+       [
+        "Peak in March",
+        "how the tool copes with the March rush of questions",
+        "own experience"
+       ],
+       [
+        "Changes to the program",
+        "who may change the program and when",
+        "client or users"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "After the meeting"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Send the filled-in form to the client, so that they can correct what we misunderstood.",
+       "Choose one problem and one kind of case to begin with.",
+       "Take a sample of last year's questions with their return figures, hide the old answers, and ask a tax expert and a second person to write the right answer for each. If the two people cannot agree what the right answer is, the question is not clear enough and must be reworded or dropped before anything is built.",
+       "Decide together: go on, change something or stop. Stopping here is a good result, because nothing was built in vain.",
+       "Build the demo, then try it on real cases against the limits from Part 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "What did we decide at the end of the meeting?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Who takes the next step, and by when?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "The visitor wants the tax program to answer users' questions about their own tax return.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "About 600 questions come in a day in March.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "There are 3,000 past questions with answers from last year, with no breakdown by topic.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "Nothing shows whether past answers were right or whether users were satisfied.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "Nothing shows what the program already shows on screen.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.0064873199999999995
+  },
+  {
+   "id": "cond05",
+   "kit": {
+    "language": "ro",
+    "title": "Prezicerea pieselor care se strică la autobuze",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "Prezicerea pieselor care se strică la autobuze: prima întâlnire"
+     },
+     {
+      "t": "p",
+      "text": "Înainte de orice construcție trebuie aflat dacă defectele care duc la pene se văd în notițele care există deja și ce ar face cu rezultatul."
+     },
+     {
+      "t": "h2",
+      "text": "Cum folosim documentul"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nimeni nu are acum toate răspunsurile. Notați ce știți și adăugați restul pe parcurs: de la client, din experiența voastră sau dintr-o sursă publică pe care apoi o verificați.",
+       "Fiecare răspuns arată de unde vine și dacă l-a verificat cineva. Bazați-vă doar pe cele verificate.",
+       "„Nu știu” este un răspuns bun. Rămâne deschis până când poate răspunde cineva.",
+       "Categoriile sunt propuneri. Se pot tăia, redenumi sau adăuga."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Dacă timpul e scurt, începeți cu întrebările marcate cu ★."
+     },
+     {
+      "t": "p",
+      "text": "De cerut înainte de întâlnire: Câteva notițe reale de pe hârtie, pentru un singur autobuz, împreună cu răspunsul știut: ce piesă s-a schimbat și dacă a fost pană pe traseu."
+     },
+     {
+      "t": "h2",
+      "text": "Partea 1. Discovery: formularul de completat împreună"
+     },
+     {
+      "t": "h3",
+      "text": "Ce știm deja"
+     },
+     {
+      "t": "p",
+      "text": "Din conversație. Corectați ce este greșit."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "„Vrem un AI care prezice ce piese se vor defecta în flota noastră de autobuze”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "„O pană pe traseu costă cam 1.500 de euro”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "„Defectele sunt notate pe hârtie de opt ani”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "„în program sunt doar cele din ultimele trei luni”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "„Nu știu câte pene avem în medie pe lună”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k6",
+        "q": "„Nu știu exact ce se notează pe hârtie”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k7",
+        "q": "„Despre cine observă defectul și cât timp pierdem pe lună nu știu”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum se lucrează azi"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "Cum se notează azi o reparație?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Cine trece notițele de pe hârtie în program?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t3",
+        "q": "Cine are voie să schimbe programul existent?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "Dacă ați afla mai devreme sau mai exact, ce ați face altfel chiar în ziua aceea?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t5",
+        "q": "Povestiți ultima dată când a mers prost. Cât a costat?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t6",
+        "q": "Cine hotărăște dacă se folosește o soluție și cine o plătește?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce trebuie să deosebim"
+     },
+     {
+      "t": "p",
+      "text": "Pentru fiecare categorie, cel mult trei cazuri, cele mai importante."
+     },
+     {
+      "t": "h4",
+      "text": "Pană pe traseu (autobuzul s-a oprit pe drum, o piesă a cedat)"
+     },
+     {
+      "t": "grid",
+      "about": "Pană pe traseu",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Cum apare acest caz în notița de pe hârtie: ce cuvinte se scriu?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c1.2",
+        "q": "Din ce se poate confunda cu o reparație făcută în atelier?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "Cât timp după pană trebuie să știe cineva ca informația să conteze?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "Cine confirmă că a fost pană pe traseu?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.5",
+        "q": "Ce costuri apar în afară de reparație la o asemenea pană?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Defect reparat în atelier, fără pană (piesă schimbată înainte să cedeze sau observată la verificare)"
+     },
+     {
+      "t": "grid",
+      "about": "Defect reparat în atelier, fără pană",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Cum apare acest caz în notiță: ce motiv se scrie?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "Din ce se poate confunda cu o pană pe traseu?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "Cât timp trece de la observare până la reparație?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "Cine confirmă că reparația s-a făcut?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.5",
+        "q": "Ce piesă este de obicei implicată în acest caz?",
+        "from": "firm",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Notiță ilizibilă sau fără piesă (scrisul nu se înțelege, notița spune doar data)"
+     },
+     {
+      "t": "grid",
+      "about": "Notiță ilizibilă sau fără piesă",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "Din notițele de pe hârtie, câte nu spun clar ce piesă a fost schimbată?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "Cum se vede acest caz în date: rămâne gol sau are un text?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "Din ce se poate confunda: cu o piesă reală scrisă greșit?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "Cine poate descifra o notiță neclară?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Altă categorie, propusă de client"
+     },
+     {
+      "t": "grid",
+      "about": "Altă categorie, propusă de client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "Care este și de ce contează?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "După ce am recunoaște-o?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Cine o confirmă?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Date și unelte"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "În ce stare sunt păstrate notițele de pe hârtie?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Cum arată o notiță tipică de pe hârtie?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d3",
+        "q": "Cine are voie să exporte datele din programul existent?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "În ce formă iese programul existent: tabel, fișier sau doar pe ecran?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "Câte autobuze au istoric complet?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Rezultatul de care aveți nevoie"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "Cât de repede trebuie să apară avertizarea după o reparație?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "r2",
+        "q": "Unde o citește mecanicul: pe ecran, pe hârtie sau în programul existent?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Cine acționează după avertizare?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Când e bun și când nu"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Din 10 pene reale, câte nu le prinde sistemul deloc?",
+        "from": "firm",
+        "star": true
+       },
+       {
+        "id": "g2",
+        "q": "Din 10 avertizări, câte sunt false, adică mecanicul le respinge?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "Din 10 notițe clare, câte primesc o piesă greșită?",
+        "from": "firm",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "Ce e mai grav: un caz ratat sau o alarmă degeaba?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g5",
+        "q": "Ce v-ar face să renunțați după o lună?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g6",
+        "q": "Ce nu trebuie să facă niciodată singur?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "De clarificat"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Câte defecte apar pe lună și câte pene pe traseu sunt. (cine ține evidența reparațiilor pe hârtie, de obicei șeful de atelier)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Ce conțin exact notițele de pe hârtie: piesa, data, kilometrajul, dacă sunt lizibile. (cine ține evidența reparațiilor pe hârtie și cunoaște scrisul din ea)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Câte autobuze are flota și câte sunt cu istoric complet. (administratorul flotei sau șeful de flotă)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "Cine observă defectul de obicei: șoferul sau mecanicul, și cât timp trece până la reparație. (șoferii și mecanicii, prin șeful de atelier)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Partea 2. Proiectul, așa cum îl vedem acum"
+     },
+     {
+      "t": "p",
+      "text": "Totul este o propunere, până la răspunsurile din Partea 1."
+     },
+     {
+      "t": "p",
+      "text": "Propunem să se verifice mai întâi, pe notițele existente, dacă piesele care se strică pot fi recunoscute și numărate. Orice avertizare o decide o persoană, iar sistemul nu trimite nimic singur la atelier."
+     },
+     {
+      "t": "h3",
+      "text": "Cum ar funcționa"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Notițele de pe hârtie se copiază în tabel, cu autobuzul, data, kilometrajul și textul.",
+       "Se identifică piesa din fiecare notiță, iar notițele neclare rămân fără piesă.",
+       "Se numără câte schimbări are aceeași piesă pe același autobuz în ultimii ani.",
+       "Un mecanic verifică fiecare avertizare și decide dacă autobuzul se controlează."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Ce arată demoul și ce nu"
+     },
+     {
+      "t": "p",
+      "text": "Demoul arată ecranele și pașii, cu date inventate. Versiunea de probă nu citește scrisul de mână: pasul AI este simulat, iar datele sunt inventate. Asta se află din notițele reale, copiate de cineva care știe ce scrie pe ele."
+     },
+     {
+      "t": "p",
+      "text": "Rămân în afara primei versiuni:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Predicția datei sau a kilometrajului la care se strică o piesă.",
+       "Legătura cu programul existent și datele în timp real.",
+       "Comanda de piese și programarea atelierului.",
+       "Citirea automată a scrisului de mână din fotografii."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Cum aflăm că merge"
+     },
+     {
+      "t": "p",
+      "text": "Omul care cunoaște munca judecă întâi cazurile de test, fără să vadă răspunsurile sistemului. Altfel nu aflăm ce a ratat. Limitele vin din Partea 1."
+     },
+     {
+      "t": "h3",
+      "text": "Ce ne trebuie practic"
+     },
+     {
+      "t": "p",
+      "text": "Aici nu apare nicio cifră fără origine. De stabilit:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "Ce trebuie stabilit",
+       "De unde aflăm"
+      ],
+      "rows": [
+       [
+        "Notițele de pe hârtie",
+        "cine le copiază în tabel și în cât timp",
+        "client sau utilizatori"
+       ],
+       [
+        "Accesul la programul existent",
+        "cine poate exporta datele și în ce formă",
+        "client sau utilizatori"
+       ],
+       [
+        "Instrumentul de citire",
+        "ce instrument AI se folosește și cât costă rularea lui",
+        "experiența firmei"
+       ],
+       [
+        "Protecția datelor",
+        "ce reguli se aplică la notițele existente și la datele din program",
+        "sursă publică, apoi verificare"
+       ],
+       [
+        "Timpul mecanicilor",
+        "cine verifică avertizările și când, înainte de ieșirea pe traseu",
+        "client sau utilizatori"
+       ],
+       [
+        "Cine observă defectul",
+        "șoferul sau mecanicul, și cât trece până la reparație",
+        "client sau utilizatori"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "După întâlnire"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Trimiteți clientului formularul completat, ca să corecteze ce s-a înțeles greșit.",
+       "Alegeți o singură problemă și un singur fel de caz pentru început.",
+       "Se iau câteva notițe reale cu răspunsul știut. O persoană care nu le-a scris citește fiecare notiță și spune ce piesă a fost schimbată, fără să vadă răspunsul. Dacă nici ea, nici o a doua persoană nu ajung la același nume de piesă, notițele nu sunt destul de clare și trebuie refăcut modul în care se scriu.",
+       "Hotărâți împreună: continuați, schimbați ceva sau vă opriți. Oprirea aici este un rezultat bun, pentru că nu s-a construit nimic degeaba.",
+       "Construiți demoul, apoi încercați-l pe cazuri reale, cu limitele din Partea 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "Ce am hotărât la finalul întâlnirii?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Cine face următorul pas și până când?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "Vor un AI care să prezică ce piese se vor defecta în flota de autobuze.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "O pană pe traseu costă cam 1.500 de euro.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "Defectele sunt notate pe hârtie de opt ani.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "În program sunt doar defectele din ultimele trei luni.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "Nu știu câte pene au în medie pe lună.",
+     "from": "chat",
+     "ok": false
+    },
+    "k6": {
+     "text": "Nu știu exact ce se notează pe hârtie.",
+     "from": "chat",
+     "ok": false
+    },
+    "k7": {
+     "text": "Nu știu cine observă defectul și nici cât timp pierd pe lună.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.00803542
+  },
+  {
+   "id": "repair04",
+   "kit": {
+    "language": "en",
+    "title": "New users leave the app in the first five minutes",
+    "blocks": [
+     {
+      "t": "h1",
+      "text": "New users leave the app in the first five minutes: first meeting"
+     },
+     {
+      "t": "p",
+      "text": "Find out whether the place where new users stop can be seen in the data the app already keeps, and what the owner would do with that result."
+     },
+     {
+      "t": "h2",
+      "text": "How to use this document"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "Nobody has all the answers now. Write down what you know, and add the rest over time: from the client, from your own experience, or from a public source that you then check.",
+       "Each answer shows where it comes from and whether somebody checked it. Rely only on the checked ones.",
+       "“I do not know” is a good answer. It stays open until somebody can tell.",
+       "The categories are proposals. Cross out, rename or add."
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Short of time? Start with the questions marked ★."
+     },
+     {
+      "t": "p",
+      "text": "Ask for this before the meeting: Ask the app owner before the meeting for a few real new-user sessions from recent weeks, each with the last screen reached, and for the list of the 18 fields on the first screen."
+     },
+     {
+      "t": "h2",
+      "text": "Part 1. Discovery: the form to fill in together"
+     },
+     {
+      "t": "h3",
+      "text": "What we know already"
+     },
+     {
+      "t": "p",
+      "text": "From the conversation. Correct what is wrong."
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "k1",
+        "q": "“New users leave our app in the first five minutes.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k2",
+        "q": "“The first screen asks for 18 pieces of information, though only an e-mail is needed to start.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k3",
+        "q": "“all five people I interviewed talked about that screen.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k4",
+        "q": "“I don't know exactly where most of them stop”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k5",
+        "q": "“My notes don't say what happened to users after a change like that.”",
+        "from": "chat",
+        "star": false
+       },
+       {
+        "id": "k6",
+        "q": "“I don't know what the guide would cover or what it should be allowed to do.”",
+        "from": "chat",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How it works today"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "t1",
+        "q": "Does the app count users who leave on the first screen as a separate group today?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t2",
+        "q": "Does anyone on the team help new users get past the first screen?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t3",
+        "q": "Does anyone on the team fill in details for new users by hand?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t4",
+        "q": "Who may change the first screen?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t5",
+        "q": "If you knew sooner or better, what would you do differently that same day?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "t6",
+        "q": "Tell us about the last time it went wrong. What did it cost?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "t7",
+        "q": "Who decides whether to use a solution, and who pays for it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What we have to tell apart"
+     },
+     {
+      "t": "p",
+      "text": "For each kind, at most three cases, the most important ones."
+     },
+     {
+      "t": "h4",
+      "text": "Stopped on the first screen (left before the account was made; left after some fields were filled in)"
+     },
+     {
+      "t": "grid",
+      "about": "Stopped on the first screen",
+      "asks": [
+       {
+        "id": "c1.1",
+        "q": "Which case is it: a new user who typed an e-mail and left, or one who left without typing anything?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "c1.2",
+        "q": "When does it appear: right after the screen opens, or only after some fields were filled in?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.3",
+        "q": "How does it show in the records: as a last screen reached, with no account made?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.4",
+        "q": "What else could it be mistaken for, such as a user who came back later?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.5",
+        "q": "How soon must the owner know about it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c1.6",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Stopped later in the first five minutes (left on the second screen; left on a later screen)"
+     },
+     {
+      "t": "grid",
+      "about": "Stopped later in the first five minutes",
+      "asks": [
+       {
+        "id": "c2.1",
+        "q": "Which case is it: a user who left on a screen after the first one, within the first five minutes?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.2",
+        "q": "When does it appear: after which action, such as a field left empty or a button pressed?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.3",
+        "q": "How does it show in the records: as a last screen reached?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.4",
+        "q": "What else could it be mistaken for, such as a user who simply put the phone down?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c2.5",
+        "q": "How soon must the owner know about it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Got through the first five minutes (reached the first working screen and kept using the app)"
+     },
+     {
+      "t": "grid",
+      "about": "Got through the first five minutes",
+      "asks": [
+       {
+        "id": "c3.1",
+        "q": "Which case is it: a user who reached the first working screen and used the app again within the first five minutes?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.2",
+        "q": "After which screen does it appear?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.3",
+        "q": "How does it show in the records: as a later screen reached?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c3.4",
+        "q": "What else could it be mistaken for, such as a user who was helped by someone on the team?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Team test or internal accounts (accounts made by the team to try the app; accounts made by someone helping a user)"
+     },
+     {
+      "t": "grid",
+      "about": "Team test or internal accounts",
+      "asks": [
+       {
+        "id": "c4.1",
+        "q": "Which case is it: an account made by the team, not by a new user?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.2",
+        "q": "When does it appear: during tests, or also when someone helps a user sign up?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.3",
+        "q": "How does it show in the records: is there a mark or an e-mail address that identifies it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.4",
+        "q": "What else could it be mistaken for, such as a new user who signed up in the same week?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.5",
+        "q": "How soon must the owner know about it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "c4.6",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h4",
+      "text": "Another kind, named by the client"
+     },
+     {
+      "t": "grid",
+      "about": "Another kind, named by the client",
+      "asks": [
+       {
+        "id": "o1",
+        "q": "What is it, and why does it matter?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o2",
+        "q": "How would we recognise it?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "o3",
+        "q": "Who confirms it?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Data and tools"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "d1",
+        "q": "Does the app keep a record for each new user of the last screen reached?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "d2",
+        "q": "Can the owner export those records as a file?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d3",
+        "q": "Who may see the records of new users?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d4",
+        "q": "Are fields left empty stored in the records?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "d5",
+        "q": "Is there a list of the 18 fields, with what each one is used for?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "The result you need"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "r1",
+        "q": "How soon after a change does the owner need to see whether users stay?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r2",
+        "q": "Where does the owner read the result: in a spreadsheet, a report, or a screen inside the app?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "r3",
+        "q": "Who acts on the result?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "r4",
+        "q": "Is there a review that the result has to fit into?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "When it is good, and when it is not"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "g1",
+        "q": "Out of 10 real first-screen stops, how many may the count miss?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g2",
+        "q": "Out of 10 users counted as having stopped on the first screen, how many may have been counted wrongly?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g3",
+        "q": "What is worse: a case it misses, or an alarm for nothing?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "g4",
+        "q": "What would make you stop using it after a month?",
+        "from": "client",
+        "star": true
+       },
+       {
+        "id": "g5",
+        "q": "What must it never do on its own?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "Still to clarify"
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "u1",
+        "q": "Where most new users stop today, and whether any of them stop on the first screen. (the app owner or whoever reads the app's usage records)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u2",
+        "q": "Whether users who got past the first screen before the change stayed longer than the ones who did not. (the app owner, from the records of past changes)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u3",
+        "q": "Which of the 18 pieces of information are used in the first five minutes, and which are only needed later. The app's owner can answer. (the app owner)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u4",
+        "q": "How many new users arrive each week, so the count can be read against a real base. The owner can answer. (the app owner)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u5",
+        "q": "Who reviews the weekly count and decides on the next step. The owner can answer. (the app owner)",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "u6",
+        "q": "What the first working screen shows to a new user, since the demo only marks that it was reached. The owner can answer. (the app owner or the person who builds the first screen)",
+        "from": "client",
+        "star": false
+       }
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "Part 2. The project, as we see it now"
+     },
+     {
+      "t": "p",
+      "text": "All of this is a proposal until Part 1 is answered."
+     },
+     {
+      "t": "p",
+      "text": "The first step is to read from the app's own records where new users stop, before changing the first screen or adding an AI guide. A person decides which change to try next and what counts as a result."
+     },
+     {
+      "t": "h3",
+      "text": "How it would work"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Take the app's records of new users: the last screen each one reached and the time since sign-up.",
+       "Sort the records into the cases above and count how many stopped on each screen within the first five minutes.",
+       "Compare these counts with the real sessions the owner brought to the meeting.",
+       "A person looks at where most users stop and decides whether the first screen is the cause.",
+       "The person decides the next change: a shorter first screen, a guide, or no change."
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "What the demo shows, and what it does not"
+     },
+     {
+      "t": "p",
+      "text": "The demo shows the screens and the steps, with made-up data. The demo uses only made-up sample rows and a plain form change, so it cannot show whether real users stay longer or whether an AI guide would help. This is found out by comparing real weekly counts before and after a change."
+     },
+     {
+      "t": "p",
+      "text": "Left out of the first version:"
+     },
+     {
+      "t": "ul",
+      "items": [
+       "An AI guide or tour of the app",
+       "Moving the other fields to later screens inside the app",
+       "Analysis of why users stop after the first screen",
+       "Payment, plans or e-mail confirmation"
+      ]
+     },
+     {
+      "t": "h3",
+      "text": "How we find out that it works"
+     },
+     {
+      "t": "p",
+      "text": "The person who knows the work judges the test cases before seeing the system’s answers. Otherwise nobody finds out what it missed. The limits come from Part 1."
+     },
+     {
+      "t": "h3",
+      "text": "What we need in practice"
+     },
+     {
+      "t": "p",
+      "text": "No figure stands here without its origin. What has to be settled:"
+     },
+     {
+      "t": "table",
+      "head": [
+       "Aspect",
+       "What to settle",
+       "Find out from"
+      ],
+      "rows": [
+       [
+        "Access to the app's existing records",
+        "who gives the team read access to new-user records",
+        "client or users"
+       ],
+       [
+        "Who changes the first screen and when",
+        "who makes and approves the change, and in which release",
+        "client or users"
+       ],
+       [
+        "Number of new users each week",
+        "the weekly base to read the counts against",
+        "client or users"
+       ],
+       [
+        "Privacy of e-mail addresses",
+        "whether addresses may appear in files or only as counts",
+        "client or users"
+       ],
+       [
+        "Who reviews the weekly count",
+        "who looks at the count each week and decides the next step",
+        "client or users"
+       ],
+       [
+        "What the first working screen shows",
+        "what a new user sees after the first screen",
+        "client or users"
+       ]
+      ]
+     },
+     {
+      "t": "h2",
+      "text": "After the meeting"
+     },
+     {
+      "t": "ol",
+      "items": [
+       "Send the filled-in form to the client, so that they can correct what we misunderstood.",
+       "Choose one problem and one kind of case to begin with.",
+       "Take a handful of real new-user sessions from the app's records, without the owner's notes on the outcome. A person who does not know the answer marks, for each session, the last screen reached and whether the user stopped there. If they cannot tell where the user stopped, the records do not show it, and the next step must be a different way to see it.",
+       "Decide together: go on, change something or stop. Stopping here is a good result, because nothing was built in vain.",
+       "Build the demo, then try it on real cases against the limits from Part 1."
+      ]
+     },
+     {
+      "t": "asks",
+      "asks": [
+       {
+        "id": "z1",
+        "q": "What did we decide at the end of the meeting?",
+        "from": "client",
+        "star": false
+       },
+       {
+        "id": "z2",
+        "q": "Who takes the next step, and by when?",
+        "from": "client",
+        "star": false
+       }
+      ]
+     }
+    ]
+   },
+   "answers": {
+    "k1": {
+     "text": "New users leave the app in the first five minutes.",
+     "from": "chat",
+     "ok": false
+    },
+    "k2": {
+     "text": "The first screen asks for 18 pieces of information, though only an e-mail is needed to start.",
+     "from": "chat",
+     "ok": false
+    },
+    "k3": {
+     "text": "All five people interviewed talked about the first screen.",
+     "from": "chat",
+     "ok": false
+    },
+    "k4": {
+     "text": "The owner does not know exactly where most new users stop.",
+     "from": "chat",
+     "ok": false
+    },
+    "k5": {
+     "text": "The owner's notes do not say what happened to users after a change like that.",
+     "from": "chat",
+     "ok": false
+    },
+    "k6": {
+     "text": "The owner does not yet know what an AI guide would cover or what it should be allowed to do.",
+     "from": "chat",
+     "ok": false
+    }
+   },
+   "marked": 0,
+   "dropped": 0,
+   "left": [],
+   "usd": 0.007789819999999999
+  }
+ ]
+}
