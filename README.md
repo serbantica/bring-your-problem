@@ -39,7 +39,7 @@ Eight criteria are designed to show whether this works: three measure the servic
 
 ## Where it stands
 
-Open to visitors since 24 December 2026, at https://serbantica.github.io/bring-your-problem/. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from, and at least 8 are needed, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet. The meeting document is new and has not been measured yet.
+Open to visitors since 24 December 2026, at https://serbantica.github.io/bring-your-problem/. In the latest test, with 80 ideas it had not seen before, it approved none of 40 weak ideas and turned away 3 of 40 good ones. 7 of 10 drafts were enough to build a working demo from, and at least 8 are needed, so that part does not pass yet. An AI judge found claims the visitor never made in 2 of 20 drafts, and its verdicts are not checked by a person yet. The meeting document is new. In the latest test, none of 10 documents held a figure without its origin, and the owner has not yet said how many he would use unchanged.
 
 ## P — Problem: benefit and beneficiary
 
@@ -122,7 +122,7 @@ The owner gets a note with a secret link in a private repository, without any of
 
 The draft has: the condition, if there is one; the problem and who has it; what is proposed, and what the AI does and does not do; the steps, and where a person decides; the data needed, with made-up sample rows; the visitor's own success criteria; what the demo shows, screen by screen; what is not known yet.
 
-The meeting document has two parts. The first is the form to fill in with the client: how it works today, the kinds of case to tell apart (such as items that run out, items that lie unsold, wrong stock figures), the data, the result they need, when it is good enough, and everything the brief does not know. The second is the project as it looks now: how it would work, what the demo does not show, how to find out that it works, and what is needed in practice. A script writes the skeleton and the AI fills in only what depends on the problem. [An example](docs/sample-document.md), written by hand to show the form.
+The meeting document has two parts. The first is the form to fill in with the client: how it works today, the kinds of case to tell apart (such as items that run out, items that lie unsold, wrong stock figures), the data, the result they need, when it is good enough, and everything the brief does not know. The second is the project as it looks now: how it would work, what the demo does not show, how to find out that it works, and what is needed in practice. A script writes the skeleton and the AI fills in only what depends on the problem. [An example](docs/sample-document.md), written by hand to show the form. The ten written by the assistant in the latest test are in [runs/documents](runs/documents).
 
 The entry is a button in the Concierge chat, "Try it on your problem". The same button comes at the end of every other case, once the assistant works.
 
